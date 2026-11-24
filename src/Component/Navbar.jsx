@@ -150,7 +150,8 @@ export default function ModernNavbar() {
             <div className="flex flex-col lg:ps-15 h-full">
               <img
                 src="/jmjmj.png"
-                alt="logo"
+                alt="Al Suwaidi Technical Center Logo"
+                title="Al Suwaidi Technical Center"
                 className="w-35 h-auto self-center"
               />
             </div>
@@ -304,7 +305,12 @@ export default function ModernNavbar() {
         >
           {/* Menu Header */}
           <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-            <img src="/logo2.png" alt="" className="w-20 h-20" />
+            <img
+              src="/logo2.png"
+              alt="Al Suwaidi Technical Center Logo"
+              title="Al Suwaidi Technical Center"
+              className="w-20 h-20"
+            />
 
             <button
               onClick={() => setMobileOpen(false)}

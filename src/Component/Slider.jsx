@@ -125,9 +125,15 @@ function Slider() {
                       {slide.heading}
                     </div>
 
-                    <h1 className="text-4xl md:text-6xl font-extrabold mb-6">
-                      {slide.title}
-                    </h1>
+                    {index === 0 ? (
+                      <h1 className="text-4xl md:text-6xl font-extrabold mb-6">
+                        {slide.title}
+                      </h1>
+                    ) : (
+                      <h2 className="text-4xl md:text-6xl font-extrabold mb-6">
+                        {slide.title}
+                      </h2>
+                    )}
 
                     <p className="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
                       {slide.description}

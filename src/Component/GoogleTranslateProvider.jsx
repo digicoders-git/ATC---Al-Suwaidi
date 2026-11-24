@@ -51,6 +51,16 @@ export function TranslateProvider({ children }) {
       document
         .querySelectorAll(".goog-text-highlight")
         .forEach((el) => (el.style.background = "transparent"));
+
+      // Ensure Google Translate injected images have alt & title attributes for SEO
+      document
+        .querySelectorAll("img[src*='translate'], #google_translate_element img")
+        .forEach((img) => {
+          if (!img.getAttribute("alt")) {
+            img.setAttribute("alt", "Google Translate");
+            img.setAttribute("title", "Google Translate");
+          }
+        });
     }, 200);
 
     return () => clearInterval(killer);

@@ -85,6 +85,7 @@ export default function Footer() {
                 <img
                   src="/Screenshot_2025-12-22_121623-removebg-preview (1).png"
                   alt="Al Suwaidi Technical Centre Logo"
+                  title="Al Suwaidi Technical Center"
                   className="w-16 h-16 object-contain"
                   loading="lazy"
                 />

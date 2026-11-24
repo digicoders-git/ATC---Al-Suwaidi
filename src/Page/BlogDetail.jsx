@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Calendar, User, Loader2, AlertCircle, ArrowRight, BookOpen, Clock } from "lucide-react";
+import { applySEO } from "../Component/SEOManager";
 
 const API_BASE = import.meta.env.VITE_BASE_URL || "http://localhost:3300";
 
@@ -18,7 +19,15 @@ export default function BlogDetail() {
         return res.json();
       })
       .then((data) => {
-        setBlog(data.data || data.blog || data);
+        const item = data.data || data.blog || data;
+        setBlog(item);
+        if (item?.heading) {
+          applySEO({
+            title: `${item.heading} | Al Suwaidi Technical Center Qatar`,
+            description: item.description?.slice(0, 160) || "Read this article from Al Suwaidi Technical Center.",
+            keywords: "Al Suwaidi Blog, Engineering Qatar, Industrial News",
+          });
+        }
         setLoading(false);
       })
       .catch((err) => {

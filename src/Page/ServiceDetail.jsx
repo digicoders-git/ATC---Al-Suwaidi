@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { applySEO } from "../Component/SEOManager";
 import {
   FaIndustry,
   FaPaintRoller,
@@ -156,6 +157,16 @@ const SERVICES = [
 export default function ServiceDetail() {
   const { serviceId } = useParams();
   const service = SERVICES.find(s => s.id === serviceId);
+
+  useEffect(() => {
+    if (service) {
+      applySEO({
+        title: `${service.title} | Al Suwaidi Technical Center Qatar`,
+        description: service.short || service.details,
+        keywords: `${service.title}, Industrial Services Qatar, Al Suwaidi Engineering`,
+      });
+    }
+  }, [service]);
 
   if (!service) {
     return (
