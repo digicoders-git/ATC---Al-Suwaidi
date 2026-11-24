@@ -195,6 +195,14 @@ export default function Footer() {
                   </p>
                   <p>
                     <a
+                      href="mailto:sales@alsuwaiditechnical.com"
+                      className="hover:text-white transition-colors"
+                    >
+                      sales@alsuwaiditechnical.com
+                    </a>
+                  </p>
+                  <p>
+                    <a
                       href="mailto:suwaidigroup@yahoo.com"
                       className="hover:text-white transition-colors"
                     >

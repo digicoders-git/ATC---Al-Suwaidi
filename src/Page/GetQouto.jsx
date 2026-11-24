@@ -91,11 +91,11 @@ const GetQuotePage = () => {
       description: "Send detailed project requirements",
       icon: Mail,
       color: "from-blue-500 to-cyan-500",
-      details: "info@alsuwaiditechnical.com",
-      subtext: "Also: suwaidigroup@yahoo.com",
+      details: "sales@alsuwaiditechnical.com",
+      subtext: "info@alsuwaiditechnical.com | suwaidigroup@yahoo.com",
       action: "Send Email",
       actionIcon: Mail,
-      actionLink: "mailto:info@alsuwaiditechnical.com",
+      actionLink: "mailto:sales@alsuwaiditechnical.com",
       type: "email",
     },
     {
@@ -381,10 +381,13 @@ const GetQuotePage = () => {
                 <h3 className="text-slate-900 font-bold mb-2 text-center text-xl">
                   Email Us
                 </h3>
+                <p className="text-blue-600 text-center text-sm break-all font-semibold">
+                  sales@alsuwaiditechnical.com
+                </p>
                 <p className="text-slate-600 text-center text-sm break-all">
                   info@alsuwaiditechnical.com
                 </p>
-                <p className="text-blue-600 text-center text-sm break-all font-semibold">
+                <p className="text-gray-500 text-center text-sm break-all">
                   suwaidigroup@yahoo.com
                 </p>
               </div>

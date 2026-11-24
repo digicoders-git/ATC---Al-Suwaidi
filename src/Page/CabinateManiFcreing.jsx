@@ -444,6 +444,8 @@ export default function CabinetsManufacturingPage() {
           Email
         </h4>
         <p className="text-xs text-gray-600 mt-1 break-all">
+          sales@alsuwaiditechnical.com
+          <br />
           info@alsuwaiditechnical.com
         </p>
       </div>

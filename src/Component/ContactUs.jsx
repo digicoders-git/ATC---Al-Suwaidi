@@ -328,6 +328,9 @@ const ContactUs = () => {
                   <p className="text-slate-600 text-center text-sm break-all">
                     info@alsuwaiditechnical.com
                   </p>
+                  <p className="text-slate-600 text-center text-sm break-all font-medium">
+                    sales@alsuwaiditechnical.com
+                  </p>
                   <p className="text-orange-600 text-center text-sm break-all font-semibold">
                     suwaidigroup@yahoo.com
                   </p>
@@ -502,6 +505,8 @@ const ContactUs = () => {
                     </h4>
                     <p className="text-gray-600 leading-relaxed">
                       info@alsuwaiditechnical.com
+                      <br />
+                      sales@alsuwaiditechnical.com
                       <br />
                       suwaidigroup@yahoo.com
                     </p>
