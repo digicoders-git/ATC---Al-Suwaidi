@@ -70,19 +70,23 @@ export default function GetDemoSection() {
 
   return (
     <>
-      <section className="py-20  bg-gradient-to-r from-orange-600 to-red-500 text-white text-center">
-        <div className="max-w-3xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+      <section className="py-14 sm:py-16 bg-gradient-to-r from-orange-600 via-orange-700 to-red-600 text-white text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/10 pointer-events-none" />
+        <div className="absolute -top-24 -left-24 w-72 h-72 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-72 h-72 bg-black/10 rounded-full blur-2xl pointer-events-none" />
+
+        <div className="max-w-3xl mx-auto px-6 relative z-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 tracking-tight">
             Experience Our Solution Live
           </h2>
-          <p className="text-lg md:text-xl opacity-90 mb-8">
+          <p className="text-sm sm:text-base md:text-lg text-orange-100 mb-6 max-w-2xl mx-auto leading-relaxed">
             Book a personalized demo and see how our platform can transform your
             workflow.
           </p>
 
           <button
             onClick={() => setOpen(true)}
-            className="px-8 py-3 bg-white text-orange-600 font-semibold text-lg rounded-full shadow-xl hover:scale-105 transition-transform"
+            className="px-7 py-3.5 bg-white text-orange-600 font-bold text-sm sm:text-base rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all hover:bg-orange-50"
           >
             Get Demo
           </button>
@@ -95,11 +99,11 @@ export default function GetDemoSection() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 animate-in"
+            className="bg-white rounded-3xl shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 animate-in overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="relative bg-gradient-to-r from-orange-600 to-red-500 text-white p-6 rounded-t-2xl">
+            <div className="relative bg-gradient-to-r from-orange-600 to-red-500 text-white p-6 rounded-t-3xl">
               <button
                 onClick={() => setOpen(false)}
                 className="absolute right-4 top-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center hover:bg-white/30 transition-all"

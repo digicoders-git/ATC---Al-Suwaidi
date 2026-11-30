@@ -11,6 +11,7 @@ import {
   FaTools,
   FaChevronRight,
   FaTimes,
+  FaBolt,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -107,6 +108,16 @@ const SERVICES = [
     details:
       "Engineering and machining support for marine vessels, shipyard equipment, cranes, and heavy construction machinery with specialized expertise and equipment.",
     category: "Marine Engineering",
+  },
+  {
+    id: "laser-cutting",
+    title: "Advanced Laser Cutting Technology",
+    icon: FaBolt,
+    short:
+      "Precision metal cutting for stainless steel, mild steel, aluminum, brass, architectural patterns, gates, and industrial parts.",
+    details:
+      "Our advanced computer-guided laser cutting technology delivers precise, efficient, and consistent results for intricate architectural designs, gates, signage, tubes, and complex heavy-duty industrial components.",
+    category: "Laser Technology",
   },
 ];
 

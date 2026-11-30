@@ -98,6 +98,14 @@ export const seoData = {
       "Hydraulic Services Qatar, Hydraulic Repair, Hydraulic Systems, Maintenance",
   },
 
+  "/services/laser-cutting": {
+    title: "Advanced Laser Cutting Technology & Services in Qatar | Al Suwaidi",
+    description:
+      "Professional CNC laser cutting services in Qatar by Al Suwaidi Technical Center. High precision cutting for stainless steel, carbon steel, aluminium, brass, architectural screens, gates, and industrial parts.",
+    keywords:
+      "Laser Cutting Qatar, Advanced Laser Cutting Technology Doha, CNC Metal Cutting Qatar, Sheet Metal Laser Cutting, Architectural Laser Screens, Pipe Laser Cutting, Al Suwaidi Technical Center",
+  },
+
   "/project": {
     title: "Our Projects in Qatar | Al Suwaidi Technical Center",
     description:

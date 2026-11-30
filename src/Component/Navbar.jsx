@@ -104,6 +104,11 @@ export default function ModernNavbar() {
       to: "/services/hydraulic-services",
       icon: "🔧",
     },
+    {
+      label: "Advanced Laser Cutting Technology",
+      to: "/services/laser-cutting",
+      icon: "⚡",
+    },
   ];
 
   const navLinks = [

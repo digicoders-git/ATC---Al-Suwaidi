@@ -26,6 +26,7 @@ import BearingsRemovalFittingPage from "./BAringServices";
 import VehicleWheelsRepairPage from "./VecalRepining";
 import CabinetsManufacturingPage from "./CabinateManiFcreing";
 
+import LaserCutting from "./LaserCutting";
 import GalleryPage from "./Gallery";
 import OurStoryPage from "./OurStory";
 import GetQuotePage from "./GetQouto";
@@ -91,6 +92,10 @@ function Router() {
         <Route
           path="/services/hydraulic-services"
           element={<HydraulicServices />}
+        />
+        <Route
+          path="/services/laser-cutting"
+          element={<LaserCutting />}
         />
         {/* <Route path="/contact" element={<Contact />} /> */}
       </Routes>

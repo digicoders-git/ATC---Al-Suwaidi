@@ -53,6 +53,7 @@ export default function Footer() {
       to: "/services/marine-services",
     },
     { label: "Hydraulic & Pump Systems", to: "/services/hydraulic-services" },
+    { label: "Advanced Laser Cutting Technology", to: "/services/laser-cutting" },
   ];
 
   const quickLinks = [
@@ -175,6 +176,13 @@ export default function Footer() {
                       className="hover:text-white transition-colors"
                     >
                       +974 51711104
+                    </a>
+                    {" / "}
+                    <a
+                      href="tel:+97451379369"
+                      className="hover:text-white transition-colors"
+                    >
+                      +974 51379369
                     </a>
                   </p>
                 </div>

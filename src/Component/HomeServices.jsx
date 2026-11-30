@@ -8,6 +8,7 @@ import {
   FaToolbox,
   FaCogs,
   FaTrailer,
+  FaBolt,
 } from "react-icons/fa";
 
 const Services = () => {
@@ -66,6 +67,12 @@ const Services = () => {
       title: "Hydraulic, Pump & Fluid System Engineering Services",
       desc: "Hydraulic cylinders, pumps, valves, actuators, cargo and ballast pump systems with precision machining and restoration services.",
       link: "/services/hydraulic-services",
+    },
+    {
+      icon: FaBolt,
+      title: "Advanced Laser Cutting Technology",
+      desc: "High-precision CNC laser cutting for stainless steel, mild steel, aluminum, brass, architectural patterns, gates, and industrial components.",
+      link: "/services/laser-cutting",
     },
   ];
 
