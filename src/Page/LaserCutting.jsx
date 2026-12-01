@@ -1,435 +1,436 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Sparkles,
-  Phone,
-  Mail,
-  MapPin,
-  CheckCircle,
-  ArrowRight,
-  Flame,
-  Layers,
-  Settings,
-  ShieldCheck,
-  Maximize2,
-  FileText,
-  Clock,
-  Award,
-  ChevronRight,
-  Eye,
-  Check,
-} from "lucide-react";
-import ServiceSooller from "../Component/ServiceSooller";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 
 export default function LaserCutting() {
   const [selectedImage, setSelectedImage] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [openFaq, setOpenFaq] = useState(null);
+  const projectTrackRef = useRef(null);
 
-  const capabilities = [
+  const scrollProjects = (direction) => {
+    if (!projectTrackRef.current) return;
+    const distance = projectTrackRef.current.clientWidth * 0.75;
+    projectTrackRef.current.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
+
+  const heroStats = [
     {
-      title: "Precision Sheet & Plate Cutting",
-      desc: "High-accuracy cutting of sheets, plates, profiles and precision components with razor-sharp tolerances and smooth edges.",
-      icon: Settings,
-      highlight: "Up to 0.1mm Accuracy",
+      value: "1,500+",
+      label: "PROJECT COMPLETED",
+      desc: "Delivered 1,500+ projects, turning client visions into reality with precision.",
     },
     {
-      title: "Intricate & Decorative Patterns",
-      desc: "Crafting beautiful Mashrabiya screens, Islamic geometric patterns, perforated panels, and luxury architectural aesthetics.",
-      icon: Sparkles,
-      highlight: "Custom Jali & Screens",
+      value: "5,000+",
+      label: "HAPPY CUSTOMERS",
+      desc: "We value feedback, delivering results that exceed expectations.",
     },
     {
-      title: "Custom CAD to Reality",
-      desc: "Direct execution from your DXF, DWG, and CAD files. We convert complex engineering blueprints into finished metal parts.",
-      icon: FileText,
-      highlight: "Direct CAD Import",
+      value: "10+",
+      label: "YEARS EXPERIENCE",
+      desc: "Decades of expertise dedicated to growing your business and success.",
     },
     {
-      title: "Industrial Components Manufacturing",
-      desc: "Mass production of machine flanges, structural brackets, base plates, motor mountings, and heavy engineering assemblies.",
-      icon: Layers,
-      highlight: "Mass & Batch Ready",
-    },
-    {
-      title: "Architectural & Decorative Metalwork",
-      desc: "Bespoke balcony railings, luxury entrance gates, fence panels, staircase balustrades, and modern facade cladding.",
-      icon: Award,
-      highlight: "Architectural Grade",
-    },
-    {
-      title: "Versatile Thicknesses & Profiles",
-      desc: "Advanced laser power capacity handling thin sheets to thick industrial plates and rotary pipe/tube profile cuts.",
-      icon: Flame,
-      highlight: "Sheets, Pipes & Tubes",
+      value: "150+",
+      label: "KEY ACHIEVEMENTS",
+      desc: "Hundreds of projects showcasing our commitment and expertise.",
     },
   ];
 
-  const applications = [
+  const partnerLogos = [
     {
-      title: "Signage and Artwork",
-      desc: "Backlit illuminated 3D calligraphy, brand emblems, luxury metallic logos and bespoke wall installations.",
-      image: "/LaserCutting/app-signage-artwork.jpg",
-      category: "decorative",
+      name: "Prima",
+      render: () => (
+        <div className="flex flex-col items-center leading-none select-none">
+          <span className="text-xl sm:text-2xl font-black italic tracking-tight text-white">
+            prima
+          </span>
+          <span className="text-[7px] tracking-[0.26em] uppercase text-white/70 mt-0.5">
+            INDUSTRIES
+          </span>
+        </div>
+      ),
     },
     {
-      title: "Gates and Fences",
-      desc: "Ornamental villa entrance gates, privacy fencing, perimeter screens and decorative boundary barriers.",
-      image: "/image copy 3.png",
-      category: "architectural",
+      name: "Coherent",
+      render: () => (
+        <div className="flex items-center gap-2 select-none">
+          <svg
+            viewBox="0 0 28 28"
+            className="w-6 h-6 sm:w-7 sm:h-7 text-white shrink-0"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M14 2a12 12 0 1 0 12 12A12 12 0 0 0 14 2Zm1 3.2 1.1 5.6 4.7-3.4-3.4 4.7 5.6 1.1-5.6 1.1 3.4 4.7-4.7-3.4-1.1 5.6-1.1-5.6-4.7 3.4 3.4-4.7-5.6-1.1 5.6-1.1-3.4-4.7 4.7 3.4Z" />
+          </svg>
+          <span className="text-base sm:text-lg font-bold tracking-[0.14em] uppercase text-white">
+            COHERENT
+          </span>
+        </div>
+      ),
     },
     {
-      title: "Pipe & Tube Cutting",
-      desc: "Rotary chuck laser cutting for round, square and rectangular tubes, slotting, miter cuts, and interlocking joints.",
-      image: "/image copy 4.png",
-      category: "industrial",
+      name: "Laser",
+      render: () => (
+        <div className="flex flex-col items-center leading-none select-none">
+          <span className="text-xl sm:text-2xl font-black italic tracking-wider uppercase text-white">
+            LASER
+          </span>
+          <span className="text-[7px] font-semibold tracking-[0.16em] uppercase text-white/75 mt-0.5">
+            PRECISION CUTTING SYSTEMS
+          </span>
+        </div>
+      ),
     },
     {
-      title: "Industrial Parts",
-      desc: "Heavy-duty brackets, machinery parts, flanges, base frames, and custom fabricated structural assemblies.",
-      image: "/image copy 5.png",
-      category: "industrial",
+      name: "Laser Express",
+      render: () => (
+        <span className="text-base sm:text-lg font-extrabold italic tracking-tight uppercase text-white whitespace-nowrap select-none">
+          LASER<span className="mx-1 text-white/80 font-black">/</span>EXPRESS
+        </span>
+      ),
     },
     {
-      title: "Decorative Patterns & Jali",
-      desc: "Islamic geometric screens, mashrabiya panels, window louvers, and interior divider screens.",
-      image: "/image copy 6.png",
-      category: "architectural",
-    },
-    {
-      title: "Architectural Panels",
-      desc: "Sunshade pergolas, ceiling tiles, balcony railings, elevator interiors, and exterior building envelopes.",
-      image: "/image copy 7.png",
-      category: "architectural",
-    },
-  ];
-
-  const metals = [
-    {
-      name: "Stainless Steel",
-      grades: "Grades 304, 316, 316L, 430",
-      desc: "Exceptional corrosion resistance, hygienic finish, and clean oxide-free nitrogen cuts.",
-      color: "from-slate-700 to-slate-900",
-      tag: "Corrosion Resistant",
-    },
-    {
-      name: "Carbon & Mild Steel",
-      grades: "IS 2062, A36, S275, S355",
-      desc: "Heavy structural fabrication, robust parts with oxygen or nitrogen assist gas.",
-      color: "from-zinc-800 to-zinc-950",
-      tag: "High Strength",
-    },
-    {
-      name: "Aluminium",
-      grades: "Series 1000, 5000, 6000 (6061, 5083)",
-      desc: "Lightweight, highly reflective cutting with high-frequency fiber laser technology.",
-      color: "from-gray-600 to-gray-800",
-      tag: "Lightweight",
-    },
-    {
-      name: "Brass & Copper",
-      grades: "Naval Brass, Pure Copper, Bronze",
-      desc: "Luxury decorative accents, electrical conductivity parts, and artistic metalwork.",
-      color: "from-amber-700 to-yellow-800",
-      tag: "Luxury Finish",
-    },
-    {
-      name: "Other Metal Grades",
-      grades: "Galvanized, Hardox, Titanium Alloys",
-      desc: "Wear-resistant plates, electro-galvanized sheets, and special alloy profile cutting.",
-      color: "from-orange-700 to-red-900",
-      tag: "Special Alloys",
+      name: "Amana",
+      render: () => (
+        <span className="text-xl sm:text-2xl font-black italic tracking-tight text-white select-none">
+          Amana
+        </span>
+      ),
     },
   ];
 
-  const stats = [
-    { value: "0.1mm", label: "Cutting Precision", icon: Settings },
-    { value: "32+ Yrs", label: "Industry Legacy (Since 1991)", icon: Award },
-    { value: "100%", label: "CAD File Compatibility", icon: FileText },
-    { value: "Zero", label: "Material Waste Approach", icon: ShieldCheck },
+  const featuredServices = [
+    {
+      title: "CUSTOM STEEL CUTTING",
+      desc: "At Al Suwaidi Technical Center, we specialize in providing tailored solutions for unique and precise cuts, meticulously crafted to meet your specific project requirements.",
+      image: "/Brushed Steel Brake Rotors.png",
+      href: "#our-project",
+    },
+    {
+      title: "COMPLEX DESIGN CUTTING",
+      desc: "We specialize in the expert handling of complex and detailed designs across a wide range of steel and metal applications with advanced CNC fiber laser precision.",
+      image: "/CNC Laser Cutting Sparks on Steel.png",
+      href: "#our-project",
+    },
+    {
+      title: "RAPID PROTOTYPING CUTS",
+      desc: "Our fast and precise cutting services are perfectly suited for prototypes and small-batch production runs, offering a streamlined solution for bringing your ideas to life.",
+      image: "/Engineering CAD Workspace Overview.png",
+      href: "#our-project",
+    },
   ];
 
-  const filteredApps =
-    activeCategory === "all"
-      ? applications
-      : applications.filter((app) => app.category === activeCategory);
+  const whyChoosePoints = [
+    "Tailored Solutions with a Customer-Centric Focus",
+    "Expertise and Knowledge You Can Rely On",
+    "Precision and Accuracy in Every Cut",
+  ];
+
+  const showcaseProjects = [
+    {
+      src: "/Chrome Wrenches on Gear-Patterned Steel.png",
+      alt: "Chrome Wrenches on Gear-Patterned Laser Cut Steel",
+    },
+    {
+      src: "/Precision Tools and Bearings on Blueprint.png",
+      alt: "Precision Tools and Bearings on Engineering Blueprint",
+    },
+    {
+      src: "/Polished Chrome Pipe Bundle.png",
+      alt: "Polished Chrome Steel Pipe Bundle",
+    },
+    {
+      src: "/Polished Stainless Steel Cylinder Array.png",
+      alt: "Polished Stainless Steel Cylinder Array",
+    },
+  ];
+
+  const newsArticles = [
+    {
+      date: "12 AUG",
+      title: "MAXIMIZING EFFICIENCY IN STEEL PROCESSING",
+      desc: "Uncover strategies for optimizing efficiency in steel cutting operations. Our article delves into best practices and technologies that enhance productivity and reduce waste.",
+      image: "/image copy 23.png",
+    },
+    {
+      date: "15 AUG",
+      title: "SUSTAINABILITY IN STEEL CUTTING PRACTICES",
+      desc: "Learn about sustainable practices in steel cutting that contribute to environmental responsibility. Our latest article discusses methods and technologies that minimize material impact.",
+      image: "/image copy 24.png",
+    },
+    {
+      date: "22 AUG",
+      title: "THE EVOLUTION OF STEEL CUTTING MACHINERY",
+      desc: "Take a journey through the history and evolution of steel cutting machinery. From traditional methods to modern CNC fiber lasers, see how technology drives precision.",
+      image: "/LaserCutting/laser-machine.png",
+    },
+  ];
+
+  const faqs = [
+    {
+      q: "What types of materials can you cut with your laser technology?",
+      a: "We cut stainless steel, carbon and mild steel, aluminum, brass, copper, galvanized sheets, and specialized alloys across a wide range of thicknesses and tube profiles.",
+    },
+    {
+      q: "What is the typical turnaround time for a laser cutting project?",
+      a: "Standard sheet and prototype orders are completed within 2–4 working days, while high-volume industrial batches are scheduled for rapid turnaround based on project scope.",
+    },
+    {
+      q: "Can you handle custom designs and intricate patterns?",
+      a: "Yes. We convert your DXF, DWG, and CAD blueprints directly into intricate decorative screens, Mashrabiya panels, custom signage, and precision engineering parts.",
+    },
+    {
+      q: "What is the process for requesting a quote or starting a project?",
+      a: "Simply share your CAD drawing or dimensions via our Get a Quote page, WhatsApp, or email at sales@alsuwaiditechnical.com for a fast feasibility check and quotation.",
+    },
+    {
+      q: "How do you ensure quality and precision in your laser cutting services?",
+      a: "Every job runs on CNC fiber laser systems calibrated to ±0.1mm tolerances and undergoes strict ISO 9001:2015 dimensional and edge-finish inspection before delivery.",
+    },
+  ];
 
   return (
     <div className="bg-white min-h-screen">
       {/* ─── HERO SECTION ─── */}
-      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+      <header className="mt-20 relative bg-[#09090b] text-white overflow-hidden">
+        {/* Hero Image + Content Area */}
+        <div className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] flex items-center">
+          {/* Background Image from public/image copy 22.png */}
+          <img
+            src="/image copy 22.png"
+            alt="Precision Laser Cutting Machine at Al Suwaidi Technical Center"
+            className="absolute inset-0 w-full h-full object-cover object-[75%_center] sm:object-right lg:object-center"
+          />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
-          <div className="text-center">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-3 rounded-full bg-white/15 backdrop-blur-md text-white px-6 mt-10 sm:mt-10 py-3 text-sm font-semibold mb-8 border border-white/20 shadow-lg">
-              <Sparkles size={18} className="text-orange-200" />
-              SINCE 1991 • QATAR'S PREMIER ENGINEERING FACILITY
-            </div>
+          {/* Readability Gradient Overlays (Desktop left dark + Mobile balanced dark) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/90 sm:bg-gradient-to-r sm:from-black/95 sm:via-black/65 sm:to-black/15" />
 
-            {/* Main Title */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-white mb-6">
-              ADVANCED{" "}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-200 to-white mt-2">
-                LASER CUTTING TECHNOLOGY
-              </span>
-            </h1>
-
-            {/* Subtitle */}
-            <h2 className="text-sm sm:text-lg lg:text-xl font-semibold text-orange-200 mb-4 max-w-5xl mx-auto">
-              FROM INTRICATE ARCHITECTURAL DESIGNS TO HEAVY-DUTY INDUSTRIAL
-              COMPONENTS, WE TURN YOUR CAD DRAWINGS INTO REALITY.
-            </h2>
-
-            {/* Description */}
-            <p className="text-sm sm:text-base md:text-lg text-white/90 max-w-4xl lg:max-w-5xl mx-auto mb-6 leading-relaxed font-medium">
-              Our advanced laser cutting technology delivers precise, efficient,
-              and consistent results for intricate designs and complex metal
-              components. Delivering fast, high-volume production with tight
-              tolerances and minimal material waste.
-            </p>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-5xl mx-auto mt-10">
-              {stats.map((s, idx) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.label}
-                    className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-white/20 hover:bg-white/15 transition-all hover:scale-105 text-center"
-                  >
-                    <div className="flex flex-col items-center gap-3">
-                      <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                        <Icon className="text-orange-200" size={24} />
-                      </div>
-                      <div className="text-2xl sm:text-3xl font-bold text-white">
-                        {s.value}
-                      </div>
-                      <div className="text-xs sm:text-sm text-white/80 font-medium text-center">
-                        {s.label}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <ServiceSooller />
-      </header>
-
-      {/* ─── ABOUT MACHINE SECTION (From PDF Page 2) ─── */}
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Machine Description */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-100 text-orange-700 text-xs font-bold uppercase tracking-wider">
-                Industrial Precision Machine
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
-                About Our <span className="text-orange-600">Laser Cutting</span> Machine
-              </h2>
-              <div className="p-6 rounded-2xl bg-white border border-gray-200/80 shadow-lg shadow-gray-100/50 space-y-4">
-                <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-                  Laser cutting uses a <strong>computer-guided, focused light beam</strong> to melt
-                  or vaporize metals like stainless steel, aluminum, and mild steel with
-                  extreme precision.
-                </p>
-                <p className="text-gray-600 text-base leading-relaxed">
-                  Delivering fast, efficient results suitable for <strong>mass production</strong>,
-                  it handles intricate designs and tight tolerances across varying
-                  thicknesses—depending on laser power—while <strong>keeping material waste to a minimum</strong>.
-                </p>
-              </div>
-
-              {/* Key Technical Highlights */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-orange-50/70 border border-orange-100">
-                  <CheckCircle className="text-orange-600 flex-shrink-0 mt-0.5" size={18} />
-                  <span className="text-sm font-semibold text-gray-800">
-                    Computer-Guided CNC Precision
-                  </span>
-                </div>
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-orange-50/70 border border-orange-100">
-                  <CheckCircle className="text-orange-600 flex-shrink-0 mt-0.5" size={18} />
-                  <span className="text-sm font-semibold text-gray-800">
-                    Tight Tolerances Across Thicknesses
-                  </span>
-                </div>
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-orange-50/70 border border-orange-100">
-                  <CheckCircle className="text-orange-600 flex-shrink-0 mt-0.5" size={18} />
-                  <span className="text-sm font-semibold text-gray-800">
-                    Burr-Free, Smooth Edge Quality
-                  </span>
-                </div>
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-orange-50/70 border border-orange-100">
-                  <CheckCircle className="text-orange-600 flex-shrink-0 mt-0.5" size={18} />
-                  <span className="text-sm font-semibold text-gray-800">
-                    Minimum Material Scrap & Waste
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Machine Showcase Image */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-orange-100/80 bg-white group hover:shadow-orange-500/10 transition-all duration-500">
-                <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-orange-500/10 to-transparent rounded-bl-3xl pointer-events-none" />
-                <img
-                  src="/image copy 2.png"
-                  alt="About Our Laser Cutting Machine at ATC Al Suwaidi"
-                  title="Al Suwaidi Laser Cutting Machine"
-                  className="w-full h-auto max-h-[500px] object-contain sm:object-cover mx-auto transform group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 to-zinc-900 text-white flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold text-orange-400 uppercase tracking-wider">
-                      CNC Fiber Laser Technology
-                    </p>
-                    <p className="text-sm font-semibold text-white">
-                      High-Precision Heavy-Duty Metal Fabrication
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 flex-shrink-0">
-                    <Sparkles size={20} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── CAPABILITIES GRID (From PDF Page 2) ─── */}
-      <section className="py-20 bg-gradient-to-b from-orange-50/40 via-white to-slate-50 relative overflow-hidden">
-        {/* Subtle decorative background elements */}
-        <div className="absolute top-10 right-10 w-80 h-80 bg-orange-200/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-red-100/30 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider">
-              Core Capabilities
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-              Our Laser Cutting <span className="text-orange-600">Capabilities</span>
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Engineered for versatility, accuracy and speed. We handle full turnkey laser
-              cutting projects for contractors, manufacturers and creative designers across Qatar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {capabilities.map((c, i) => {
-              const Icon = c.icon;
-              return (
-                <div
-                  key={i}
-                  className="p-8 rounded-3xl bg-white border border-orange-100/80 hover:border-orange-500/50 transition-all duration-300 hover:-translate-y-2 group shadow-sm hover:shadow-xl relative overflow-hidden flex flex-col justify-between"
-                >
-                  <div className="absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl from-orange-100/70 to-transparent rounded-bl-3xl pointer-events-none group-hover:from-orange-200/70 transition-all duration-300" />
-
-                  <div>
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white mb-6 shadow-md shadow-orange-500/20 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300">
-                      <Icon size={26} />
-                    </div>
-
-                    <span className="inline-block text-xs font-bold text-orange-600 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/60 mb-3 uppercase tracking-wide">
-                      {c.highlight}
-                    </span>
-
-                    <h3 className="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors mb-3 leading-snug">
-                      {c.title}
-                    </h3>
-
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {c.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── METALS WE CUT (Material Compatibility From PDF Page 2) ─── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider">
-              Material Compatibility
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-              Metals <span className="text-orange-600">We Cut</span>
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              We work with a wide range of materials and grades, delivering pristine cuts
-              optimized for each material's unique thermal properties.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {metals.map((m, i) => (
-              <div
-                key={i}
-                className="rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-orange-100/80 bg-white hover:border-orange-500/50 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 group relative overflow-hidden flex flex-col justify-between"
-              >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-orange-100/50 to-transparent rounded-bl-3xl pointer-events-none group-hover:from-orange-200/60 transition-all duration-300" />
-
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200/60">
-                      {m.tag}
-                    </span>
-                    <CheckCircle className="text-green-600" size={18} />
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1.5 group-hover:text-orange-600 transition-colors">
-                    {m.name}
-                  </h3>
-
-                  <p className="text-xs font-semibold text-orange-600/80 mb-3 tracking-wide">
-                    {m.grades}
-                  </p>
-
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    {m.desc}
-                  </p>
-                </div>
-              </div>
+          {/* Subtle Top-Left Concentric Orange Glow & Arcs */}
+          <div className="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FF5500]/15 blur-3xl pointer-events-none" />
+          <svg
+            className="hidden sm:block absolute top-0 left-0 w-[420px] h-[320px] pointer-events-none opacity-35"
+            viewBox="0 0 420 320"
+            fill="none"
+            aria-hidden="true"
+          >
+            {[90, 125, 160, 195, 230, 265, 300].map((r) => (
+              <circle
+                key={r}
+                cx="30"
+                cy="20"
+                r={r}
+                stroke="#FF5500"
+                strokeWidth="0.9"
+                strokeOpacity="0.45"
+              />
             ))}
+          </svg>
 
-            {/* CTA Card inside Grid */}
-            <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-orange-500 to-red-600 text-white flex flex-col justify-between shadow-xl relative overflow-hidden group hover:-translate-y-1.5 transition-all duration-300">
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+          {/* Hero Text & CTA Container */}
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+            <div className="max-w-xl">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold uppercase tracking-tight leading-[1.08] text-white">
+                PRECISION
+                <br />
+                LASER CUTTING
+                <br />
+                FOR THE FUTURE
+              </h1>
 
-              <div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/20 text-white uppercase tracking-wider inline-block">
-                  Custom Materials
-                </span>
-                <h3 className="text-lg sm:text-xl font-bold mt-4 mb-2 leading-snug">
-                  Need a Specific Alloy or Thickness?
-                </h3>
-                <p className="text-xs sm:text-sm text-orange-100 leading-relaxed">
-                  Send us your CAD file and material requirements for an instant feasibility review
-                  and quote.
-                </p>
-              </div>
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base text-gray-200/95 leading-relaxed max-w-md sm:max-w-lg">
+                Through our advanced technology and skilled artisans, we transform
+                your ideas into tangible creations, paving the way for
+                innovation and excellence.
+              </p>
 
-              <div className="pt-6">
+              {/* Action Buttons: Full-width stacked on phone, inline on tablet/desktop */}
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <Link
                   to="/get-quote"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-white text-orange-600 font-semibold text-sm hover:bg-orange-50 transition-colors shadow-md"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#FF5500] hover:bg-[#e64a00] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 sm:py-3 rounded-[2px] transition-colors shadow-lg shadow-orange-950/30"
                 >
-                  <span>Submit CAD File</span>
+                  <span>GET A QUOTE</span>
                   <ArrowRight size={16} />
+                </Link>
+
+                <a
+                  href="#our-service"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 border border-white/60 hover:border-white hover:bg-white/10 bg-black/25 backdrop-blur-xs text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 sm:py-3 rounded-[2px] transition-colors"
+                >
+                  <span>LEARN MORE</span>
+                  <ArrowRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bright Orange Stats Strip: 2x2 on Phone, 4 Columns on Desktop */}
+        <div className="relative z-10 bg-[#FF4D00] text-white">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-9">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 lg:gap-8 text-center">
+              {heroStats.map((item) => (
+                <div key={item.label} className="px-1 sm:px-2">
+                  <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                    {item.value}
+                  </div>
+                  <div className="mt-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                    {item.label}
+                  </div>
+                  <p className="mt-1.5 text-[11px] sm:text-xs text-white/90 leading-relaxed max-w-[220px] mx-auto">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* ─── PARTNER / TECHNOLOGY LOGOS STRIP (Black Bar) ─── */}
+      <section
+        aria-label="Laser Technology Partners"
+        className="bg-black text-white py-6 sm:py-7 overflow-hidden"
+      >
+        {/* Desktop: 5 centered logos */}
+        <div className="hidden md:flex max-w-6xl mx-auto px-8 lg:px-12 items-center justify-between gap-8">
+          {partnerLogos.map((logo) => (
+            <div
+              key={logo.name}
+              className="opacity-90 hover:opacity-100 transition-opacity"
+            >
+              {logo.render()}
+            </div>
+          ))}
+        </div>
+
+        {/* Phone: Continuous horizontal strip with left/right peek */}
+        <div className="md:hidden relative w-full overflow-hidden">
+          <motion.div
+            className="flex items-center gap-10 w-max"
+            animate={{ x: ["-10%", "-60%"] }}
+            transition={{
+              x: { repeat: Infinity, duration: 16, ease: "linear" },
+            }}
+          >
+            {[...partnerLogos, ...partnerLogos].map((logo, idx) => (
+              <div key={`${logo.name}-${idx}`} className="shrink-0 opacity-95">
+                {logo.render()}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ─── OUR SERVICE SHOWCASE SECTION (3-col Desktop / Swipeable Carousel Phone) ─── */}
+      <section id="our-service" className="py-14 sm:py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          {/* Eyebrow + Main Heading */}
+          <div className="max-w-3xl mb-8 sm:mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+              OUR SERVICE
+            </p>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase tracking-tight leading-[1.15] text-[#141414]">
+              TRANSFORMATIONS MADE REAL THROUGH
+              <br className="hidden sm:block" /> PRECISION AND EXPERTISE.
+            </h2>
+          </div>
+
+          {/* Cards: Horizontal peek-carousel on phone, 3-column grid on md+ */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-2 -mx-5 px-5 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {featuredServices.map((service) => (
+              <article
+                key={service.title}
+                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  <h3 className="mt-4 sm:mt-5 text-base sm:text-[17px] font-extrabold uppercase tracking-tight text-[#141414]">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs sm:text-[13px] text-gray-500 leading-relaxed line-clamp-4">
+                    {service.desc}
+                  </p>
+                </div>
+
+                <div className="mt-4 sm:mt-5">
+                  <a
+                    href={service.href}
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5500] hover:text-[#d94600] transition-colors"
+                  >
+                    <span>READ MORE</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Bottom CTA: Full-width on phone, inline on desktop */}
+          <div className="mt-8 sm:mt-10">
+            <Link
+              to="/services"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 border border-[#FF5500] text-[#FF5500] hover:bg-[#FF5500] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 md:py-3 rounded-[2px] transition-colors"
+            >
+              <span>SEE ALL SERVICE</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── ABOUT US SECTION ─── */}
+      <section className="py-14 sm:py-16 lg:py-20 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* Left Image */}
+            <div className="lg:col-span-6 overflow-hidden bg-white group">
+              <img
+                src="/Industrial Laser Cutting and Machined Parts.png"
+                alt="Industrial Laser Cutting and Machined Parts"
+                className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+
+            {/* Right Text Content */}
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+                ABOUT US
+              </p>
+
+              <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase tracking-tight leading-[1.15] text-[#141414]">
+                CRAFTING PRECISION
+                <br />
+                WITH EVERY CUT
+              </h2>
+
+              <p className="mt-4 text-xs sm:text-sm text-gray-500 leading-relaxed max-w-lg">
+                At Al Suwaidi Technical Center, we transform challenges into
+                crafted solutions with advanced laser cutting technology and
+                expert artisans. We meet the evolving needs of our clients and
+                industries by driving positive change through precision,
+                innovation, and quality.
+              </p>
+
+              <div className="mt-6 sm:mt-7">
+                <Link
+                  to="/about"
+                  className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 border border-[#FF5500] text-[#FF5500] hover:bg-[#FF5500] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 md:py-3 rounded-[2px] transition-colors"
+                >
+                  <span>LEARN MORE</span>
+                  <ArrowRight size={15} />
                 </Link>
               </div>
             </div>
@@ -437,156 +438,257 @@ export default function LaserCutting() {
         </div>
       </section>
 
-      {/* ─── APPLICATIONS & EXAMPLES (From PDF Page 2) ─── */}
-      <section className="py-20 bg-gradient-to-b from-white via-orange-50/30 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-orange-100 border border-orange-200 text-orange-700 text-xs font-bold uppercase tracking-wider">
-              Proven Project Examples
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 tracking-tight">
-              Applications & <span className="text-orange-600">Examples</span>
-            </h2>
-            <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Precision cutting for industrial, architectural, decorative, and custom metal applications.
-            </p>
+      {/* ─── WHY YOU CHOOSE US SECTION (Photos Top on Phone / Right on Desktop) ─── */}
+      <section className="py-14 sm:py-16 lg:py-20 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* Left Text Content on Desktop, Bottom on Phone */}
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+                WHY YOU CHOOSE US
+              </p>
 
-            {/* Filter buttons */}
-            <div className="flex flex-wrap justify-center gap-2 pt-4">
-              {[
-                { id: "all", label: "All Works" },
-                { id: "architectural", label: "Architectural & Gates" },
-                { id: "decorative", label: "Artwork & Signage" },
-                { id: "industrial", label: "Industrial & Pipes" },
-              ].map((f) => (
-                <button
-                  key={f.id}
-                  onClick={() => setActiveCategory(f.id)}
-                  className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                    activeCategory === f.id
-                      ? "bg-orange-600 text-white shadow-md shadow-orange-500/25"
-                      : "bg-white text-gray-700 border border-orange-100 hover:bg-orange-50/60"
-                  }`}
+              <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase tracking-tight leading-[1.15] text-[#141414]">
+                BUILDING TRUST WITH
+                <br />
+                QUALITY AND PRECISION
+              </h2>
+
+              <p className="mt-4 text-xs sm:text-sm text-gray-500 leading-relaxed max-w-lg">
+                We transform your concepts into reality with our commitment to
+                excellence, precision, and innovation. Choose us for results
+                that not only meet but exceed your expectations, ensuring
+                long-term success and value in every project.
+              </p>
+
+              <ul className="mt-6 space-y-3">
+                {whyChoosePoints.map((point) => (
+                  <li key={point} className="flex items-start gap-3">
+                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[#FF5500] shrink-0" />
+                    <span className="text-xs sm:text-sm font-semibold text-[#1E1E1E]">
+                      {point}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7">
+                <a
+                  href="#our-project"
+                  className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 border border-[#FF5500] text-[#FF5500] hover:bg-[#FF5500] hover:text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 md:py-3 rounded-[2px] transition-colors"
                 >
-                  {f.label}
+                  <span>READ MORE</span>
+                  <ArrowRight size={15} />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Image on Desktop, Top on Phone */}
+            <div className="lg:col-span-6 order-1 lg:order-2 overflow-hidden bg-white group">
+              <img
+                src="/Industrial Steelworking_ Sparks, Gears, and Welding.png"
+                alt="Industrial Steelworking: Sparks, Gears, and Welding"
+                className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── OUR PROJECT DARK SHOWCASE SECTION ─── */}
+      <section id="our-project" className="relative bg-[#060606] text-white py-14 sm:py-18 lg:py-20 overflow-hidden">
+        {/* Subtle Orange Ambient Glow & Sweeping Wave Lines */}
+        <div className="absolute -top-28 -left-28 w-80 h-80 sm:w-[440px] sm:h-[440px] rounded-full bg-[#FF4D00]/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 right-10 w-80 h-80 rounded-full bg-[#FF4D00]/10 blur-3xl pointer-events-none" />
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none opacity-40"
+          viewBox="0 0 1440 700"
+          fill="none"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {[0, 14, 28, 42, 56, 70, 84, 98, 112, 126].map((offset) => (
+            <path
+              key={offset}
+              d={`M -120 ${-40 + offset} C 320 ${260 + offset * 0.7}, 760 ${520 - offset * 0.4}, 1560 ${120 + offset}`}
+              stroke="#FF5500"
+              strokeWidth="0.9"
+              strokeOpacity="0.32"
+            />
+          ))}
+        </svg>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          {/* Header Row: Left Title, Right Copy + Square Nav Arrows */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9 sm:mb-12">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+                OUR PROJECT
+              </p>
+              <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[36px] font-extrabold uppercase tracking-tight leading-[1.15] text-white">
+                EXPLORE OUR PRECISION
+                <br />
+                AND EXPERTISE.
+              </h2>
+            </div>
+
+            <div className="max-w-md">
+              <p className="text-xs sm:text-sm text-gray-300/90 leading-relaxed">
+                We take pride in the lasting impact our steel cutting projects
+                have on various industries. They stand as a testament to our
+                dedication to precision and our mission to advance quality
+                through innovative cutting solutions.
+              </p>
+
+              <div className="mt-5 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => scrollProjects("left")}
+                  aria-label="Previous project"
+                  className="w-10 h-10 bg-[#FF4D00] hover:bg-[#e64500] text-white flex items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft size={16} />
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => scrollProjects("right")}
+                  aria-label="Next project"
+                  className="w-10 h-10 border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center rounded-[2px] transition-colors cursor-pointer"
+                >
+                  <ArrowRight size={16} />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Applications Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredApps.map((app, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-orange-100/80 shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1.5 flex flex-col justify-between"
+          {/* Horizontal Scrollable Project Cards: 1 + Peek on Phone, 4 Across on Desktop */}
+          <div
+            ref={projectTrackRef}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-5 -mx-5 px-5 lg:mx-0 lg:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {showcaseProjects.map((project, idx) => (
+              <button
+                key={`${project.src}-${idx}`}
+                type="button"
+                onClick={() => setSelectedImage(project.src)}
+                className="shrink-0 w-[82%] sm:w-[46%] lg:w-[24%] snap-start aspect-[4/4.4] overflow-hidden bg-zinc-900 group cursor-pointer text-left"
               >
-                <div className="relative h-60 sm:h-64 overflow-hidden bg-zinc-900">
-                  <img
-                    src={app.image}
-                    alt={app.title}
-                    title={app.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
-
-                  <button
-                    onClick={() => setSelectedImage(app.image)}
-                    className="absolute top-3 right-3 p-2 rounded-xl bg-black/50 backdrop-blur-md text-white hover:bg-orange-600 transition-colors shadow-md"
-                    aria-label="Enlarge image"
-                  >
-                    <Maximize2 size={16} />
-                  </button>
-
-                  <span className="absolute bottom-3 left-3 text-xs font-semibold px-3 py-1 rounded-full bg-orange-600 text-white uppercase tracking-wider shadow-md">
-                    {app.category}
-                  </span>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-1.5 group-hover:text-orange-600 transition-colors leading-snug">
-                      {app.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {app.desc}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-orange-50 flex items-center justify-between text-xs font-medium text-orange-600">
-                    <span>Precision Cut at ATC Qatar</span>
-                    <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </div>
-              </div>
+                <img
+                  src={project.src}
+                  alt={project.alt}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── DIRECT CONTACT & QUOTE SECTION (From PDF Page 1) ─── */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-bold text-orange-600 uppercase tracking-widest">
-              Get Started Today
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
-              Ready to Turn Your <span className="text-orange-600">CAD Drawings</span> into Reality?
-            </h2>
-            <p className="text-gray-600 text-base sm:text-lg">
-              Contact our engineering team in Industrial Area, Doha or send your drawings for a rapid quotation.
+      {/* ─── NEWS & ARTICLE SECTION (3-col Desktop / Swipeable Carousel Phone) ─── */}
+      <section className="py-14 sm:py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-3xl mb-8 sm:mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+              NEWS &amp; ARTICLE
             </p>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase tracking-tight leading-[1.15] text-[#141414]">
+              LATEST UPDATES AND INSIGHTS
+              <br className="hidden sm:block" /> ON STEEL CUTTING.
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Phone Card */}
-            <div className="p-8 rounded-3xl bg-orange-50/60 border border-orange-100 text-center space-y-3 hover:shadow-lg transition-all">
-              <div className="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center mx-auto shadow-md">
-                <Phone size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900">Direct Phone Support</h3>
-              <div className="space-y-1 text-sm font-semibold text-gray-700">
-                <p><a href="tel:+97451379369" className="hover:text-orange-600">+974 51379369</a></p>
-                <p><a href="tel:+97451711104" className="hover:text-orange-600">+974 5171 1104</a></p>
-                <p><a href="tel:+97444601087" className="hover:text-orange-600">+974 44601087</a></p>
-              </div>
-            </div>
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-2 -mx-5 px-5 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {newsArticles.map((article) => (
+              <article
+                key={article.title}
+                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="relative aspect-square sm:aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <span className="absolute top-0 left-0 bg-[#FF4D00] text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5">
+                      {article.date}
+                    </span>
+                  </div>
 
-            {/* Email Card */}
-            <div className="p-8 rounded-3xl bg-orange-50/60 border border-orange-100 text-center space-y-3 hover:shadow-lg transition-all">
-              <div className="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center mx-auto shadow-md">
-                <Mail size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900">Official Emails</h3>
-              <div className="space-y-1 text-xs sm:text-sm text-gray-700 break-all font-medium">
-                <p><a href="mailto:sales@alsuwaiditechnical.com" className="font-bold text-orange-600 hover:underline">sales@alsuwaiditechnical.com</a></p>
-                <p><a href="mailto:info@alsuwaiditechnical.com" className="hover:text-orange-600">info@alsuwaiditechnical.com</a></p>
-                <p><a href="mailto:suwaidigroup@yahoo.com" className="hover:text-orange-600">suwaidigroup@yahoo.com</a></p>
-              </div>
-            </div>
+                  <h3 className="mt-4 sm:mt-5 text-base sm:text-[17px] font-extrabold uppercase tracking-tight text-[#141414] leading-snug">
+                    {article.title}
+                  </h3>
 
-            {/* Location Card */}
-            <div className="p-8 rounded-3xl bg-orange-50/60 border border-orange-100 text-center space-y-3 hover:shadow-lg transition-all">
-              <div className="w-14 h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center mx-auto shadow-md">
-                <MapPin size={24} />
-              </div>
-              <h3 className="text-lg font-bold text-gray-900">Workshop & Office</h3>
-              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                Street No. 18, Gate No. 35, P.O. Box – 40600,<br />
-                Industrial Area, Doha, Qatar
+                  <p className="mt-2 text-xs sm:text-[13px] text-gray-500 leading-relaxed line-clamp-4">
+                    {article.desc}
+                  </p>
+                </div>
+
+                <div className="mt-4 sm:mt-5">
+                  <Link
+                    to="/blog"
+                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5500] hover:text-[#d94600] transition-colors"
+                  >
+                    <span>READ MORE</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── OUR FAQS ACCORDION SECTION ─── */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-4">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+                OUR FAQS
+              </p>
+              <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-[34px] font-extrabold uppercase tracking-tight leading-[1.15] text-[#141414]">
+                FREQUENTLY ASKED
+                <br />
+                QUESTIONS
+              </h2>
+              <p className="hidden lg:block mt-4 text-sm text-gray-500 leading-relaxed">
+                Quick answers about materials, tolerances, custom CAD file
+                support, and turnaround times at Al Suwaidi Technical Center.
               </p>
             </div>
-          </div>
 
-          <div className="mt-12 text-center">
-            <Link
-              to="/get-quote"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold text-lg shadow-xl shadow-orange-500/25 transition-all transform hover:-translate-y-0.5"
-            >
-              <span>Submit Your Project Requirements Online</span>
-              <ArrowRight size={20} />
-            </Link>
+            <div className="lg:col-span-8 divide-y divide-gray-200 border-b border-gray-200">
+              {faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.q} className="py-4 sm:py-5">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 text-left cursor-pointer group"
+                    >
+                      <span className="text-sm sm:text-base font-medium text-[#1E1E1E] group-hover:text-[#FF5500] transition-colors leading-snug">
+                        {faq.q}
+                      </span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-gray-600 transition-transform duration-300 ${
+                          isOpen ? "rotate-0 text-[#FF5500]" : "rotate-180"
+                        }`}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <p className="mt-3 pr-8 text-xs sm:text-sm text-gray-500 leading-relaxed">
+                        {faq.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
