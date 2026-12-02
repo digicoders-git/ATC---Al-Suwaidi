@@ -29,7 +29,7 @@ export default function AboutHero() {
         />
 
         {/* Brand Gradient & Readability Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/80 via-orange-700/80 to-red-600/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/65 via-orange-700/65 to-red-600/65"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-black/20"></div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
