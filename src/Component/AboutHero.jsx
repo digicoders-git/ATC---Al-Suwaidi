@@ -20,12 +20,19 @@ export default function AboutHero() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800 mt-0 lg:mt-10">
       {/* HERO SECTION */}
-      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600/90 via-orange-700/85 to-red-600/90">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent"></div>
+      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-slate-900">
+        {/* Background Group Image */}
+        <img
+          src="/atc_groupicture_A40I5341.jpg.jpeg"
+          alt="Al Suwaidi Technical Center Team"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        {/* Brand Gradient & Readability Overlays */}
+        <div className="absolute inset-0 bg-gradient-to-br from-orange-600/80 via-orange-700/80 to-red-600/80"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/15 to-black/20"></div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
           <div className="text-center">
             {/* Badge */}
             <motion.div
