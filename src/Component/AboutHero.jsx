@@ -20,10 +20,10 @@ export default function AboutHero() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800 mt-0 lg:mt-10">
       {/* HERO SECTION */}
-      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
+      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600/90 via-orange-700/85 to-red-600/90">
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent"></div>
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
           <div className="text-center">
