@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FaHandshake, FaUsers, FaQuoteLeft, FaCheckCircle, FaStar } from "react-icons/fa";
+import { bidirectionalViewport, SCROLL_EASE } from "./ScrollReveal";
 
 export default function CustomerCommitment() {
   const commitments = [
@@ -18,60 +19,48 @@ export default function CustomerCommitment() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white via-gray-50 to-white relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-orange-200/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-200/20 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section
+      className="py-10 md:py-12 bg-gradient-to-b from-white via-gray-50 to-white relative overflow-hidden"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 space-y-8 md:space-y-10">
         {/* Customer Commitment Section */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-20"
+          initial={{ opacity: 0, x: -55 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-200 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg">
-                <FaHandshake className="text-white text-2xl" />
+          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md shrink-0">
+                <FaHandshake className="text-white text-xl" />
               </div>
               <div>
-                <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">Customer Commitment</h2>
-                <div className="h-1 w-20 bg-gradient-to-r from-orange-500 to-red-500 rounded-full mt-2" />
+                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">Customer Commitment</h2>
+                <div className="h-0.5 w-16 bg-gradient-to-r from-orange-500 to-red-500 mt-1.5" />
               </div>
             </div>
 
-            <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            <p className="text-gray-700 text-sm md:text-base leading-relaxed mb-6 font-normal">
               Customer satisfaction is central to everything we do. We work closely with our clients to understand their operational needs and deliver solutions that are practical, efficient, and dependable.
             </p>
 
-            <div className="mb-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">Our commitment includes:</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="mb-6">
+              <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">Our commitment includes:</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {commitments.map((commitment, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <FaCheckCircle className="text-orange-500 mt-1 flex-shrink-0" size={16} />
-                    <span className="text-gray-700">{commitment}</span>
-                  </motion.div>
+                  <div key={index} className="flex items-start gap-2.5">
+                    <FaCheckCircle className="text-orange-500 mt-1 flex-shrink-0 text-sm" />
+                    <span className="text-gray-700 text-sm md:text-base font-normal">{commitment}</span>
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 border border-orange-100">
-              <p className="text-gray-700 text-lg font-medium italic text-center">
+            <div className="bg-orange-50/70 rounded-none p-5 border border-orange-200/80">
+              <p className="text-gray-700 text-sm md:text-base font-medium italic text-center">
                 "We measure our success not only by project completion, but by lasting client relationships."
               </p>
             </div>
@@ -80,37 +69,39 @@ export default function CustomerCommitment() {
 
         {/* Managing Director Message */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-20"
+          initial={{ opacity: 0, x: 55 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-3xl p-8 lg:p-12 border border-orange-100 hover:shadow-2xl transition-all duration-300">
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center gap-2 bg-orange-100 px-6 py-3 rounded-full mb-6">
-                <FaQuoteLeft className="text-orange-600" />
-                <span className="text-orange-800 font-semibold">Leadership Message</span>
+          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+            <div className="text-center mb-6">
+              <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 px-4 py-1.5 rounded-none mb-4">
+                <FaQuoteLeft className="text-orange-600 text-xs" />
+                <span className="text-orange-700 font-semibold text-xs uppercase tracking-wider">
+                  Leadership Message
+                </span>
               </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">
                 Message from the <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">Managing Director</span>
               </h2>
             </div>
 
             <div className="max-w-4xl mx-auto">
-              <div className="flex items-center justify-center mb-6">
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg">
-                  <FaUsers className="text-white text-2xl" />
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-14 h-14 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md">
+                  <FaUsers className="text-white text-xl" />
                 </div>
               </div>
 
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-gray-900">Rashid Abdullah Al Suwaidi</h3>
-                <p className="text-lg font-semibold text-orange-600">Managing Director</p>
-                <p className="text-gray-600">Al Suwaidi Technical Center</p>
+              <div className="text-center mb-6">
+                <h3 className="text-xl font-bold text-gray-900">Rashid Abdullah Al Suwaidi</h3>
+                <p className="text-sm font-semibold text-orange-600">Managing Director</p>
+                <p className="text-xs text-gray-500 mt-0.5">Al Suwaidi Technical Center</p>
               </div>
 
-              <blockquote className="text-gray-700 text-lg leading-relaxed space-y-4 italic">
+              <blockquote className="text-gray-700 text-sm md:text-base leading-relaxed space-y-3 italic font-normal bg-orange-50/40 border-l-4 border-orange-500 p-5 md:p-6">
                 <p>
                   "Since the establishment of Al Suwaidi Technical Center in 1991, our journey has been guided by a clear commitment to quality workmanship, reliability, and responsible engineering practices."
                 </p>
@@ -125,10 +116,10 @@ export default function CustomerCommitment() {
                 </p>
               </blockquote>
 
-              <div className="mt-8 flex items-center justify-center gap-3">
-                <div className="h-1 w-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full" />
-                <FaStar className="text-orange-500" />
-                <div className="h-1 w-16 bg-gradient-to-r from-orange-500 to-red-500 rounded-full" />
+              <div className="mt-6 flex items-center justify-center gap-2">
+                <div className="h-0.5 w-12 bg-gradient-to-r from-orange-500 to-red-500" />
+                <FaStar className="text-orange-500 text-xs" />
+                <div className="h-0.5 w-12 bg-gradient-to-r from-orange-500 to-red-500" />
               </div>
             </div>
           </div>
@@ -136,47 +127,41 @@ export default function CustomerCommitment() {
 
         {/* Our People Section */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          initial={{ opacity: 0, x: -55 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-gray-200 hover:shadow-2xl transition-all duration-300">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg">
-                <FaUsers className="text-white text-2xl" />
+          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+            <div className="flex items-center gap-4 mb-5">
+              <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md shrink-0">
+                <FaUsers className="text-white text-xl" />
               </div>
               <div>
-                <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">Our People</h2>
-                <div className="h-1 w-20 bg-gradient-to-r from-orange-500 to-red-500 rounded-full mt-2" />
+                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">Our People</h2>
+                <div className="h-0.5 w-16 bg-gradient-to-r from-orange-500 to-red-500 mt-1.5" />
               </div>
             </div>
 
-            <p className="text-gray-700 text-lg leading-relaxed mb-8">
+            <p className="text-gray-700 text-sm md:text-base leading-relaxed mb-6 font-normal">
               Our people are our strongest asset. The experience, skill, and dedication of our team directly reflect the quality of work we deliver.
             </p>
 
-            <div className="mb-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-6">We place strong emphasis on:</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="mb-6">
+              <h3 className="text-base md:text-lg font-semibold text-gray-900 mb-4">We place strong emphasis on:</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {peopleValues.map((value, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <FaCheckCircle className="text-orange-500 mt-1 flex-shrink-0" size={16} />
-                    <span className="text-gray-700">{value}</span>
-                  </motion.div>
+                  <div key={index} className="flex items-start gap-2.5">
+                    <FaCheckCircle className="text-orange-500 mt-1 flex-shrink-0 text-sm" />
+                    <span className="text-gray-700 text-sm md:text-base font-normal">{value}</span>
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 border border-orange-100">
-              <p className="text-gray-700 text-lg font-medium italic text-center">
+            <div className="bg-orange-50/70 rounded-none p-5 border border-orange-200/80">
+              <p className="text-gray-700 text-sm md:text-base font-medium italic text-center">
                 "By investing in our people, we ensure continuity, consistency, and technical excellence."
               </p>
             </div>

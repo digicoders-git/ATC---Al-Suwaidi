@@ -9,6 +9,7 @@ import {
   FaCogs,
   FaHardHat,
 } from "react-icons/fa";
+import { bidirectionalViewport, SCROLL_EASE } from "./ScrollReveal";
 
 export default function TeamChart() {
   const leadership = [
@@ -16,22 +17,22 @@ export default function TeamChart() {
       name: "Rashid Abdullah Al Suwaidi",
       title: "Managing Director",
       icon: FaCrown,
-      color: "from-orange-500 to-red-500",
-      level: 1,
+      tier: "Executive Head",
+      variant: "dark",
     },
     {
       name: "K.P. Karthik",
       title: "Manager",
       icon: FaBriefcase,
-      color: "from-orange-500 to-red-500",
-      level: 2,
+      tier: "Management",
+      variant: "brand",
     },
     {
       name: "K.C. Prashannah",
-      title: "BUISNESS DEVELOPMENT EXECUTIVE",
+      title: "Business Development Executive",
       icon: FaUser,
-      color: "from-orange-500 to-red-500",
-      level: 3,
+      tier: "Business Development",
+      variant: "light",
     },
   ];
 
@@ -40,7 +41,9 @@ export default function TeamChart() {
       title: "Accountants",
       icon: FaCalculator,
       color: "from-blue-500 to-cyan-500",
-      bgColor: "from-blue-50 to-cyan-50",
+      borderColor: "border-t-blue-500",
+      lineColor: "border-blue-300",
+      tickColor: "bg-blue-400",
       members: [
         "Shanker Kasinadhan",
         "Ahmad Elhaj",
@@ -51,15 +54,19 @@ export default function TeamChart() {
     {
       title: "Engineers",
       icon: FaCogs,
-      color: "from-green-500 to-emerald-500",
-      bgColor: "from-green-50 to-emerald-50",
+      color: "from-emerald-500 to-green-600",
+      borderColor: "border-t-emerald-500",
+      lineColor: "border-emerald-300",
+      tickColor: "bg-emerald-400",
       members: ["S. Dharmalingam", "M. Anbazhagan", "N. Deva Srinivasan"],
     },
     {
       title: "Foremen",
       icon: FaHardHat,
-      color: "from-purple-500 to-pink-500",
-      bgColor: "from-purple-50 to-pink-50",
+      color: "from-orange-500 to-red-500",
+      borderColor: "border-t-orange-500",
+      lineColor: "border-orange-300",
+      tickColor: "bg-orange-400",
       members: [
         "M. Yousuf",
         "Manu Mehu",
@@ -70,177 +77,185 @@ export default function TeamChart() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 via-white to-gray-50 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-orange-200/20 rounded-full blur-3xl animate-pulse"></div>
-        <div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-red-200/20 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section
+      className="py-12 md:py-14 bg-gradient-to-b from-slate-50 via-white to-slate-50 relative overflow-hidden"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
+          className="text-center mb-8 md:mb-10"
         >
-          <div className="inline-flex items-center gap-2 bg-orange-100 px-6 py-3 rounded-full mb-6">
-            <FaUsers className="text-orange-600" />
-            <span className="text-orange-800 font-semibold">Our Team</span>
+          <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 px-4 py-1.5 rounded-none mb-3">
+            <FaUsers className="text-orange-600 text-xs" />
+            <span className="text-orange-700 font-semibold text-xs uppercase tracking-wider">
+              Our Team
+            </span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-gray-900">Meet Our</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
+          <h2 className="text-3xl md:text-4xl font-bold mb-2.5 tracking-tight">
+            <span className="text-gray-900">Meet Our </span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
               Leadership Team
             </span>
           </h2>
 
-          <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
-            Experienced professionals leading our organization with expertise
-            and dedication
+          <p className="text-gray-600 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-normal">
+            Experienced leadership and specialized departments connected in a unified reporting structure
           </p>
         </motion.div>
 
-        {/* Leadership Hierarchy */}
-        <div className="mb-20">
-          <div className="flex flex-col items-center space-y-8">
-            {leadership.map((leader, index) => (
-              <div key={index} className="flex flex-col items-center">
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    delay: index * 0.2,
-                    type: "spring",
-                    stiffness: 100,
-                  }}
-                  whileHover={{ y: -5, scale: 1.05 }}
-                  className="group relative"
-                >
-                  {/* Glow Effect */}
-                  <div
-                    className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${leader.color} opacity-0 group-hover:opacity-20 blur-xl transition-all duration-500`}
-                  />
+        {/* Unified Leadership & Department Chart Board */}
+        <div className="bg-white border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] p-5 sm:p-8 md:p-10">
+          {/* Leadership Vertical Chain */}
+          <div className="flex flex-col items-center">
+            {leadership.map((leader, index) => {
+              const Icon = leader.icon;
+              const isDark = leader.variant === "dark";
+              const isBrand = leader.variant === "brand";
 
-                  <div
-                    className={`relative bg-gradient-to-br ${leader.color} text-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 min-w-[320px] text-center`}
+              return (
+                <div key={index} className="flex flex-col items-center">
+                  <motion.div
+                    initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={bidirectionalViewport}
+                    transition={{ delay: index * 0.04, duration: 0.55, ease: SCROLL_EASE }}
+                    style={{ willChange: "transform, opacity" }}
+                    className={`relative rounded-none px-6 py-4 min-w-[260px] sm:min-w-[320px] text-center transition-[border-color,box-shadow] duration-300 ${
+                      isDark
+                        ? "bg-gradient-to-r from-slate-900 to-slate-800 text-white border-t-4 border-orange-500 shadow-[0_8px_24px_rgba(15,23,42,0.2)]"
+                        : isBrand
+                          ? "bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-[0_8px_24px_rgba(234,88,12,0.25)]"
+                          : "bg-orange-50/70 text-gray-900 border border-orange-200 border-t-4 border-t-orange-500 shadow-[0_6px_20px_rgba(234,88,12,0.1)]"
+                    }`}
                   >
-                    <div className="flex items-center justify-center mb-4">
-                      <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
-                        <leader.icon className="text-2xl text-white" />
+                    <div className="flex items-center justify-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-none flex items-center justify-center shrink-0 ${
+                          isDark || isBrand
+                            ? "bg-white/15 text-white"
+                            : "bg-gradient-to-br from-orange-500 to-red-500 text-white"
+                        }`}
+                      >
+                        <Icon className="text-base" />
+                      </div>
+                      <div className="text-left">
+                        <div
+                          className={`text-[10px] uppercase tracking-wider font-semibold ${
+                            isDark
+                              ? "text-orange-400"
+                              : isBrand
+                                ? "text-orange-100"
+                                : "text-orange-600"
+                          }`}
+                        >
+                          {leader.title}
+                        </div>
+                        <h3
+                          className={`text-sm sm:text-base font-bold leading-snug ${
+                            isDark || isBrand ? "text-white" : "text-gray-900"
+                          }`}
+                        >
+                          {leader.name}
+                        </h3>
                       </div>
                     </div>
+                  </motion.div>
 
-                    <h3 className="text-xl font-bold mb-2">{leader.name}</h3>
-                    <p className="text-orange-100 font-semibold">
-                      {leader.title}
-                    </p>
-                  </div>
-                </motion.div>
-
-                {/* Connector Line */}
-                {index < leadership.length - 1 && (
-                  <motion.div
-                    initial={{ scaleY: 0 }}
-                    whileInView={{ scaleY: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: (index + 1) * 0.2 }}
-                    className="w-1 h-12 bg-gradient-to-b from-orange-500 to-red-500 rounded-full my-4"
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Departments */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Our{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
-                Departments
-              </span>
-            </h3>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Specialized teams working together to deliver excellence
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {departments.map((dept, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-                whileHover={{ y: -10, scale: 1.02 }}
-                className="group relative"
-              >
-                {/* Background Glow */}
-                <div
-                  className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${dept.bgColor} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                />
-
-                <div className="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 h-full">
-                  {/* Department Header */}
-                  <div className="text-center mb-8">
-                    <div
-                      className={`w-20 h-20 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${dept.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <dept.icon className="text-white text-2xl" />
+                  {index < leadership.length - 1 && (
+                    <div className="flex flex-col items-center">
+                      <div className="w-0.5 h-6 bg-orange-500" />
                     </div>
+                  )}
+                </div>
+              );
+            })}
 
-                    <h4 className="text-2xl font-bold text-gray-900 mb-2">
-                      {dept.title}
-                    </h4>
-                    <div
-                      className={`h-1 w-16 mx-auto bg-gradient-to-r ${dept.color} rounded-full`}
-                    />
+            <div className="w-0.5 h-7 bg-orange-500" />
+          </div>
+
+          {/* Desktop Horizontal T-Branch Bar */}
+          <div className="hidden md:block relative h-8">
+            <div
+              className="absolute top-0 h-0.5 bg-orange-500"
+              style={{ left: "16.6667%", right: "16.6667%" }}
+            />
+            <div
+              className="absolute top-0 bottom-0 w-0.5 bg-orange-500 -translate-x-1/2"
+              style={{ left: "16.6667%" }}
+            />
+            <div
+              className="absolute top-0 bottom-0 w-0.5 bg-orange-500 -translate-x-1/2"
+              style={{ left: "50%" }}
+            />
+            <div
+              className="absolute top-0 bottom-0 w-0.5 bg-orange-500 -translate-x-1/2"
+              style={{ left: "83.3333%" }}
+            />
+          </div>
+
+          {/* 3 Department Sub-Trees */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 md:gap-6">
+            {departments.map((dept, index) => {
+              const DeptIcon = dept.icon;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={bidirectionalViewport}
+                  transition={{ delay: index * 0.08, duration: 0.75, ease: SCROLL_EASE }}
+                  className="flex flex-col"
+                >
+                  <div
+                    className={`bg-white border border-gray-200 ${dept.borderColor} border-t-4 p-4 shadow-[0_6px_18px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-10 h-10 rounded-none bg-gradient-to-br ${dept.color} flex items-center justify-center shadow-sm shrink-0`}
+                      >
+                        <DeptIcon className="text-white text-base" />
+                      </div>
+                      <div>
+                        <h4 className="text-base font-bold text-gray-900">
+                          {dept.title}
+                        </h4>
+                        <p className="text-xs text-gray-500 font-normal">
+                          {dept.members.length} Team Members
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Team Members */}
-                  <div className="space-y-3">
+                  <div className={`ml-5 pl-4 pt-3 border-l-2 ${dept.lineColor} space-y-2.5`}>
                     {dept.members.map((member, memberIndex) => (
-                      <motion.div
-                        key={memberIndex}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.2 + memberIndex * 0.1 }}
-                        className="bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors duration-200 group-hover:bg-white"
-                      >
-                        <div className="flex items-center gap-3">
+                      <div key={memberIndex} className="relative flex items-center">
+                        <span
+                          className={`absolute -left-4 top-1/2 -translate-y-1/2 w-4 h-0.5 ${dept.tickColor}`}
+                        />
+                        <div className="w-full bg-slate-50 hover:bg-white border border-gray-200/80 hover:border-orange-300 px-3.5 py-2.5 shadow-xs hover:shadow-md transition-all duration-200 flex items-center gap-2.5">
                           <div
-                            className={`w-10 h-10 rounded-xl bg-gradient-to-br ${dept.color} flex items-center justify-center flex-shrink-0`}
+                            className={`w-7 h-7 rounded-none bg-gradient-to-br ${dept.color} flex items-center justify-center flex-shrink-0`}
                           >
-                            <FaUser className="text-white text-sm" />
+                            <FaUser className="text-white text-[11px]" />
                           </div>
-                          <p className="text-gray-800 font-medium">{member}</p>
+                          <p className="text-gray-800 text-sm font-medium truncate">
+                            {member}
+                          </p>
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
-
-        {/* Team Stats */}
       </div>
     </section>
   );

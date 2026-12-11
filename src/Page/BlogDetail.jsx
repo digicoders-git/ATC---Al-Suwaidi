@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Calendar, User, Loader2, AlertCircle, ArrowRight, BookOpen, Clock } from "lucide-react";
 import { applySEO } from "../Component/SEOManager";
+import ScrollReveal from "../Component/ScrollReveal";
 
 const API_BASE = import.meta.env.VITE_BASE_URL || "http://localhost:3300";
 
@@ -50,19 +51,25 @@ export default function BlogDetail() {
 
   // Loading
   if (loading) return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 mt-20 bg-slate-50">
-      <Loader2 className="animate-spin text-orange-500" size={52} />
-      <p className="text-gray-500 font-medium text-lg">Article load ho raha hai...</p>
+    <div
+      className="min-h-screen flex flex-col items-center justify-center gap-4 mt-16 sm:mt-[72px] bg-slate-50"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <Loader2 className="animate-spin text-orange-500" size={48} />
+      <p className="text-gray-500 font-medium text-base">Article load ho raha hai...</p>
     </div>
   );
 
   // Error
   if (error) return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 mt-20 bg-slate-50">
-      <AlertCircle className="text-red-400" size={52} />
-      <p className="text-gray-600 font-bold text-xl">Article nahi mila</p>
-      <p className="text-gray-400 text-sm">{error}</p>
-      <Link to="/blog" className="mt-3 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold hover:scale-105 transition">
+    <div
+      className="min-h-screen flex flex-col items-center justify-center gap-4 mt-16 sm:mt-[72px] bg-slate-50"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <AlertCircle className="text-red-500" size={48} />
+      <p className="text-gray-700 font-bold text-xl">Article nahi mila</p>
+      <p className="text-gray-500 text-sm">{error}</p>
+      <Link to="/blog" className="mt-3 inline-flex items-center gap-2 px-6 py-2.5 rounded-none bg-gradient-to-r from-orange-500 to-red-500 text-white text-sm font-medium hover:shadow-lg transition">
         <ArrowLeft size={16} /> Back to Blog
       </Link>
     </div>
@@ -71,83 +78,83 @@ export default function BlogDetail() {
   const imageUrl = getImageUrl(blog?.image);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50" style={{ fontFamily: "'Roboto', sans-serif" }}>
 
       {/* HERO BANNER */}
-      <section className="relative mt-20 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 overflow-hidden">
+      <section className="relative mt-16 sm:mt-[72px] bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 overflow-hidden">
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-orange-400/20 rounded-full blur-3xl" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-red-500/20 rounded-full blur-3xl" />
         <div className="absolute inset-0 bg-black/10" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 pt-12 pb-20">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-16">
           {/* Back */}
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 backdrop-blur border border-white/25 text-white text-sm font-semibold hover:bg-white/25 transition mb-10"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-none bg-white/15 backdrop-blur border border-white/25 text-white text-xs sm:text-sm font-medium hover:bg-white/25 transition mb-8"
           >
             <ArrowLeft size={15} /> Back to Blog
           </Link>
 
           {/* Meta row */}
-          <div className="flex flex-wrap items-center gap-4 mb-5">
+          <div className="flex flex-wrap items-center gap-4 mb-4">
             {blog?.author && (
-              <div className="flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-1.5 border border-white/20">
-                <div className="w-6 h-6 rounded-full bg-white/30 flex items-center justify-center">
-                  <User size={12} className="text-white" />
+              <div className="flex items-center gap-2 bg-white/15 backdrop-blur rounded-none px-3.5 py-1 border border-white/20">
+                <div className="w-5 h-5 rounded-none bg-white/25 flex items-center justify-center">
+                  <User size={11} className="text-white" />
                 </div>
-                <span className="text-white text-sm font-semibold">{blog.author}</span>
+                <span className="text-white text-xs sm:text-sm font-medium">{blog.author}</span>
               </div>
             )}
             {blog?.createdAt && (
-              <div className="flex items-center gap-2 text-orange-100 text-sm">
+              <div className="flex items-center gap-1.5 text-orange-100 text-xs sm:text-sm">
                 <Calendar size={13} />
                 {formatDate(blog.createdAt)}
               </div>
             )}
-            <div className="flex items-center gap-2 text-orange-100 text-sm">
+            <div className="flex items-center gap-1.5 text-orange-100 text-xs sm:text-sm">
               <Clock size={13} />
               {Math.max(1, Math.ceil((blog?.description?.length || 0) / 1000))} min read
             </div>
           </div>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight tracking-tight">
             {blog?.heading}
           </h1>
         </div>
       </section>
 
       {/* MAIN CONTENT */}
-      <div className="max-w-4xl mx-auto px-6 pb-20">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-14 overflow-x-clip">
 
         {/* Featured Image — overlapping hero */}
         {imageUrl && (
-          <div className="relative -mt-10 mb-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+          <ScrollReveal direction="left" className="relative -mt-8 mb-8 rounded-none overflow-hidden shadow-[0_12px_34px_rgba(0,0,0,0.16)] border-4 border-white">
             <img
               src={imageUrl}
               alt={blog?.heading}
-              className="w-full h-64 md:h-[420px] object-cover"
+              className="w-full h-64 md:h-[400px] object-cover"
               onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }}
             />
-          </div>
+          </ScrollReveal>
         )}
 
         {/* Article Card */}
-        <div className="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+        <ScrollReveal direction="right" className="bg-white rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80 overflow-hidden">
 
           {/* Article header strip */}
-          <div className="h-1.5 bg-gradient-to-r from-orange-500 to-red-500" />
+          <div className="h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
-          <div className="p-8 md:p-12">
+          <div className="p-6 md:p-10">
             {/* Article label */}
-            <div className="flex items-center gap-2 mb-6">
-              <BookOpen className="text-orange-500" size={18} />
-              <span className="text-orange-500 font-bold text-sm uppercase tracking-wider">Article</span>
+            <div className="flex items-center gap-2 mb-5">
+              <BookOpen className="text-orange-500" size={17} />
+              <span className="text-orange-600 font-semibold text-xs uppercase tracking-wider">Article</span>
             </div>
 
             {/* Description / Body */}
             <div className="prose max-w-none">
-              <p className="text-gray-700 text-lg leading-8 whitespace-pre-line">
+              <p className="text-gray-700 text-base md:text-[17px] leading-relaxed whitespace-pre-line font-normal">
                 {blog?.description}
               </p>
             </div>
@@ -155,13 +162,13 @@ export default function BlogDetail() {
 
           {/* Author footer */}
           {blog?.author && (
-            <div className="border-t border-slate-100 px-8 md:px-12 py-6 bg-slate-50 flex items-center gap-4">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg flex-shrink-0">
-                <User size={20} className="text-white" />
+            <div className="border-t border-slate-100 px-6 md:px-10 py-5 bg-slate-50 flex items-center gap-4">
+              <div className="w-11 h-11 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md flex-shrink-0">
+                <User size={18} className="text-white" />
               </div>
               <div>
-                <p className="font-bold text-slate-900">{blog.author}</p>
-                <p className="text-sm text-slate-500">Al Suwaidi Technical Centre</p>
+                <p className="font-semibold text-slate-900 text-sm sm:text-base">{blog.author}</p>
+                <p className="text-xs sm:text-sm text-slate-500">Al Suwaidi Technical Centre</p>
               </div>
               {blog?.createdAt && (
                 <span className="ml-auto text-xs text-slate-400 flex items-center gap-1">
@@ -170,30 +177,30 @@ export default function BlogDetail() {
               )}
             </div>
           )}
-        </div>
+        </ScrollReveal>
 
         {/* CTA Banner */}
-        <div className="mt-10 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-2xl p-8 md:p-10 text-center text-white relative overflow-hidden">
+        <ScrollReveal direction="left" className="mt-10 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-none p-8 text-center text-white relative overflow-hidden shadow-lg">
           <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-2xl" />
-          <h3 className="text-2xl md:text-3xl font-black mb-2">Ready to Work With Us?</h3>
-          <p className="text-orange-100 mb-7 max-w-lg mx-auto text-sm md:text-base">
+          <h3 className="text-2xl md:text-3xl font-bold mb-2 tracking-tight">Ready to Work With Us?</h3>
+          <p className="text-orange-100 mb-6 max-w-lg mx-auto text-sm md:text-base font-normal">
             Qatar's most trusted engineering partner — 32+ years of precision, quality and reliability.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
+          <div className="flex flex-wrap gap-3 justify-center">
             <Link
               to="/get-quote"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl bg-white text-orange-600 font-bold hover:scale-105 transition shadow-lg text-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-none bg-white text-orange-600 font-semibold hover:bg-orange-50 transition shadow-md text-sm"
             >
               Get a Free Quote <ArrowRight size={15} />
             </Link>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border border-white/30 text-white font-bold hover:bg-white/10 transition text-sm"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-none border border-white/40 text-white font-semibold hover:bg-white/10 transition text-sm"
             >
               <ArrowLeft size={15} /> More Articles
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </div>

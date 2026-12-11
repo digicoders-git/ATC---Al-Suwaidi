@@ -1,36 +1,27 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   Phone,
   Mail,
   MapPin,
   MessageSquare,
-  Factory,
-  Shield,
   Sparkles,
   Award,
-  CheckCircle,
   ArrowRight,
-  ChevronRight,
   Clock,
-  Headphones,
-  Briefcase,
   Users,
   MessageCircle,
   Video,
   Calendar,
   Zap,
-  Check,
-  Star,
-  TrendingUp,
-  Target,
-  Globe,
   ShieldCheck,
-  FileText,
-  Download,
+  Briefcase,
 } from "lucide-react";
 import GetDemoSection from "../Component/GetDemoSection";
+import ScrollReveal, {
+  bidirectionalViewport,
+  SCROLL_EASE,
+} from "../Component/ScrollReveal";
 
 const GetQuotePage = () => {
   // Handle quick action clicks
@@ -62,55 +53,61 @@ const GetQuotePage = () => {
     {
       id: "phone",
       title: "Direct Phone Line",
-      description: "Speak with our technical experts",
+      description: "Speak directly with our technical experts for fast support",
       icon: Phone,
-      color: "from-orange-500 to-red-500",
+      accent: "from-orange-500 to-red-500",
+      badgeText: "Call Us",
       details: "+974 44601087",
-      subtext: "Tel: +974 44601087 | Cell: +974 51711104",
+      subLines: ["Tel: +974 44601087", "Cell: +974 51711104"],
       action: "Call Now",
       actionIcon: Phone,
       actionLink: "tel:+97444601087",
-      type: "phone",
+      external: false,
     },
     {
       id: "whatsapp",
       title: "WhatsApp Business",
-      description: "Quick chat with engineering team",
+      description: "Quick chat with our engineering team & share drawings",
       icon: MessageSquare,
-      color: "from-green-500 to-emerald-600",
-      details: "97451711104",
-      subtext: "Send drawings & get instant quote",
+      accent: "from-emerald-500 to-green-600",
+      badgeText: "Instant Chat",
+      details: "+974 51711104",
+      subLines: ["Send drawings & get instant quote"],
       action: "Start Chat",
       actionIcon: MessageCircle,
       actionLink: "https://wa.me/97451711104",
-      type: "whatsapp",
+      external: true,
     },
     {
       id: "email",
       title: "Email Inquiry",
-      description: "Send detailed project requirements",
+      description: "Send detailed project specs and BOQ requirements",
       icon: Mail,
-      color: "from-blue-500 to-cyan-500",
+      accent: "from-blue-500 to-cyan-600",
+      badgeText: "Email Us",
       details: "sales@alsuwaiditechnical.com",
-      subtext: "info@alsuwaiditechnical.com | suwaidigroup@yahoo.com",
+      subLines: [
+        "info@alsuwaiditechnical.com",
+        "suwaidigroup@yahoo.com",
+      ],
       action: "Send Email",
       actionIcon: Mail,
       actionLink: "mailto:sales@alsuwaiditechnical.com",
-      type: "email",
+      external: false,
     },
     {
       id: "visit",
       title: "Visit Our Facility",
-      description: "10,000 SQM manufacturing facility",
+      description: "10,000 SQM manufacturing & fabrication facility in Doha",
       icon: MapPin,
-      color: "from-purple-500 to-pink-500",
+      accent: "from-slate-700 to-slate-900",
+      badgeText: "Location",
       details: "Street No. 18, Gate No. 35",
-      subtext: "P.O. Box 40600, Industrial Area, Doha",
+      subLines: ["P.O. Box 40600, Industrial Area, Doha"],
       action: "Get Directions",
       actionIcon: MapPin,
-      actionLink:
-        "https://maps.app.goo.gl/14Age5hyyfUxqd4W8?g_st=aw",
-      type: "location",
+      actionLink: "https://maps.app.goo.gl/14Age5hyyfUxqd4W8?g_st=aw",
+      external: true,
     },
   ];
 
@@ -122,7 +119,6 @@ const GetQuotePage = () => {
       contact: "+974 44601087",
       specialization: "Industrial Engineering",
     },
-
     {
       name: "K.P. Karthik",
       role: "General Manager",
@@ -139,80 +135,129 @@ const GetQuotePage = () => {
     },
   ];
 
+  const quickActions = [
+    {
+      key: "emergency",
+      tag: "Urgent Support",
+      title: "Emergency Project",
+      desc: "Immediate response for critical breakdowns and urgent fabrication works.",
+      action: "Call Now",
+      accent: "from-orange-500 to-red-600",
+      icon: Zap,
+    },
+    {
+      key: "consultation",
+      tag: "Live Meeting",
+      title: "Technical Consultation",
+      desc: "Book an online engineering review for drawings, tolerances, and scope.",
+      action: "Book Online",
+      accent: "from-blue-500 to-cyan-600",
+      icon: Video,
+    },
+    {
+      key: "tour",
+      tag: "Industrial Area, Doha",
+      title: "Plant Visit",
+      desc: "Schedule a guided tour of our 10,000 SQM workshop and machining bays.",
+      action: "Schedule Tour",
+      accent: "from-emerald-500 to-green-600",
+      icon: Calendar,
+    },
+  ];
+
+  const processSteps = [
+    {
+      step: "01",
+      title: "Initial Contact",
+      desc: "Reach out via phone, email, or WhatsApp with your project scope or technical drawings.",
+    },
+    {
+      step: "02",
+      title: "Technical Discussion",
+      desc: "Detailed engineering review of material specs, tolerances, and standards with our team.",
+    },
+    {
+      step: "03",
+      title: "Quote & Planning",
+      desc: "Receive transparent pricing, delivery timeline, and a structured execution plan.",
+    },
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Animated Background Elements */}
+    <div
+      className="min-h-screen bg-slate-50 text-slate-800"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden mt-16 sm:mt-[72px] bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
+        <div className="absolute inset-0 bg-black/15" />
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
+          }}
+        />
 
-      <section className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-
-        {/* Animated background blobs */}
-        <div className="absolute -top-40 -left-40 w-[520px] h-[520px] bg-orange-400/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] bg-red-400/20 rounded-full blur-3xl animate-pulse" />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
           <div className="text-center">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-3 rounded-full bg-white/15 backdrop-blur-md text-white px-6 py-3 text-sm font-semibold mb-8 border border-white/20 shadow-lg"
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 rounded-none bg-white/15 backdrop-blur-md text-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider mb-5 border border-white/25 shadow-md"
             >
-              <Sparkles size={18} className="text-orange-200" />
+              <Sparkles size={14} className="text-orange-200" />
               GET INSTANT QUOTE FROM EXPERTS
             </motion.div>
 
             {/* Main Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-6"
+              transition={{ delay: 0.2 }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4 tracking-tight"
             >
-              GET YOUR CUSTOM
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-200 to-white mt-2">
-                QUOTE INSTANTLY
-              </span>
+              GET YOUR CUSTOM{" "}
+              <span className="text-orange-200">QUOTE INSTANTLY</span>
             </motion.h1>
 
             {/* Subtitle */}
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-sm sm:text-lg lg:text-xl font-semibold text-orange-100 mb-4 max-w-4xl mx-auto"
+              transition={{ delay: 0.25 }}
+              className="text-sm sm:text-base lg:text-lg font-semibold text-orange-100 mb-3 max-w-3xl mx-auto"
             >
-              Connect Directly with Our Experts
+              Connect Directly with Our Engineering &amp; Fabrication Specialists
             </motion.h2>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-lg sm:text-xl text-white/90 max-w-4xl mx-auto mb-5 leading-relaxed font-medium"
+              transition={{ delay: 0.3 }}
+              className="text-sm sm:text-base text-white/90 max-w-2xl mx-auto mb-7 leading-relaxed font-normal"
             >
               Skip the forms and waiting time. Get direct access to our
               engineering team for immediate project consultation, technical
-              discussions, and competitive pricing for your industrial
-              fabrication needs.
+              discussions, and competitive pricing for your industrial needs.
             </motion.p>
 
             {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
+              transition={{ delay: 0.35 }}
+              className="flex flex-col sm:flex-row gap-3.5 justify-center mb-10"
             >
               <a
                 href="tel:+97444601087"
-                className="group inline-flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-white text-orange-600 font-bold text-lg shadow-2xl hover:shadow-3xl transform transition-all hover:scale-105 hover:-translate-y-1"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-none bg-white text-orange-600 font-bold text-sm sm:text-base shadow-lg hover:bg-orange-50 transition-all"
               >
-                <Phone size={20} className="group-hover:animate-pulse" />
+                <Phone size={18} />
                 <span>Call Now: +974 44601087</span>
               </a>
 
@@ -220,19 +265,19 @@ const GetQuotePage = () => {
                 href="https://wa.me/97451711104"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-white font-bold text-lg hover:bg-white/20 transition-all hover:border-white/50"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-none border border-white/40 bg-white/10 backdrop-blur-sm text-white font-bold text-sm sm:text-base hover:bg-white/20 transition-all"
               >
+                <MessageSquare size={18} />
                 <span>WhatsApp Chat</span>
-                <MessageSquare size={20} />
               </a>
             </motion.div>
 
             {/* Stats Grid */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto"
+              transition={{ delay: 0.4 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto"
             >
               {[
                 { value: "32+", label: "Years Experience", icon: Award },
@@ -243,592 +288,294 @@ const GetQuotePage = () => {
                   icon: ShieldCheck,
                 },
                 { value: "24/7", label: "Support Available", icon: Clock },
-              ].map((stat, idx) => (
-                <motion.div
+              ].map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 + idx * 0.1 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all hover:scale-105"
+                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                      <stat.icon className="text-orange-200" size={24} />
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
+                      <stat.icon className="text-orange-100" size={20} />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-bold text-white">
+                    <div className="text-xl sm:text-2xl font-bold text-white leading-tight">
                       {stat.value}
                     </div>
-                    <div className="text-sm sm:text-base text-white/80 font-medium text-center">
+                    <div className="text-xs sm:text-sm text-white/85 font-medium">
                       {stat.label}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Quick Contact Cards Section */}
-      <section className="py-20 bg-gradient-to-br from-white to-slate-50">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-10 text-center">
-            <div className="inline-flex items-center gap-3 bg-gradient-to-r from-orange-100 to-red-100 px-5 py-2 rounded-full text-sm font-semibold mx-auto shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
-              CONTACT METHODS
-            </div>
-            <h2 className="mt-6 text-4xl md:text-5xl font-extrabold text-slate-900">
+      {/* UNIFIED CONTACT METHODS SECTION */}
+      <section className="py-10 md:py-12 bg-white border-b border-slate-200 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal direction="left" className="text-center max-w-2xl mx-auto mb-8">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-none mb-3">
+              Contact Methods
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               Choose Your Contact Method
             </h2>
-            <p className="mt-3 text-slate-600 max-w-2xl mx-auto font-semibold">
-              Multiple ways to connect instantly with our fabrication experts
+            <p className="mt-2 text-sm sm:text-base text-slate-600">
+              Multiple direct ways to connect instantly with our fabrication and
+              engineering team
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {/* CALL */}
-            <motion.a
-              href="tel:+97444601087"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              whileHover={{ y: -8, scale: 1.03 }}
-              className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl 
-               hover:-translate-y-3 transition-all duration-500 border border-orange-100"
-            >
-              <div className="p-7 flex flex-col min-h-[200px] cursor-pointer">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {contactMethods.map((method, idx) => (
+              <motion.div
+                key={method.id}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ delay: (idx % 4) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="group relative bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col p-6"
+              >
                 <div
-                  className="w-16 h-16 mx-auto mb-5 rounded-2xl 
-                      bg-gradient-to-br from-orange-400 to-red-500 
-                      flex items-center justify-center 
-                      shadow-orange-500/40 shadow-lg 
-                      group-hover:scale-110 transition"
-                >
-                  <Phone className="text-2xl text-white" />
+                  className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${method.accent}`}
+                />
+
+                <div className="flex items-center justify-between mb-4">
+                  <div
+                    className={`w-12 h-12 rounded-none bg-gradient-to-br ${method.accent} flex items-center justify-center shadow-sm`}
+                  >
+                    <method.icon className="text-white" size={22} />
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-none">
+                    {method.badgeText}
+                  </span>
                 </div>
 
-                <h3 className="text-slate-900 font-bold mb-2 text-center text-xl">
-                  Call Us
+                <h3 className="text-lg font-bold text-slate-900 mb-1.5">
+                  {method.title}
                 </h3>
-                <p className="text-slate-600 text-center text-sm">
-                  Tel: +974 44601087
-                </p>
-                <p className="text-orange-600 text-center text-sm font-semibold">
-                  Cell: +974 51711104
-                </p>
-              </div>
-            </motion.a>
 
-            {/* WHATSAPP */}
-            <motion.a
-              href="https://wa.me/97451711104"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              whileHover={{ y: -8, scale: 1.03 }}
-              className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl 
-               hover:-translate-y-3 transition-all duration-500 border border-orange-100"
-            >
-              <div className="p-7 flex flex-col min-h-[200px] cursor-pointer">
-                <div
-                  className="w-16 h-16 mx-auto mb-5 rounded-2xl 
-                      bg-gradient-to-br from-green-500 to-emerald-600 
-                      flex items-center justify-center 
-                      shadow-green-500/40 shadow-lg 
-                      group-hover:scale-110 transition"
-                >
-                  <MessageSquare className="text-2xl text-white" />
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  {method.description}
+                </p>
+
+                <div className="mb-5 pt-3 border-t border-slate-100 space-y-1 flex-grow">
+                  <p className="text-sm font-bold text-orange-600 break-words">
+                    {method.details}
+                  </p>
+                  {method.subLines.map((line) => (
+                    <p
+                      key={line}
+                      className="text-xs text-slate-500 break-words leading-relaxed"
+                    >
+                      {line}
+                    </p>
+                  ))}
                 </div>
 
-                <h3 className="text-slate-900 font-bold mb-2 text-center text-xl">
-                  WhatsApp
-                </h3>
-                <p className="text-slate-600 text-center text-sm">
-                  +974 51711104
-                </p>
-                <p className="text-green-600 text-center text-sm font-semibold">
-                  Chat on WhatsApp
-                </p>
-              </div>
-            </motion.a>
-
-            {/* EMAIL */}
-            <motion.a
-              href="mailto:info@alsuwaiditechnical.com"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              whileHover={{ y: -8, scale: 1.03 }}
-              className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl 
-               hover:-translate-y-3 transition-all duration-500 border border-orange-100"
-            >
-              <div className="p-7 flex flex-col min-h-[200px] cursor-pointer">
-                <div
-                  className="w-16 h-16 mx-auto mb-5 rounded-2xl 
-                      bg-gradient-to-br from-blue-500 to-cyan-500 
-                      flex items-center justify-center 
-                      shadow-blue-500/40 shadow-lg 
-                      group-hover:scale-110 transition"
+                <a
+                  href={method.actionLink}
+                  target={method.external ? "_blank" : undefined}
+                  rel={method.external ? "noopener noreferrer" : undefined}
+                  className="mt-auto inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-none text-sm font-semibold text-white bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 transition-all shadow-sm"
                 >
-                  <Mail className="text-2xl text-white" />
-                </div>
-
-                <h3 className="text-slate-900 font-bold mb-2 text-center text-xl">
-                  Email Us
-                </h3>
-                <p className="text-blue-600 text-center text-sm break-all font-semibold">
-                  sales@alsuwaiditechnical.com
-                </p>
-                <p className="text-slate-600 text-center text-sm break-all">
-                  info@alsuwaiditechnical.com
-                </p>
-                <p className="text-gray-500 text-center text-sm break-all">
-                  suwaidigroup@yahoo.com
-                </p>
-              </div>
-            </motion.a>
-
-            {/* VISIT */}
-            <motion.a
-              href="https://maps.app.goo.gl/14Age5hyyfUxqd4W8?g_st=aw"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              whileHover={{ y: -8, scale: 1.03 }}
-              className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl 
-               hover:-translate-y-3 transition-all duration-500 border border-orange-100"
-            >
-              <div className="p-7 flex flex-col min-h-[200px] cursor-pointer">
-                <div
-                  className="w-16 h-16 mx-auto mb-5 rounded-2xl 
-                      bg-gradient-to-br from-purple-500 to-pink-500 
-                      flex items-center justify-center 
-                      shadow-purple-500/40 shadow-lg 
-                      group-hover:scale-110 transition"
-                >
-                  <MapPin className="text-2xl text-white" />
-                </div>
-
-                <h3 className="text-slate-900 font-bold mb-2 text-center text-xl">
-                  Visit Us
-                </h3>
-                <p className="text-slate-600 text-center text-sm">
-                  Street No. 18, Gate No. 35
-                </p>
-                <p className="text-purple-600 text-center text-sm font-semibold">
-                  Industrial Area, Doha
-                </p>
-              </div>
-            </motion.a>
+                  <method.actionIcon size={16} />
+                  <span>{method.action}</span>
+                </a>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-24"
-        >
-          {/* Heading */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
-              Detailed Contact Methods
+      {/* EXPERT TEAM SECTION */}
+      <section className="py-10 md:py-12 bg-slate-50 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-8">
+            <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-none mb-3">
+              Leadership &amp; Engineering
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Meet Our Expert Team
             </h2>
-            <p className="text-lg text-gray-600">
-              Choose the best way to connect with our team
+            <p className="mt-2 text-sm sm:text-base text-slate-600">
+              Direct consultation with specialists in industrial fabrication,
+              machining &amp; quality control
             </p>
-          </div>
+          </ScrollReveal>
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {contactMethods.map((method, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+            {expertTeam.map((expert, idx) => (
               <motion.div
-                key={method.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: idx * 0.12,
-                  duration: 0.5,
-                  ease: "easeOut",
-                }}
-                whileHover={{ y: -10 }}
-                className="
-        group
-        rounded-3xl
-        p-8
-        border
-        bg-white
-        shadow-lg
-        hover:shadow-2xl
-        border-orange-100
-        hover:border-orange-400
-        transition-all
-        duration-500
-        flex
-        flex-col
-        text-center
-        min-h-[360px]
-      "
+                key={expert.name}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="group bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 p-6 flex flex-col"
               >
-                {/* ICON */}
-                <div className="flex justify-center mb-6">
-                  <div
-                    className="
-            w-16 h-16
-            flex items-center justify-center
-            rounded-2xl
-            bg-gradient-to-br from-orange-500 to-red-500
-            shadow-lg shadow-orange-500/30
-            group-hover:scale-110
-            transition
-          "
-                  >
-                    <method.icon className="text-white" size={28} />
+                <div className="flex items-center gap-4 mb-5 pb-4 border-b border-slate-100">
+                  <div className="w-14 h-14 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white text-xl font-bold shadow-sm">
+                    {expert.name
+                      .split(" ")
+                      .map((part) => part[0])
+                      .slice(0, 2)
+                      .join("")}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-bold text-slate-900 truncate">
+                      {expert.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-semibold text-orange-600">
+                      {expert.role}
+                    </p>
                   </div>
                 </div>
 
-                {/* TITLE */}
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
-                  {method.title}
-                </h3>
-
-                {/* DESCRIPTION */}
-                <p className="text-gray-600 text-base leading-relaxed mb-6 flex-grow">
-                  {method.description}
-                </p>
-
-                {/* CONTACT DETAILS */}
-                <div className="mb-6">
-                  {method.type === "phone" && (
-                    <a
-                      href={`tel:${method.details.replace(/\s+/g, "")}`}
-                      className="block text-lg font-semibold text-orange-600 hover:underline"
-                    >
-                      {method.details}
-                    </a>
-                  )}
-
-                  {method.type === "email" && (
-                    <a
-                      href={`mailto:${method.details}`}
-                      className="block text-sm font-bold text-orange-600 hover:underline break-all"
-                    >
-                      {method.details}
-                    </a>
-                  )}
-
-                  {method.type === "whatsapp" && (
-                    <a
-                      href={`https://wa.me/${method.details}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-lg font-semibold text-orange-600 hover:underline"
-                    >
-                      +{method.details}
-                    </a>
-                  )}
-
-                  <div className="text-sm text-gray-500 mt-1 px-4">
-                    {method.subtext}
+                <div className="space-y-2.5 mb-6 text-xs sm:text-sm text-slate-600 flex-grow">
+                  <div className="flex items-center gap-2.5">
+                    <Briefcase size={15} className="text-orange-500 shrink-0" />
+                    <span>
+                      Specialization:{" "}
+                      <strong className="text-slate-800">
+                        {expert.specialization}
+                      </strong>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Clock size={15} className="text-orange-500 shrink-0" />
+                    <span>
+                      Experience:{" "}
+                      <strong className="text-slate-800">{expert.exp}</strong>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Phone size={15} className="text-orange-500 shrink-0" />
+                    <span className="font-medium text-slate-800">
+                      {expert.contact}
+                    </span>
                   </div>
                 </div>
 
-                {/* ACTION BUTTON */}
-                <motion.a
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  href={method.actionLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-          mt-auto
-          inline-flex
-          items-center
-          justify-center
-          gap-2
-          w-full
-          py-3
-          rounded-xl
-          font-semibold
-          text-white
-          bg-gradient-to-r from-orange-500 to-red-500
-          hover:shadow-xl
-          transition
-        "
+                <button
+                  type="button"
+                  onClick={() => handleTeamContact(expert.name)}
+                  className="mt-auto w-full py-2.5 px-4 rounded-none font-semibold text-sm text-white bg-slate-900 hover:bg-orange-600 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <method.actionIcon size={18} />
-                  {method.action}
-                </motion.a>
+                  <Phone size={15} />
+                  <span>Schedule Call</span>
+                </button>
               </motion.div>
             ))}
           </div>
-        </motion.section>
-      </main>
+        </div>
+      </section>
 
-<section className="mb-32 pt-16 px-6 bg-gradient-to-b from-orange-50/50 via-white to-white">
-  <div className="max-w-5xl mx-auto">
-
-    {/* Heading */}
-    <div className="text-center mb-20 max-w-3xl mx-auto">
-      <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">
-        Meet Our Expert Team
-      </h2>
-      <p className="text-lg text-gray-600 leading-relaxed">
-        Specialists in fabrication & engineering
-      </p>
-    </div>
-
-    {/* Team Grid */}
-    <div
-      className="
-        grid
-        gap-14
-        justify-center
-        [grid-template-columns:repeat(auto-fit,minmax(280px,1fr))]
-      "
-    >
-      {expertTeam.map((expert, idx) => (
-        <motion.div
-          key={idx}
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: idx * 0.12, duration: 0.7, ease: "easeOut" }}
-          whileHover={{ y: -14 }}
-          className="
-            relative
-            group
-            bg-white/80
-            backdrop-blur-xl
-            rounded-[28px]
-            p-10
-            shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)]
-            hover:shadow-[0_35px_80px_-20px_rgba(0,0,0,0.25)]
-            transition-all
-            duration-500
-            flex
-            flex-col
-            items-center
-            text-center
-            min-h-[300px]
-            max-w-[320px]
-            mx-auto
-            border
-            border-orange-100/60
-            ring-1 ring-orange-200/40
-          "
-        >
-          {/* Premium Glow Layer */}
-          <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-orange-400/10 via-transparent to-red-500/10 opacity-0 group-hover:opacity-100 transition duration-500" />
-
-          {/* Avatar */}
-          <div className="relative w-20 h-20 mb-6 rounded-full 
-                          bg-gradient-to-br from-orange-500 to-red-600
-                          flex items-center justify-center
-                          text-white text-2xl font-bold
-                          shadow-xl shadow-orange-500/40
-                          ring-4 ring-white
-                          group-hover:scale-110 transition">
-            {expert.name[0]}
-          </div>
-
-          {/* Name */}
-          <h3 className="relative text-xl font-bold text-gray-900 mb-1 tracking-tight">
-            {expert.name}
-          </h3>
-
-          {/* Role */}
-          <p className="relative text-orange-600 font-semibold mb-3">
-            {expert.role}
-          </p>
-
-          {/* Experience */}
-          <p className="relative text-sm text-gray-600 mb-8">
-            {expert.exp} experience
-          </p>
-
-          {/* CTA */}
-          <motion.button
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => handleTeamContact(expert.name)}
-            className="
-              relative
-              mt-auto
-              w-full
-              py-3
-              rounded-xl
-              font-semibold
-              text-white
-              bg-gradient-to-r from-orange-500 to-red-500
-              shadow-lg shadow-orange-500/40
-              hover:shadow-xl
-              transition
-            "
-          >
-            Schedule Call
-          </motion.button>
-        </motion.div>
-      ))}
-    </div>
-
-  </div>
-</section>
-
-
+      {/* DEMO CTA BANNER */}
       <GetDemoSection />
 
-      <div className=" max-w-7xl  mx-auto  my-15">
-        <motion.section className="text-center">
-          <h3 className="text-3xl font-extrabold mb-10">
-            Need Immediate Assistance?
-          </h3>
+      {/* IMMEDIATE ASSISTANCE & 3-STEP PROCESS */}
+      <section className="py-10 md:py-12 bg-white overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {/* Quick Actions */}
+          <div>
+            <ScrollReveal direction="left" className="text-center max-w-2xl mx-auto mb-7">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1 rounded-none mb-2.5">
+                Fast Track Options
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                Need Immediate Assistance?
+              </h2>
+            </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {[
-              {
-                title: "Emergency Project",
-                action: "Call Now",
-                color: "from-red-500 to-orange-500",
-                icon: Zap,
-              },
-              {
-                title: "Consultation",
-                action: "Book Online",
-                color: "from-blue-500 to-cyan-500",
-                icon: Video,
-              },
-              {
-                title: "Plant Visit",
-                action: "Schedule Tour",
-                color: "from-green-500 to-emerald-500",
-                icon: Calendar,
-              },
-            ].map((item, i) => (
-              <motion.button
-                key={i}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() =>
-                  handleQuickAction(["emergency", "consultation", "tour"][i])
-                }
-                className={`py-5 rounded-2xl text-white font-bold bg-gradient-to-r ${item.color} shadow-xl hover:shadow-2xl transition cursor-pointer`}
-              >
-                <span className="flex items-center justify-center gap-3">
-                  <item.icon size={20} />
-                  <div>
-                    <div className="text-sm">{item.title}</div>
-                    <div className="text-lg">{item.action}</div>
-                  </div>
-                  <ArrowRight size={18} />
-                </span>
-              </motion.button>
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+              {quickActions.map((item, idx) => (
+                <ScrollReveal
+                  key={item.key}
+                  index={idx}
+                  delay={(idx % 3) * 0.06}
+                  className="h-full flex"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleQuickAction(item.key)}
+                    className="group relative text-left bg-slate-50 hover:bg-white rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all cursor-pointer flex flex-col w-full"
+                  >
+                    <div
+                      className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.accent}`}
+                    />
+                    <div className="flex items-center justify-between mb-4">
+                      <div
+                        className={`w-11 h-11 rounded-none bg-gradient-to-br ${item.accent} flex items-center justify-center text-white shadow-sm`}
+                      >
+                        <item.icon size={20} />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 flex-grow">
+                      {item.desc}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 group-hover:translate-x-1 transition-transform">
+                      <span>{item.action}</span>
+                      <ArrowRight size={16} />
+                    </span>
+                  </button>
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
-        </motion.section>
-        <motion.section className="my-28">
-          <div
-            className="relative rounded-3xl overflow-hidden 
-    bg-white 
-    p-10 sm:p-14 
-    border border-gray-200 
-    shadow-xl"
-          >
-            {/* Soft Decorative Accents */}
-            <div className="absolute -top-24 -left-24 w-80 h-80 bg-orange-200/40 rounded-full " />
-            <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-red-200/40 rounded-full " />
 
-            {/* Heading */}
-            <div className="relative z-10 text-center mb-14">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
+          {/* 3-Step Process */}
+          <div className="bg-slate-50 rounded-none border border-slate-200 p-6 sm:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+            <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-8">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-white border border-orange-200 px-3 py-1 rounded-none mb-2.5">
+                How It Works
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-2">
                 Our Simple 3-Step Process
               </h2>
-              <p className="text-gray-600 max-w-xl mx-auto">
-                From first contact to final delivery — simple, clear and
+              <p className="text-sm sm:text-base text-slate-600">
+                From first contact to final delivery — simple, clear, and
                 transparent
               </p>
-            </div>
+            </ScrollReveal>
 
-            {/* Steps */}
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-              {[
-                {
-                  step: "01",
-                  title: "Initial Contact",
-                  desc: "Reach out via phone, email or WhatsApp",
-                },
-                {
-                  step: "02",
-                  title: "Technical Discussion",
-                  desc: "Detailed review with our engineering team",
-                },
-                {
-                  step: "03",
-                  title: "Quote & Planning",
-                  desc: "Receive pricing, timeline & execution plan",
-                },
-              ].map((item, idx) => (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              {processSteps.map((item, idx) => (
                 <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.15 }}
-                  whileHover={{ y: -8 }}
-                  className="group relative rounded-2xl 
-          bg-white 
-          border border-gray-200 
-          p-8 text-center 
-          shadow-sm hover:shadow-xl 
-          hover:border-orange-400/60 
-          transition-all"
+                  key={item.step}
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={bidirectionalViewport}
+                  transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
+                  style={{ willChange: "transform, opacity" }}
+                  className="bg-white rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-sm hover:shadow-md transition-[border-color,box-shadow] flex flex-col"
                 >
-                  {/* Step Number */}
-                  <div
-                    className="relative mx-auto mb-6 w-16 h-16 
-            rounded-full 
-            bg-gradient-to-r from-orange-500 to-red-500 
-            flex items-center justify-center 
-            text-white text-lg font-bold 
-            shadow-lg 
-            group-hover:scale-110 transition"
-                  >
-                    {item.step}
+                  <div className="flex items-center gap-3.5 mb-3">
+                    <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white text-sm font-bold shadow-sm">
+                      {item.step}
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900">
+                      {item.title}
+                    </h3>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
-                    {item.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {item.desc}
                   </p>
-
-                  {/* Hover Glow */}
-                  <div
-                    className="absolute inset-0 rounded-2xl opacity-0 
-            group-hover:opacity-100 transition 
-            bg-gradient-to-br from-orange-400/10 to-red-400/10 
-            pointer-events-none"
-                  />
                 </motion.div>
               ))}
             </div>
           </div>
-        </motion.section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import ScrollReveal, { bidirectionalViewport, SCROLL_EASE } from "../Component/ScrollReveal";
 import GetDemoSection from "../Component/GetDemoSection";
 import MainProductsComponent from "../Component/MainProductsComponent";
 import ServiceSooller from "../Component/ServiceSooller";
@@ -256,70 +257,81 @@ const PROJECTS = [
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const categories = ["All", ...new Set(PROJECTS.map((p) => p.category))];
+  const filteredProjects =
+    activeCategory === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === activeCategory);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+    document.body.style.overflow = selected ? "hidden" : "";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelected(null);
     };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+    if (selected) {
+      window.addEventListener("keydown", onKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selected]);
 
   return (
-    <div className="min-h-screen mt-[80px] lg:mt-[40px] bg-white">
+    <div
+      className="bg-white"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* Hero Section */}
-      <section className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 pt-5 pt-lg-10">
+      <section className="relative overflow-hidden mt-16 sm:mt-[72px] bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
           <div className="text-center">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              OUR
-              PROJECTS
-              className="inline-flex items-center gap-3 rounded-full bg-white/15 backdrop-blur-md text-white px-6 py-3 text-sm font-semibold mb-8 border border-white/20 shadow-lg"
+              transition={{ delay: 0.15 }}
+              className="inline-flex items-center gap-2 rounded-none bg-white/15 backdrop-blur-md text-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider mb-5 border border-white/25 shadow-md"
             >
-              <FaRocket size={18} className="text-orange-200" />
+              <FaRocket size={13} className="text-orange-200" />
               PROJECT PORTFOLIO & ENGINEERING EXCELLENCE
             </motion.div>
 
             {/* Main Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-6"
+              transition={{ delay: 0.25 }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4 tracking-tight"
             >
-              OUR
-              <span className=" ms-4 text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-200 to-white mt-2">
+              OUR{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-100 to-white">
                 PROJECTS
               </span>
             </motion.h1>
 
             {/* Subtitle */}
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-sm sm:text-lg lg:text-xl font-semibold text-orange-100 mb-4 max-w-4xl mx-auto"
+              transition={{ delay: 0.35 }}
+              className="text-sm sm:text-base lg:text-lg font-semibold text-orange-100 mb-3 max-w-3xl mx-auto"
             >
-              Showcasing 32+ Years of Engineering Excellence & Quality
-              Craftsmanship
+              Showcasing 32+ Years of Engineering Excellence & Quality Craftsmanship
             </motion.h2>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-lg sm:text-xl text-white/90 max-w-4xl mx-auto mb-5 leading-relaxed font-medium"
+              transition={{ delay: 0.45 }}
+              className="text-sm sm:text-base text-white/90 max-w-3xl mx-auto mb-7 leading-relaxed font-normal"
             >
               Explore our comprehensive portfolio of successfully completed
               industrial projects including heavy-duty trailers, precision
@@ -330,64 +342,62 @@ export default function Projects() {
 
             {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
+              transition={{ delay: 0.55 }}
+              className="flex flex-wrap gap-3 justify-center mb-10"
             >
               <button
+                type="button"
                 onClick={() =>
                   document
                     .getElementById("projects-grid")
                     ?.scrollIntoView({ behavior: "smooth" })
                 }
-                className="group inline-flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-white text-orange-600 font-bold text-lg shadow-2xl hover:shadow-3xl transform transition-all hover:scale-105 hover:-translate-y-1"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-white text-orange-600 font-semibold text-sm shadow-lg hover:bg-orange-50 transition-all cursor-pointer"
               >
-                <FaRocket size={20} className="group-hover:animate-pulse" />
+                <FaRocket size={15} />
                 <span>View Our Projects</span>
               </button>
 
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-white font-bold text-lg hover:bg-white/20 transition-all hover:border-white/50"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none border border-white/40 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm hover:bg-white/20 transition-all"
               >
                 <span>Request Custom Project</span>
-                <FaChevronRight size={20} />
+                <FaChevronRight size={13} />
               </Link>
             </motion.div>
 
             {/* Stats Grid */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto"
+              transition={{ delay: 0.65 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-4xl mx-auto"
             >
               {[
                 { value: "3500+", label: "Projects Completed", icon: FaAward },
                 { value: "32+", label: "Years Experience", icon: FaCog },
                 { value: "80+", label: "Expert Team", icon: FaUsers },
                 { value: "98%", label: "Client Satisfaction", icon: FaAward },
-              ].map((stat, idx) => (
-                <motion.div
+              ].map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 + idx * 0.1 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all hover:scale-105"
+                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
                 >
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                      <stat.icon className="text-orange-200" size={24} />
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="p-2.5 rounded-none bg-white/15">
+                      <stat.icon className="text-orange-200" size={18} />
                     </div>
                     <div className="text-2xl sm:text-3xl font-bold text-white">
                       {stat.value}
                     </div>
-                    <div className="text-sm sm:text-base text-white/80 font-medium text-center">
+                    <div className="text-xs sm:text-sm text-white/85 font-normal text-center">
                       {stat.label}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </div>
@@ -400,71 +410,98 @@ export default function Projects() {
       {/* Projects Grid Section */}
       <section
         id="projects-grid"
-        className="py-20 bg-gradient-to-br from-white to-slate-50"
+        className="py-10 md:py-12 bg-gradient-to-br from-white to-slate-50"
       >
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="mb-10 text-center">
-            <div className="inline-flex items-center gap-3 bg-gradient-to-r from-orange-100 to-red-100 px-5 py-2 rounded-full text-sm font-semibold mx-auto shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="mb-8 text-center">
+            <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-700 px-4 py-1.5 rounded-none text-xs font-semibold uppercase tracking-wider mx-auto mb-3">
               PROJECT SHOWCASE
             </div>
-            <h2 className="mt-6 text-4xl md:text-5xl font-extrabold text-slate-900">
-              Featured Projects
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Featured{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">
+                Projects
+              </span>
             </h2>
-            <p className="mt-3 text-slate-600 max-w-2xl mx-auto  font-semibold">
+            <p className="mt-2.5 text-slate-600 max-w-2xl mx-auto text-sm md:text-base font-normal">
               Representative projects & shop-fabricated equipment — specs and
               highlights from our portfolio.
             </p>
+
+            {/* Category Filter Tabs */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-1.5 rounded-none text-xs font-medium border transition-all cursor-pointer ${
+                    activeCategory === cat
+                      ? "bg-gradient-to-r from-orange-600 to-red-500 text-white border-transparent shadow-sm"
+                      : "bg-white text-slate-600 border-gray-200 hover:border-orange-300 hover:text-orange-600"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {PROJECTS.map((p, i) => (
-              <article
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 overflow-x-clip">
+            {filteredProjects.map((p, i) => (
+              <ScrollReveal
                 key={p.id}
-                className="relative bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-400"
-                style={{ animation: `fadeInUp .6s ease ${i * 80}ms both` }}
+                index={i}
+                delay={(i % 3) * 0.03}
+                as="article"
+                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
               >
-                {/* top image area */}
-                <div className="h-44 bg-slate-100 flex items-center justify-center overflow-hidden">
-                  {/* placeholder or real image */}
-                  <img
-                    src={p.thumb}
-                    alt={p.title}
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'%3E%3Crect width='100%25' height='100%25' fill='%23f3f4f6'/%3E%3Ctext x='50%25' y='50%25' alignment-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%239ca3af'%3EProject Image%3C/text%3E%3C/svg%3E";
-                    }}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-slate-900">
-                    {p.title}
-                  </h3>
-                  <p className="text-sm text-slate-500 mt-2">{p.subtitle}</p>
+                <div>
+                  {/* top image area */}
+                  <div className="h-48 bg-slate-100 flex items-center justify-center overflow-hidden border-b border-gray-100">
+                    <img
+                      src={p.thumb}
+                      alt={p.title}
+                      loading="lazy"
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'%3E%3Crect width='100%25' height='100%25' fill='%23f3f4f6'/%3E%3Ctext x='50%25' y='50%25' alignment-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%239ca3af'%3EProject Image%3C/text%3E%3C/svg%3E";
+                      }}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
 
-                  <p className="text-sm text-slate-600 mt-4 line-clamp-3">
-                    {p.short}
-                  </p>
+                  <div className="p-5 md:p-6 pb-0">
+                    <h3 className="text-lg font-semibold text-slate-900 group-hover:text-orange-600 transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1 font-normal">{p.subtitle}</p>
 
-                  <div className="mt-6 flex items-center justify-between gap-4">
-                    <button
-                      onClick={() => setSelected(p)}
-                      className="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-orange-600 to-red-500 text-white rounded-xl font-semibold shadow hover:scale-[1.02] transition"
-                      aria-haspopup="dialog"
-                      aria-controls={`project-modal-${p.id}`}
-                    >
-                      View Details <FaChevronRight />
-                    </button>
-
-                    <span className="text-xs text-slate-400 px-3 py-1 border rounded-full">
-                      {p.category}
-                    </span>
+                    <p className="text-sm text-slate-600 mt-3 line-clamp-3 font-normal leading-relaxed">
+                      {p.short}
+                    </p>
                   </div>
                 </div>
-              </article>
+
+                <div className="p-5 md:p-6 pt-4 mt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(p)}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-600 to-red-500 text-white text-xs sm:text-sm rounded-none font-medium shadow-sm hover:shadow-md hover:scale-[1.02] transition cursor-pointer"
+                    aria-haspopup="dialog"
+                    aria-controls={`project-modal-${p.id}`}
+                  >
+                    View Details <FaChevronRight size={11} />
+                  </button>
+
+                  <span className="text-xs text-slate-500 px-2.5 py-1 border border-gray-200 rounded-none font-normal">
+                    {p.category}
+                  </span>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -474,53 +511,43 @@ export default function Projects() {
               id={`project-modal-${selected.id}`}
               role="dialog"
               aria-modal="true"
-              className="
-    fixed inset-0 z-[9999]
-    flex items-start justify-center
-    px-3 py-4
-    pt-20 sm:pt-60   /* 👈 MOBILE NAVBAR HEIGHT FIX */
-  "
+              className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
             >
               {/* BACKDROP */}
               <div
-                className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+                className="absolute inset-0 bg-black/70 backdrop-blur-sm"
                 onClick={() => setSelected(null)}
               />
 
               {/* MODAL */}
-              <div
-                className="
-      relative z-10 w-full max-w-3xl bg-white rounded-2xl shadow-2xl
-      max-h-[calc(100vh-6rem)]
-      flex flex-col overflow-hidden
-    "
-              >
+              <div className="relative z-10 w-full max-w-3xl bg-white rounded-none shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
                 {/* HEADER */}
-                <div className="flex items-start justify-between gap-3 p-4 border-b border-slate-100">
+                <div className="flex items-start justify-between gap-3 px-5 py-4 bg-gradient-to-r from-orange-600 to-red-600 text-white shrink-0">
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    <h3 className="text-lg sm:text-xl font-bold">
                       {selected.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-500">
+                    <p className="text-xs sm:text-sm text-orange-100">
                       {selected.subtitle}
                     </p>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setSelected(null)}
                     aria-label="Close details"
-                    className="p-2 rounded-lg hover:bg-slate-100 transition shrink-0"
+                    className="p-1.5 rounded-none bg-white/20 hover:bg-white/30 transition shrink-0 cursor-pointer"
                   >
                     <FaTimes />
                   </button>
                 </div>
 
                 {/* CONTENT */}
-                <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+                <div className="flex-1 overflow-y-auto p-5 sm:p-6 min-h-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {/* LEFT */}
                     <div>
-                      <div className="w-full h-40 sm:h-44 bg-slate-100 rounded-lg overflow-hidden">
+                      <div className="w-full h-44 sm:h-48 bg-slate-100 rounded-none overflow-hidden border border-gray-200">
                         <img
                           src={selected.thumb}
                           alt={selected.title}
@@ -528,21 +555,22 @@ export default function Projects() {
                         />
                       </div>
 
-                      <p className="mt-4 text-sm text-slate-600">
+                      <p className="mt-4 text-sm text-slate-600 leading-relaxed font-normal">
                         {selected.short}
                       </p>
 
                       <Link
                         to="/contact"
+                        onClick={() => setSelected(null)}
                         className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:underline"
                       >
-                        Request Similar Project <FaExternalLinkAlt />
+                        Request Similar Project <FaExternalLinkAlt size={12} />
                       </Link>
                     </div>
 
                     {/* RIGHT */}
                     <div>
-                      <h4 className="font-semibold text-slate-800 mb-3">
+                      <h4 className="font-semibold text-slate-900 mb-3 text-base">
                         Technical Specifications
                       </h4>
 
@@ -550,10 +578,10 @@ export default function Projects() {
                         {selected.specs.map(([k, v], idx) => (
                           <div
                             key={idx}
-                            className="flex items-start justify-between gap-3 bg-slate-50 rounded-lg p-3 border border-slate-100"
+                            className="flex items-start justify-between gap-3 bg-slate-50 rounded-none p-2.5 border border-gray-200/70"
                           >
-                            <div className="text-sm text-slate-700">{k}</div>
-                            <div className="text-sm font-medium text-slate-900 text-right">
+                            <div className="text-xs sm:text-sm text-slate-600">{k}</div>
+                            <div className="text-xs sm:text-sm font-semibold text-slate-900 text-right">
                               {v}
                             </div>
                           </div>
@@ -569,16 +597,19 @@ export default function Projects() {
                 </div>
 
                 {/* FOOTER */}
-                <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-end">
-                  <Link to="/contact" className="w-full sm:w-auto">
-                    <button className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-orange-600 to-red-500 text-white font-semibold">
-                      Enquire About This
-                    </button>
+                <div className="px-5 py-4 border-t border-slate-200 bg-slate-50 flex flex-col sm:flex-row gap-3 justify-end shrink-0">
+                  <Link
+                    to="/contact"
+                    onClick={() => setSelected(null)}
+                    className="w-full sm:w-auto text-center px-5 py-2 rounded-none bg-gradient-to-r from-orange-600 to-red-500 text-white text-sm font-medium hover:shadow-md transition"
+                  >
+                    Enquire About This
                   </Link>
 
                   <button
+                    type="button"
                     onClick={() => setSelected(null)}
-                    className="w-full sm:w-auto px-4 py-2 rounded-lg border bg-white"
+                    className="w-full sm:w-auto px-5 py-2 rounded-none border border-gray-300 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition cursor-pointer"
                   >
                     Close
                   </button>
@@ -587,70 +618,43 @@ export default function Projects() {
             </div>
           )}
 
-          {/* Enhanced CSS Animations */}
+          {/* CSS Animations */}
           <style>{`
-          @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-          
-          @keyframes slide-in-left {
-            from { opacity: 0; transform: translateX(-50px); }
-            to { opacity: 1; transform: translateX(0); }
-          }
-          
-          @keyframes slide-in-right {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
-          }
-          
-          @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(2deg); }
-          }
-          
-          @keyframes tilt {
-            0%, 50%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(1deg); }
-            75% { transform: rotate(-1deg); }
-          }
-          
-          .animate-slide-in-left { animation: slide-in-left 0.8s ease-out; }
-          .animate-slide-in-right { animation: slide-in-right 0.8s ease-out 0.2s both; }
-          .animate-float { animation: float 6s ease-in-out infinite; }
-          .animate-tilt { animation: tilt 10s infinite linear; }
-          
-          @media (prefers-reduced-motion: no-preference) {
-            article { will-change: transform, opacity; }
-          }
-        `}</style>
+            @keyframes fadeInUp {
+              from { opacity: 0; transform: translateY(16px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          `}</style>
         </div>
       </section>
 
       <GetDemoSection />
 
-      {/* Our Projects Section */}
-      <div className="max-w-7xl mx-auto px-4 my-10">
-        <section className="mb-24 flex flex-col items-center">
+      {/* Our Completed Projects Section */}
+      <section className="py-10 md:py-12 bg-slate-50/70 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col items-center">
           {/* Heading */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16 max-w-3xl"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={bidirectionalViewport}
+            transition={{ duration: 0.75, ease: SCROLL_EASE }}
+            className="text-center mb-8 md:mb-10 max-w-3xl"
           >
-            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
-              Our Completed Projects
+            <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2.5 tracking-tight">
+              Our Completed{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">
+                Projects
+              </span>
             </h3>
-            <p className="text-gray-600 text-sm sm:text-base">
+            <p className="text-gray-600 text-sm sm:text-base font-normal">
               A glimpse of our successfully completed industrial and mechanical
               projects
             </p>
           </motion.div>
 
           {/* Projects Grid */}
-          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center">
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
             {[
               {
                 title: "Industrial Sheet Metal Fabrication",
@@ -685,38 +689,34 @@ export default function Projects() {
             ].map((project, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, type: "spring" }}
-                whileHover={{ y: -10, scale: 1.04 }}
-                className="group relative w-full max-w-sm 
-          rounded-2xl bg-white/80 backdrop-blur-xl 
-          border border-gray-200 p-6 
-          shadow-sm hover:shadow-2xl transition-all"
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="group relative w-full rounded-none bg-white border border-gray-200/80 hover:border-orange-300 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
               >
+                <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+
                 {/* Category */}
-                <span className="inline-block mb-4 px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700">
+                <span className="inline-block mb-3 px-2.5 py-0.5 text-xs font-semibold rounded-none bg-orange-50 border border-orange-200 text-orange-700">
                   {project.category}
                 </span>
 
                 {/* Title */}
-                <h4 className="font-bold text-gray-900 text-lg mb-2">
+                <h4 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors text-lg mb-2">
                   {project.title}
                 </h4>
 
                 {/* Description */}
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-gray-600 text-sm leading-relaxed font-normal">
                   {project.desc}
                 </p>
-
-                {/* Glow */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition bg-gradient-to-br from-orange-400/10 to-red-400/10 pointer-events-none" />
               </motion.div>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

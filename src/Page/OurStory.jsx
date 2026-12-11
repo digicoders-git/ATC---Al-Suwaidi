@@ -19,6 +19,7 @@ import {
   Star,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import ScrollReveal, { bidirectionalViewport, SCROLL_EASE } from "../Component/ScrollReveal";
 import ServiceSooller from "../Component/ServiceSooller";
 import GetDemoSection from "../Component/GetDemoSection";
 import KatarHome from "../Component/KatarHome";
@@ -72,46 +73,49 @@ export default function OurStoryPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800 mt-0 lg:mt-10">
+    <div
+      className="bg-gradient-to-b from-slate-50 to-white text-slate-800"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* HERO SECTION */}
       <KatarHome />
       <header className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
           <div className="text-center">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-3 rounded-full bg-white/15 backdrop-blur-md text-white px-6 py-3 text-sm font-semibold mb-8 border border-white/20 shadow-lg"
+              transition={{ delay: 0.15 }}
+              className="inline-flex items-center gap-2 rounded-none bg-white/15 backdrop-blur-md text-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider mb-5 border border-white/25 shadow-md"
             >
-              <Calendar size={18} className="text-orange-200" />
+              <Calendar size={14} className="text-orange-200" />
               ESTABLISHED IN 1991
             </motion.div>
 
             {/* Main Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-6"
+              transition={{ delay: 0.25 }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4 tracking-tight"
             >
               OUR STORY
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-200 to-white mt-2">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-100 to-white mt-1.5">
                 ESTABLISHED IN 1991
               </span>
             </motion.h1>
 
             {/* Subtitle */}
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-sm sm:text-lg lg:text-xl font-semibold text-orange-100 mb-4 max-w-4xl mx-auto"
+              transition={{ delay: 0.35 }}
+              className="text-sm sm:text-base lg:text-lg font-semibold text-orange-100 mb-3 max-w-3xl mx-auto"
             >
               32+ Years of Excellence - From a Small Workshop to a Trusted
               Industrial Engineering Partner
@@ -119,10 +123,10 @@ export default function OurStoryPage() {
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-lg sm:text-xl text-white/90 max-w-4xl mx-auto mb-5 leading-relaxed font-medium"
+              transition={{ delay: 0.45 }}
+              className="text-sm sm:text-base text-white/90 max-w-4xl mx-auto mb-7 leading-relaxed font-normal"
             >
               Al Suwaidi Technical Center was established in 1991 in Doha,
               Qatar, as a technical engineering workshop built on the principles
@@ -140,25 +144,25 @@ export default function OurStoryPage() {
 
             {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
+              transition={{ delay: 0.55 }}
+              className="flex flex-wrap gap-3 justify-center"
             >
               <Link
                 to="/contact"
-                className="group inline-flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-white text-orange-600 font-bold text-lg shadow-2xl hover:shadow-3xl transform transition-all hover:scale-105 hover:-translate-y-1"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-white text-orange-600 font-semibold text-sm shadow-lg hover:bg-orange-50 transition-all"
               >
-                <Phone size={20} className="group-hover:animate-pulse" />
+                <Phone size={15} />
                 <span>Contact Us Today</span>
               </Link>
 
               <a
                 href="#story"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-white font-bold text-lg hover:bg-white/20 transition-all hover:border-white/50"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none border border-white/40 bg-white/10 backdrop-blur-sm text-white font-semibold text-sm hover:bg-white/20 transition-all"
               >
                 <span>Our Journey</span>
-                <ArrowRight size={20} />
+                <ArrowRight size={15} />
               </a>
             </motion.div>
           </div>
@@ -167,29 +171,32 @@ export default function OurStoryPage() {
       </header>
 
       {/* ===== MAIN CONTENT ===== */}
-      <main id="story" className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        {/* Story Component */}
+      <main id="story">
         <StoryComponent />
       </main>
 
       <GetDemoSection />
 
-      <div className="max-w-7xl my-20 mx-auto ">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 md:py-12 space-y-12 overflow-x-clip">
         {/* Journey Timeline */}
-        <section id="journey" className="mb-20">
+        <section id="journey">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={bidirectionalViewport}
+            transition={{ duration: 0.75, ease: SCROLL_EASE }}
+            className="text-center mb-10"
           >
-            <span className="inline-block mb-4 px-6 py-2 rounded-full bg-orange-100 text-orange-700 font-bold tracking-wide">
+            <span className="inline-block mb-3 px-4 py-1.5 rounded-none bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wider">
               JOURNEY TILL NOW AND BEYOND
             </span>
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
-              32 Years of Excellence
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3 tracking-tight">
+              32 Years of{" "}
+              <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                Excellence
+              </span>
             </h2>
-            <p className="text-gray-600 mt-3 text-lg">
+            <p className="text-gray-600 text-sm md:text-base font-normal">
               From a small workshop to Qatar's leading industrial engineering
               centre
             </p>
@@ -197,18 +204,9 @@ export default function OurStoryPage() {
 
           <div className="relative max-w-6xl mx-auto">
             {/* vertical connecting line behind the center icons (visible on lg and above) */}
-            <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 top-6 bottom-6 w-1 bg-gradient-to-b from-orange-200 via-amber-200 to-red-200 rounded-full opacity-70" />
+            <div className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 top-6 bottom-6 w-0.5 bg-gradient-to-b from-orange-400 via-amber-400 to-red-500" />
 
-            <motion.div
-              className="space-y-12"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.08 } },
-              }}
-            >
+            <div className="space-y-8 md:space-y-10">
               {milestones
                 .reduce((pairs, milestone, index) => {
                   if (index % 2 === 0) {
@@ -222,136 +220,100 @@ export default function OurStoryPage() {
                   return (
                     <div
                       key={idx}
-                      className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start relative"
+                      className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center relative"
                     >
                       {/* LEFT CARD */}
-                      <div className="col-span-1 lg:col-span-1">
+                      <div className="col-span-1">
                         {left && (
                           <motion.div
-                            variants={{
-                              hidden: { opacity: 0, x: -40, y: 20 },
-                              visible: {
-                                opacity: 1,
-                                x: 0,
-                                y: 0,
-                                transition: { duration: 0.6 },
-                              },
-                            }}
-                            whileHover={{ scale: 1.02 }}
-                            tabIndex={0}
-                            className="bg-white bg-opacity-80 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 shadow-lg"
+                            initial={{ opacity: 0, x: -32 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={bidirectionalViewport}
+                            transition={{ duration: 0.55, ease: SCROLL_EASE }}
+                            style={{ willChange: "transform, opacity" }}
+                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
                           >
-                            <div className="flex items-center gap-4">
-                              <div
-                                className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow"
-                                style={{
-                                  background:
-                                    "linear-gradient(135deg,#f97316,#dc2626)",
-                                }}
-                              >
-                                <left.icon size={22} />
+                            <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+                            <div className="flex items-center gap-3.5 mb-3">
+                              <div className="w-11 h-11 rounded-none bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shadow-md shrink-0">
+                                <left.icon size={20} />
                               </div>
                               <div>
-                                <div className="text-sm text-gray-500">
+                                <div className="text-xs text-gray-500 font-medium uppercase tracking-wider">
                                   {left.subtitle}
                                 </div>
-                                <div className="text-xl font-bold text-orange-700">
+                                <div className="text-lg font-bold text-orange-600">
                                   {left.year}
                                 </div>
                               </div>
                             </div>
 
-                            <h3 className="text-lg font-bold text-gray-900 mt-3 mb-2">
+                            <h3 className="text-base font-semibold text-gray-900 mb-1.5">
                               {left.title}
                             </h3>
-                            <p className="text-gray-600">{left.desc}</p>
+                            <p className="text-sm text-gray-600 leading-relaxed font-normal">{left.desc}</p>
                           </motion.div>
                         )}
                       </div>
 
-                      {/* CENTER DOT / ICON */}
-                      <div className="col-span-1 flex justify-center lg:items-center z-20">
-                        <motion.div
-                          variants={{
-                            hidden: { scale: 0, opacity: 0 },
-                            visible: {
-                              scale: 1,
-                              opacity: 1,
-                              transition: { duration: 0.4 },
-                            },
-                          }}
-                          className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shadow-2xl ring-4 ring-white -mt-6 lg:mt-0"
-                          style={{ zIndex: 30 }}
-                        >
-                          {/* show right icon if exists else left icon */}
-                          {right ? (
-                            <right.icon size={28} />
-                          ) : (
-                            left && <left.icon size={28} />
-                          )}
-                        </motion.div>
+                      {/* CENTER ICON */}
+                      <div className="hidden lg:flex col-span-1 justify-center items-center z-20">
+                        <div className="w-14 h-14 rounded-none bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shadow-lg ring-4 ring-white">
+                          {right ? <right.icon size={22} /> : left && <left.icon size={22} />}
+                        </div>
                       </div>
 
                       {/* RIGHT CARD */}
-                      <div className="col-span-1 lg:col-span-1">
+                      <div className="col-span-1">
                         {right && (
                           <motion.div
-                            variants={{
-                              hidden: { opacity: 0, x: 40, y: 20 },
-                              visible: {
-                                opacity: 1,
-                                x: 0,
-                                y: 0,
-                                transition: { duration: 0.6 },
-                              },
-                            }}
-                            whileHover={{ scale: 1.02 }}
-                            tabIndex={0}
-                            className="bg-white bg-opacity-80 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 shadow-lg"
+                            initial={{ opacity: 0, x: 32 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={bidirectionalViewport}
+                            transition={{ duration: 0.55, delay: 0.04, ease: SCROLL_EASE }}
+                            style={{ willChange: "transform, opacity" }}
+                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
                           >
-                            <div className="flex items-center gap-4">
-                              <div
-                                className="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow"
-                                style={{
-                                  background:
-                                    "linear-gradient(135deg,#f97316,#dc2626)",
-                                }}
-                              >
-                                <right.icon size={22} />
+                            <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+                            <div className="flex items-center gap-3.5 mb-3">
+                              <div className="w-11 h-11 rounded-none bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-white shadow-md shrink-0">
+                                <right.icon size={20} />
                               </div>
                               <div>
-                                <div className="text-sm text-gray-500">
+                                <div className="text-xs text-gray-500 font-medium uppercase tracking-wider">
                                   {right.subtitle}
                                 </div>
-                                <div className="text-xl font-bold text-orange-700">
+                                <div className="text-lg font-bold text-orange-600">
                                   {right.year}
                                 </div>
                               </div>
                             </div>
 
-                            <h3 className="text-lg font-bold text-gray-900 mt-3 mb-2">
+                            <h3 className="text-base font-semibold text-gray-900 mb-1.5">
                               {right.title}
                             </h3>
-                            <p className="text-gray-600">{right.desc}</p>
+                            <p className="text-sm text-gray-600 leading-relaxed font-normal">{right.desc}</p>
                           </motion.div>
                         )}
                       </div>
                     </div>
                   );
                 })}
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* Industries Served */}
-        <section className="mb-20">
+        <section>
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={bidirectionalViewport}
+            transition={{ duration: 0.55, ease: SCROLL_EASE }}
+            style={{ willChange: "transform, opacity" }}
+            className="text-center mb-8"
           >
-            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
               Industries{" "}
               <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
                 We Serve
@@ -359,7 +321,7 @@ export default function OurStoryPage() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 icon: Factory,
@@ -384,19 +346,21 @@ export default function OurStoryPage() {
             ].map((industry, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all text-center group"
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ delay: (idx % 2) * 0.04, duration: 0.55, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="group relative bg-white rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300 text-center"
               >
-                <div className="p-4 bg-orange-100 rounded-2xl w-fit mx-auto mb-6 group-hover:scale-110 transition-transform">
-                  <industry.icon className="text-orange-600" size={32} />
+                <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-none flex items-center justify-center mx-auto mb-4 shadow-md group-hover:scale-105 transition-transform">
+                  <industry.icon size={22} />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">
+                <h3 className="text-base font-semibold text-gray-900 group-hover:text-orange-600 transition-colors mb-2">
                   {industry.title}
                 </h3>
-                <p className="text-gray-600 leading-relaxed">{industry.desc}</p>
+                <p className="text-sm text-gray-600 leading-relaxed font-normal">{industry.desc}</p>
               </motion.div>
             ))}
           </div>

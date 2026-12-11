@@ -4,18 +4,14 @@ import {
   MapPin,
   Phone,
   Mail,
-  PhoneForwarded,
   ArrowRight,
-  Globe,
-  Clock,
 } from "lucide-react";
 import {
   FaFacebook,
   FaInstagram,
-  FaLinkedin,
   FaWhatsapp,
-  FaTwitter,
 } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Footer() {
   const services = [
@@ -77,29 +73,29 @@ export default function Footer() {
       <div className="absolute -bottom-40 -right-40 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
 
       {/* Main Footer */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8">
           {/* Company Info */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center mb-6">
-              <Link to="/" aria-label="Home">
+          <ScrollReveal direction="left" className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center mb-4 sm:mb-6">
+              <Link to="/" aria-label="Home" className="shrink-0">
                 <img
                   src="/Screenshot_2025-12-22_121623-removebg-preview (1).png"
                   alt="Al Suwaidi Technical Centre Logo"
                   title="Al Suwaidi Technical Center"
-                  className="w-16 h-16 object-contain"
+                  className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
                   loading="lazy"
                 />
               </Link>
               <div className="ml-3">
-                <h3 className="text-xl font-bold text-white">Al Suwaidi</h3>
-                <p className="text-orange-100 text-sm font-medium">
+                <h3 className="text-lg sm:text-xl font-bold text-white">Al Suwaidi</h3>
+                <p className="text-orange-100 text-xs sm:text-sm font-medium">
                   Technical Center
                 </p>
               </div>
             </div>
 
-            <p className="text-orange-100 mb-6 text-sm leading-relaxed">
+            <p className="text-orange-100 mb-5 sm:mb-6 text-xs sm:text-sm leading-relaxed">
               Leading provider of industrial engineering and technical works
               solutions in Qatar with 32+ years of excellence in fabrication,
               manufacturing, and precision engineering.
@@ -134,21 +130,21 @@ export default function Footer() {
                 <FaWhatsapp size={16} />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Contact Info */}
-          <div className="lg:col-span-1">
-            <h4 className="text-lg font-bold mb-6 text-white flex items-center">
-              <div className="w-1 h-6 bg-white/40 rounded-full mr-3"></div>
+          <ScrollReveal direction="right" delay={0.05} className="lg:col-span-1 min-w-0">
+            <h4 className="text-base sm:text-lg font-bold mb-4 sm:mb-6 text-white flex items-center">
+              <div className="w-1 h-5 sm:h-6 bg-white/40 rounded-full mr-3 shrink-0"></div>
               Contact Information
             </h4>
 
-            <div className="space-y-4 text-sm">
+            <div className="space-y-4 text-xs sm:text-sm">
               <div className="flex items-start gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/30 transition-all">
+                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-all">
                   <MapPin size={14} className="text-white" />
                 </div>
-                <div className="text-orange-100">
+                <div className="text-orange-100 min-w-0">
                   <p className="font-medium">Street No. 18, Gate No. 35</p>
                   <p>P.O. Box – 40600</p>
                   <p>Industrial Area, Doha, Qatar</p>
@@ -156,31 +152,31 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/30 transition-all">
+                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-all">
                   <Phone size={14} className="text-white" />
                 </div>
-                <div className="text-orange-100">
+                <div className="text-orange-100 min-w-0 space-y-1">
                   <p>
                     Tel:{" "}
                     <a
                       href="tel:+97444601087"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors whitespace-nowrap"
                     >
                       +974 44601087
                     </a>
                   </p>
-                  <p>
-                    Cell:{" "}
+                  <p className="flex flex-wrap items-center gap-x-1">
+                    <span>Cell:</span>
                     <a
                       href="tel:+97451711104"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors whitespace-nowrap"
                     >
                       +974 51711104
                     </a>
-                    {" / "}
+                    <span>/</span>
                     <a
                       href="tel:+97451379369"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors whitespace-nowrap"
                     >
                       +974 51379369
                     </a>
@@ -189,14 +185,14 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-3 group">
-                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/30 transition-all">
+                <div className="w-8 h-8 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0 group-hover:bg-white/30 transition-all">
                   <Mail size={14} className="text-white" />
                 </div>
-                <div className="text-orange-100">
+                <div className="text-orange-100 min-w-0 space-y-1">
                   <p>
                     <a
                       href="mailto:info@alsuwaiditechnical.com"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors break-all sm:break-normal"
                     >
                       info@alsuwaiditechnical.com
                     </a>
@@ -204,7 +200,7 @@ export default function Footer() {
                   <p>
                     <a
                       href="mailto:sales@alsuwaiditechnical.com"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors break-all sm:break-normal"
                     >
                       sales@alsuwaiditechnical.com
                     </a>
@@ -212,7 +208,7 @@ export default function Footer() {
                   <p>
                     <a
                       href="mailto:suwaidigroup@yahoo.com"
-                      className="hover:text-white transition-colors"
+                      className="hover:text-white transition-colors break-all sm:break-normal"
                     >
                       suwaidigroup@yahoo.com
                     </a>
@@ -220,43 +216,43 @@ export default function Footer() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Services */}
-          <div className="lg:col-span-1">
-            <h4 className="text-lg font-bold mb-6 text-white flex items-center">
-              <div className="w-1 h-6 bg-white/40 rounded-full mr-3"></div>
+          <ScrollReveal direction="left" delay={0.1} className="lg:col-span-1 min-w-0">
+            <h4 className="text-base sm:text-lg font-bold mb-4 sm:mb-6 text-white flex items-center">
+              <div className="w-1 h-5 sm:h-6 bg-white/40 rounded-full mr-3 shrink-0"></div>
               Our Services
             </h4>
-            <div className="space-y-2">
+            <div className="space-y-2.5 sm:space-y-2">
               {services.map((service, i) => (
                 <Link
                   key={i}
                   to={service.to}
-                  className="flex items-center gap-2 text-orange-100 hover:text-white transition-colors duration-300 text-sm group underline hover:no-underline"
+                  className="flex items-start gap-2 text-orange-100 hover:text-white transition-colors duration-300 text-xs sm:text-sm py-0.5 lg:py-0 group underline hover:no-underline"
                 >
                   <ArrowRight
-                    className="text-white flex-shrink-0 group-hover:translate-x-1 transition-transform"
+                    className="text-white flex-shrink-0 mt-1 group-hover:translate-x-1 transition-transform"
                     size={12}
                   />
-                  <span className="leading-tight">{service.label}</span>
+                  <span className="leading-snug">{service.label}</span>
                 </Link>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Quick Links */}
-          <div className="lg:col-span-1">
-            <h4 className="text-lg font-bold mb-6 text-white flex items-center">
-              <div className="w-1 h-6 bg-white/40 rounded-full mr-3"></div>
+          <ScrollReveal direction="right" delay={0.15} className="sm:col-span-2 lg:col-span-1 min-w-0">
+            <h4 className="text-base sm:text-lg font-bold mb-4 sm:mb-6 text-white flex items-center">
+              <div className="w-1 h-5 sm:h-6 bg-white/40 rounded-full mr-3 shrink-0"></div>
               Quick Links
             </h4>
-            <div className="space-y-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-x-4 gap-y-2.5 lg:gap-y-2">
               {quickLinks.map((link, i) => (
                 <Link
                   key={i}
                   to={link.href}
-                  className="flex items-center gap-2 text-orange-100 hover:text-white transition-colors duration-300 text-sm group underline hover:no-underline"
+                  className="flex items-center gap-2 text-orange-100 hover:text-white transition-colors duration-300 text-xs sm:text-sm py-0.5 lg:py-0 group underline hover:no-underline"
                 >
                   <ArrowRight
                     className="text-white flex-shrink-0 group-hover:translate-x-1 transition-transform"
@@ -266,21 +262,21 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
 
       {/* Bottom Bar */}
       <div className="relative border-t border-white/20 bg-black/20 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <p className="text-orange-100 text-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-center md:text-left">
+            <div className="flex items-center justify-center md:justify-start">
+              <p className="text-orange-100 text-xs sm:text-sm">
                 © {new Date().getFullYear()} Al Suwaidi Technical Center. All
                 rights reserved.
               </p>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-center md:justify-end">
               <p className="text-orange-200 text-xs">
                 Designed by{" "}
                 <a
@@ -292,9 +288,6 @@ export default function Footer() {
                   Worknestconnect
                 </a>
               </p>
-              {/* <div className="flex items-center gap-2 text-xs text-orange-200">
-                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-              </div> */}
             </div>
           </div>
         </div>

@@ -10,6 +10,7 @@ import {
   FaTrailer,
   FaBolt,
 } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 const Services = () => {
   const services = [
@@ -78,7 +79,8 @@ const Services = () => {
 
   return (
     <section
-      className="relative py-20 bg-gradient-to-br from-gray-50 to-white overflow-hidden"
+      className="relative py-10 md:py-12 bg-gradient-to-br from-gray-50 to-white overflow-hidden"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
       id="services"
     >
       {/* Decorative background */}
@@ -103,83 +105,96 @@ const Services = () => {
 
       <div className="container mx-auto px-4 md:px-8 lg:px-16">
         {/* Heading */}
-        <div className="text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900">
+        <ScrollReveal direction="left" className="text-center mb-8 md:mb-9">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
             Our <span className="gradient-text">Services</span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 mt-3 max-w-3xl mx-auto">
+          <p className="text-base md:text-lg text-gray-600 mt-3 max-w-3xl mx-auto font-normal leading-relaxed">
             Comprehensive industrial engineering solutions since 1991 —
             precision fabrication, quality assurance and on-time delivery.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7 max-w-7xl mx-auto">
           {services.map((service, index) => {
             const Icon = service.icon;
 
             return (
-              <Link
+              <ScrollReveal
                 key={service.title}
-                to={service.link}
-                className="group relative bg-white/80 backdrop-blur-sm border border-gray-100 
-                  rounded-2xl md:rounded-3xl p-4 md:p-6 lg:p-8 shadow-md hover:shadow-2xl 
-                  transform transition-all duration-400 hover:-translate-y-2 
-                  focus-within:scale-[1.01] focus-within:shadow-2xl block"
-                style={{
-                  animation: `fadeUp 0.5s ease forwards`,
-                  animationDelay: `${index * 0.06}s`,
-                  opacity: 0,
-                }}
-                aria-labelledby={`service-${index}`}
+                index={index}
+                delay={(index % 3) * 0.06}
+                className={`h-full ${
+                  services.length % 3 === 1 && index === services.length - 1
+                    ? "lg:col-start-2"
+                    : ""
+                }`}
               >
-                <div className="flex flex-col sm:flex-row items-start gap-3 md:gap-4">
-                  <div className="flex-shrink-0">
-                    <div
-                      className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-xl flex items-center justify-center 
-                                    bg-gradient-to-br from-orange-500 to-red-500 
-                                    text-white shadow-lg transition-transform duration-300 
-                                    group-hover:scale-105"
-                    >
-                      <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7" />
+                <Link
+                  to={service.link}
+                  className="group relative bg-white border border-gray-200/80 hover:border-orange-300
+                    rounded-none p-5 md:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]
+                    transform transition-all duration-300 hover:-translate-y-1.5
+                    focus-within:shadow-[0_14px_34px_rgba(0,0,0,0.14)] flex flex-col justify-between h-full"
+                  aria-labelledby={`service-${index}`}
+                >
+                  {/* Top Accent Line on Hover */}
+                  <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex-shrink-0">
+                      <div
+                        className="w-12 h-12 rounded-none flex items-center justify-center 
+                                      bg-gradient-to-br from-orange-500 to-red-500 
+                                      text-white shadow-md transition-transform duration-300 
+                                      group-hover:scale-105"
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <h3
+                        id={`service-${index}`}
+                        className="text-base md:text-[17px] font-semibold text-gray-900 group-hover:text-orange-600 transition-colors leading-snug"
+                      >
+                        {service.title}
+                      </h3>
+
+                      <p className="mt-2 text-sm text-gray-600 leading-relaxed font-normal">
+                        {service.desc}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="flex-1 w-full">
-                    <h3
-                      id={`service-${index}`}
-                      className="text-base sm:text-lg md:text-xl font-semibold text-gray-900 leading-tight"
-                    >
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm md:text-base text-gray-600 leading-relaxed">
-                      {service.desc}
-                    </p>
-
-                    <div className="mt-3 md:mt-4 flex flex-wrap items-center gap-2 md:gap-3">
-                      <span className="inline-block text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-full">
+                  <div className="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="inline-block text-xs font-medium text-orange-600 bg-orange-50 px-2.5 py-0.5 rounded-none">
                         Trusted
                       </span>
-                      <span className="inline-block text-xs font-medium text-gray-500">
+                      <span className="inline-block text-xs font-normal text-gray-500">
                         ISO Certified Processes
                       </span>
                     </div>
+                    <span className="text-xs font-medium text-orange-600 group-hover:translate-x-1 transition-transform">
+                      →
+                    </span>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </ScrollReveal>
             );
           })}
         </div>
 
         {/* CTA */}
-        <div className="mt-10 md:mt-12 text-center">
+        <ScrollReveal direction="right" className="mt-10 md:mt-12 text-center">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 md:gap-3 px-5 md:px-6 py-2.5 md:py-3 rounded-full 
+            className="inline-flex items-center gap-2 md:gap-3 px-6 py-3 rounded-none 
                        bg-gradient-to-br from-orange-600 to-red-500 
-                       text-white font-semibold shadow-xl 
-                       hover:scale-105 transition-transform duration-300
+                       text-white font-medium shadow-lg hover:shadow-xl
+                       hover:scale-105 transition-all duration-300
                        text-sm md:text-base"
           >
             Get a Custom Quote
@@ -199,7 +214,7 @@ const Services = () => {
               />
             </svg>
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
 
       {/* Animations */}

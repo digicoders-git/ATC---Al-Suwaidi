@@ -1,4 +1,5 @@
 import { FaStar } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Testimonials() {
   const reviews = [
@@ -77,66 +78,72 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-gray-50">
-      <div className="max-w-7xl mx-auto px-4">
+    <section
+      className="py-10 md:py-12 bg-gradient-to-b from-white to-gray-50 overflow-x-clip"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Heading */}
-        <div className="text-center mb-14">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900">
+        <ScrollReveal direction="left" className="text-center mb-8 md:mb-9">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
             Clientele &{" "}
             <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
               Brochure Highlights
             </span>
           </h2>
-          <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="mt-3 text-base md:text-lg text-gray-600 max-w-3xl mx-auto font-normal">
             Trusted by leading engineering and industrial organizations across Qatar.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Grid layout (NO SCROLL) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
           {reviews.map((item, index) => (
-            <article
+            <ScrollReveal
               key={index}
-              className="
-                bg-white
-                border border-gray-200
-                rounded-3xl
-                p-8
-                shadow-md
-                hover:shadow-2xl
-                hover:-translate-y-1
-                transition-all duration-300
-                flex flex-col
-              "
+              index={index}
+              delay={(index % 3) * 0.03}
+              as="article"
+              className="group relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
             >
-              {/* Client info */}
-              <div className="flex items-center gap-4 mb-5">
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  onError={(e) => (e.currentTarget.style.display = "none")}
-                  className="w-14 h-14 rounded-full object-cover border border-gray-200"
-                />
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900">
-                    {item.name}
-                  </h3>
-                  <p className="text-sm text-gray-500">{item.company}</p>
+              {/* Top Accent Line on Hover */}
+              <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
+              <div>
+                {/* Client info */}
+                <div className="flex items-center gap-3.5 mb-4">
+                  <div className="relative w-11 h-11 rounded-none bg-gradient-to-br from-orange-500 to-red-500 text-white font-semibold text-base flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                    <span className="pointer-events-none">{item.name.charAt(0)}</span>
+                    <img
+                      src={item.img}
+                      alt={item.name}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                      className="absolute inset-0 z-10 w-full h-full object-cover bg-white"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-base md:text-[17px] font-semibold text-gray-900 group-hover:text-orange-600 transition-colors truncate">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 font-normal">{item.company}</p>
+                  </div>
+                </div>
+
+                {/* Rating */}
+                <div className="flex items-center gap-1 text-amber-400 text-sm mb-3">
+                  {Array.from({ length: item.rating }).map((_, i) => (
+                    <FaStar key={i} />
+                  ))}
                 </div>
               </div>
 
-              {/* Rating */}
-              <div className="flex text-yellow-400 mb-4">
-                {Array.from({ length: item.rating }).map((_, i) => (
-                  <FaStar key={i} />
-                ))}
-              </div>
-
               {/* Comment */}
-              <p className="text-gray-700 text-sm leading-relaxed italic flex-1">
-                “{item.comment}”
+              <p className="text-gray-600 text-sm leading-relaxed font-normal flex-1">
+                “{item.comment.trim()}”
               </p>
-            </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
 /* Tailwind */
 @import "tailwindcss";
@@ -14,13 +15,22 @@
 html,
 body {
   width: 100%;
-  overflow-x: hidden;      /* ❗ SIDE SCROLL FIX */
+  overflow-x: clip;         /* ❗ SIDE SCROLL FIX WITHOUT CREATING NESTED SCROLL CONTEXT */
   font-family: "Manrope", sans-serif;
   top: 0 !important;
 
   /* Scrollbar hide but scroll works */
   -ms-overflow-style: none;   /* IE & Edge */
   scrollbar-width: none;      /* Firefox */
+}
+
+[data-scroll-reveal="true"] {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+[data-scroll-reveal="true"].transition-all {
+  transition-property: border-color, box-shadow, background-color, color !important;
 }
 
 body::-webkit-scrollbar {

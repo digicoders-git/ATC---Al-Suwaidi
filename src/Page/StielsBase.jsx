@@ -1,13 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  Truck,
-  Wrench,
   Sparkles,
   Layers,
   Settings,
   Phone,
-  Factory,
   Hammer,
   Cog,
   CheckCircle,
@@ -15,8 +12,13 @@ import {
   Users,
   Clock,
   Award,
+  Wrench,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import ScrollReveal, {
+  bidirectionalViewport,
+  SCROLL_EASE,
+} from "../Component/ScrollReveal";
 
 import ServiceSooller from "../Component/ServiceSooller";
 import GetDemoSection from "../Component/GetDemoSection";
@@ -24,7 +26,7 @@ import Stellbaseindristy from "../Component/Stellbaseindristy";
 
 const servicesList = [
   {
-    title: "🧩 Fabrication Process Planning & Engineering Design",
+    title: "Fabrication Process Planning & Engineering Design",
     desc: "We begin every project with detailed fabrication planning and engineering design to ensure accuracy, efficiency, and smooth execution before fabrication starts.",
     icon: Layers,
     image: "/Fabrication Process Planning & Engineering Design.png",
@@ -35,7 +37,7 @@ const servicesList = [
     ],
   },
   {
-    title: "✂️ Sheet Metal Cutting",
+    title: "Sheet Metal Cutting",
     desc: "Our sheet metal cutting process delivers precise dimensions and clean edges, forming the foundation for high-quality fabrication and assembly.",
     icon: Settings,
     image: "/Sheet Metal Cutting.png",
@@ -46,7 +48,7 @@ const servicesList = [
     ],
   },
   {
-    title: "🔄 Pipe Cutting, Bending & Rolling",
+    title: "Pipe Cutting, Bending & Rolling",
     desc: "We perform pipe cutting, bending, and rolling to achieve required shapes and angles for structural and industrial applications.",
     icon: Cog,
     image: "/pipe cutting copy.png",
@@ -57,7 +59,7 @@ const servicesList = [
     ],
   },
   {
-    title: "🏗️ Structural Steel Fabrication",
+    title: "Structural Steel Fabrication",
     desc: "We manufacture heavy and medium structural steel components designed for durability and long-term performance in demanding environments.",
     icon: Hammer,
     image: "/Structural Steel Fabrication copy.png",
@@ -68,7 +70,7 @@ const servicesList = [
     ],
   },
   {
-    title: "🔧 Assembly, Welding & Finishing",
+    title: "Assembly, Welding & Finishing",
     desc: "Final assembly is completed with professional welding and finishing, ensuring alignment, strength, and installation readiness.",
     icon: Sparkles,
     image: "/Assembly, Welding & Finishing.png",
@@ -79,23 +81,58 @@ const servicesList = [
     ],
   },
 ];
-// const projects = [
-//   {
-//     title: "Assembly, Welding & Finishing",
-//     image: "/StellFebictaion/Assembly, Welding & Finishing.png",
-//   },
-//   {
-//     title: "Custom-Fabricated Steel Parts",
-//     image: "/StellFebictaion/Custom-fabricated steel parts.png",
-//   },
-//   {
-//     title: "Industrial Steel Frames & Structures",
-//     image: "/StellFebictaion/Industrial steel frames and structures.png",
-//   },
-//   {
-//     title: "Structural Steel Fabrication",
-//     image: "/StellFebictaion/Structural Steel Fabrication.png",
-//   },]
+
+const fabricatedProducts = [
+  {
+    title: "Pipe Spools & Flanges",
+    desc: "Custom-fabricated pipe spools and flanges manufactured to precise dimensional and alignment requirements for industrial and marine piping systems.",
+    image:
+      "/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Pipe Spools & Flanges.png",
+    capabilities: [
+      "Cutting, rolling, bending & welding",
+      "Flange alignment and fit-up",
+      "Dimensional accuracy and pressure-ready fabrication",
+    ],
+    applications: "Process piping, utility lines, marine and industrial systems",
+  },
+  {
+    title: "Custom Brackets & Foundations",
+    desc: "Engineered steel brackets and foundations designed to support equipment loads, absorb vibration, and ensure structural stability.",
+    image:
+      "/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Supports, brackets, platforms, and assemblies.png",
+    capabilities: [
+      "Custom design & fabrication",
+      "Load-bearing structural fabrication",
+      "Alignment and installation-ready construction",
+    ],
+    applications: "Machinery mounting, engines, pumps, structural supports",
+  },
+  {
+    title: "Heavy Base Frames & Skids",
+    desc: "Robust base frames and skids fabricated for heavy machinery and modular equipment assemblies requiring high structural strength and stability.",
+    image:
+      "/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Heavy Base Frames & Skids.png",
+    capabilities: [
+      "Heavy structural steel fabrication",
+      "Precision leveling and alignment",
+      "Welding, finishing, and load reinforcement",
+    ],
+    applications: "Engines, compressors, pumps, packaged equipment",
+  },
+  {
+    title: "Jigs, Fixtures & Lifting Lugs",
+    desc: "Custom jigs, fixtures, and lifting lugs designed to support accurate manufacturing, safe handling, and efficient assembly operations.",
+    image:
+      "/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Jigs, Fixtures & Lifting Lugs.png",
+    capabilities: [
+      "Precision fabrication",
+      "Load-rated lifting lug design",
+      "Custom fixtures for machining and assembly",
+    ],
+    applications:
+      "Manufacturing setups, material handling, maintenance operations",
+  },
+];
 
 const projects = [
   {
@@ -140,58 +177,65 @@ const stats = [
 ];
 
 export default function ServicesPage() {
-  // const [selectedImage, setSelectedImage] = useState(null);
-  // const [activeIndex, setActiveIndex] = useState(0);
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white text-slate-800 mt-0 lg:mt-10">
+    <div
+      className="min-h-screen bg-slate-50 text-slate-800"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* HERO SECTION */}
-      <header className="relative overflow-hidden mt-20 sm:mt-5 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-black/10"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+      <header className="relative overflow-hidden mt-16 sm:mt-[72px] bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
+        <div className="absolute inset-0 bg-black/15" />
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
+          }}
+        />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
           <div className="text-center">
             {/* Badge */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-3 rounded-full bg-white/15 backdrop-blur-md text-white px-6 py-3 text-sm font-semibold mb-8 border border-white/20 shadow-lg"
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 rounded-none bg-white/15 backdrop-blur-md text-white px-4 py-1.5 text-xs font-semibold uppercase tracking-wider mb-5 border border-white/25 shadow-md"
             >
-              <Sparkles size={18} className="text-orange-200" />
-              STEEL FABRICATION & ENGINEERING
+              <Sparkles size={14} className="text-orange-200" />
+              STEEL FABRICATION &amp; ENGINEERING
             </motion.div>
 
             {/* Main Title */}
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-6"
+              transition={{ delay: 0.2 }}
+              className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white mb-4 tracking-tight"
             >
-              FABRICATION &
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-yellow-200 to-white mt-2">
+              FABRICATION &amp;
+              <span className="block text-orange-200 mt-1">
                 STRUCTURAL ENGINEERING SOLUTIONS
               </span>
             </motion.h1>
 
             {/* Subtitle */}
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-sm sm:text-lg lg:text-xl font-semibold text-orange-100 mb-4 max-w-4xl mx-auto"
+              transition={{ delay: 0.25 }}
+              className="text-sm sm:text-base lg:text-lg font-semibold text-orange-100 mb-3 max-w-3xl mx-auto"
             >
               Exploring the Basics of Steel Fabrication
             </motion.h2>
 
             {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="text-lg sm:text-xl text-white/90 max-w-4xl mx-auto mb-5 leading-relaxed font-medium"
+              transition={{ delay: 0.3 }}
+              className="text-sm sm:text-base text-white/90 max-w-3xl mx-auto mb-7 leading-relaxed font-normal"
             >
               Al Suwaidi Technical Centre delivers comprehensive steel
               fabrication and engineering solutions tailored for the
@@ -202,55 +246,52 @@ export default function ServicesPage() {
 
             {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-10"
+              transition={{ delay: 0.35 }}
+              className="flex flex-col sm:flex-row gap-3.5 justify-center mb-10"
             >
               <Link
                 to="/get-quote"
-                className="group inline-flex items-center justify-center gap-3 px-4 py-4 rounded-xl bg-white text-orange-600 font-bold text-lg shadow-2xl hover:shadow-3xl transform transition-all hover:scale-105 hover:-translate-y-1"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-none bg-white text-orange-600 font-bold text-sm sm:text-base shadow-lg hover:bg-orange-50 transition-all"
               >
-                <Phone size={20} className="group-hover:animate-pulse" />
+                <Phone size={18} />
                 <span>Request Steel Fabrication Quote</span>
               </Link>
 
               <a
                 href="#section"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-white font-bold text-lg hover:bg-white/20 transition-all hover:border-white/50"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-none border border-white/40 bg-white/10 backdrop-blur-sm text-white font-bold text-sm sm:text-base hover:bg-white/20 transition-all"
               >
                 <span>View Steel Services</span>
-                <ArrowRight size={20} />
+                <ArrowRight size={18} />
               </a>
             </motion.div>
 
             {/* Stats Grid */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-4xl mx-auto"
+              transition={{ delay: 0.4 }}
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto"
             >
-              {stats.map((stat, idx) => (
-                <motion.div
+              {stats.map((stat) => (
+                <div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 + idx * 0.1 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all hover:scale-105"
+                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="p-3 rounded-xl bg-white/20 backdrop-blur-sm">
-                      <stat.icon className="text-orange-200" size={24} />
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
+                      <stat.icon className="text-orange-100" size={20} />
                     </div>
-                    <div className="text-2xl sm:text-3xl font-bold text-white">
+                    <div className="text-xl sm:text-2xl font-bold text-white leading-tight">
                       {stat.value}
                     </div>
-                    <div className="text-sm sm:text-base text-white/80 font-medium text-center">
+                    <div className="text-xs sm:text-sm text-white/85 font-medium">
                       {stat.label}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </motion.div>
           </div>
@@ -258,540 +299,244 @@ export default function ServicesPage() {
         <ServiceSooller />
       </header>
 
+      {/* INDUSTRIES WE SERVE */}
       <Stellbaseindristy />
 
-      {/* ===== MAIN CONTENT ===== */}
-      <main className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        <section id="section" className="mb-16 space-y-16 ">
-          {servicesList.map((service, index) => (
-            <motion.article
-              key={service.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl shadow-2xl border border-orange-100/50 backdrop-blur-sm group"
-            >
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-orange-200/15 to-transparent rounded-full blur-3xl animate-pulse"></div>
-              <div
-                className="absolute bottom-0 left-0 w-60 h-60 bg-gradient-to-tr from-red-200/15 to-transparent rounded-full blur-2xl animate-pulse"
-                style={{ animationDelay: "1.5s" }}
-              ></div>
+      {/* ===== CORE FABRICATION SERVICES ===== */}
+      <main className="py-10 md:py-12 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
+              Core Fabrication Services
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Steel Fabrication Capabilities
+            </h2>
+          </div>
 
-              <div
-                className={`relative flex flex-col lg:flex-row items-center gap-12 p-8 lg:p-16 ${
-                  index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
+          <section id="section" className="space-y-6 overflow-x-clip">
+            {servicesList.map((service, index) => (
+              <motion.article
+                key={service.title}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="relative overflow-hidden bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
               >
-                <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="flex-1 lg:w-1/2 text-center lg:text-left"
+                <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />
+                <div
+                  className={`flex flex-col lg:flex-row items-stretch ${
+                    index % 2 === 1 ? "lg:flex-row-reverse" : ""
+                  }`}
                 >
-                  <motion.h3
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className="text-xl lg:text-2xl font-black text-slate-900 mb-3 leading-tight"
-                  >
-                    {service.title}
-                  </motion.h3>
-
-                  <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.5 }}
-                    className="text-lg text-slate-600 leading-relaxed mb-6 max-w-2xl mx-auto lg:mx-0"
-                  >
-                    {service.desc}
-                  </motion.p>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.6 }}
-                    className="mb-8"
-                  >
-                    <h4 className="font-bold text-slate-900 mb-4 text-lg">
-                      What You'll Get:
-                    </h4>
-                    <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                      {service.features.map((feature, i) => (
-                        <motion.span
-                          key={i}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.7 + i * 0.1 }}
-                          whileHover={{ scale: 1.05, y: -2 }}
-                          className="px-4 py-2 bg-gradient-to-r from-orange-50 to-red-50 text-slate-800 font-medium rounded-full border-2 border-orange-100 shadow-sm hover:border-orange-300 hover:shadow-md transition-all duration-300"
-                        >
-                          ✔ {feature}
-                        </motion.span>
-                      ))}
+                  {/* Text Side */}
+                  <div className="flex-1 lg:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600">
+                        <service.icon size={20} />
+                      </div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Service {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                  </motion.div>
-                </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex-1 lg:w-1/2 relative"
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.05, rotateY: 5 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 backdrop-blur-sm"
-                  >
-                    <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 via-red-400 to-orange-400 rounded-3xl opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-500"></div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-snug">
+                      {service.title}
+                    </h3>
 
-                    <div className="relative bg-white rounded-3xl overflow-hidden">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                      {service.desc}
+                    </p>
+
+                    <div>
+                      <h4 className="font-bold text-slate-900 mb-2.5 text-xs uppercase tracking-wider">
+                        What You&apos;ll Get:
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {service.features.map((feature, i) => (
+                          <span
+                            key={i}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-50/70 text-slate-800 text-xs sm:text-sm font-medium rounded-none border border-orange-200"
+                          >
+                            <CheckCircle
+                              size={14}
+                              className="text-orange-600 shrink-0"
+                            />
+                            <span>{feature}</span>
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </motion.div>
-                </motion.div>
-              </div>
-            </motion.article>
-          ))}
-        </section>
+                  </div>
+
+                  {/* Image Side */}
+                  <div className="flex-1 lg:w-1/2 bg-slate-100 overflow-hidden relative min-h-[260px] lg:min-h-[340px]">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent pointer-events-none" />
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </section>
+        </div>
       </main>
 
-      {/* ================= NEW PRODUCTS SECTION ================= */}
-      <section className="py-20 bg-gradient-to-b from-slate-100 to-white">
+      {/* ================= FABRICATED PRODUCTS DETAIL SECTION ================= */}
+      <section className="py-10 md:py-12 bg-white border-t border-b border-slate-200 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Section Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <span className="inline-block mb-4 px-6 py-2 rounded-full bg-orange-100 text-orange-700 font-bold tracking-wide">
+          <ScrollReveal direction="left" className="text-center mb-8">
+            <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
               OUR PRODUCTS
             </span>
-          </motion.div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Custom Fabricated Engineering Products
+            </h2>
+          </ScrollReveal>
 
-          {/* Products List */}
-          <div className="space-y-16">
-            {/* Pipe Spools & Flanges */}
-            <motion.article
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8 }}
-              className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl shadow-2xl border border-orange-100/50 backdrop-blur-sm group"
-            >
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-orange-200/15 to-transparent rounded-full blur-3xl animate-pulse"></div>
-              <div
-                className="absolute bottom-0 left-0 w-60 h-60 bg-gradient-to-tr from-red-200/15 to-transparent rounded-full blur-2xl animate-pulse"
-                style={{ animationDelay: "1.5s" }}
-              ></div>
-
-              <div className="relative flex flex-col lg:flex-row items-center gap-12 p-8 lg:p-16">
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="flex-1 lg:w-1/2 text-center lg:text-left"
+          <div className="space-y-6">
+            {fabricatedProducts.map((product, index) => (
+              <motion.article
+                key={product.title}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="relative overflow-hidden bg-slate-50 rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
+              >
+                <div
+                  className={`flex flex-col lg:flex-row items-stretch ${
+                    index % 2 === 1 ? "lg:flex-row-reverse" : ""
+                  }`}
                 >
-                  <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-3 leading-tight">
-                    🔧 Pipe Spools & Flanges
-                  </h3>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                    Custom-fabricated pipe spools and flanges manufactured to
-                    precise dimensional and alignment requirements for
-                    industrial and marine piping systems.
-                  </p>
-                  <div className="mb-6">
-                    <h4 className="font-bold text-slate-900 mb-4 text-lg">
-                      Key Capabilities:
-                    </h4>
-                    <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                      {[
-                        "Cutting, rolling, bending & welding",
-                        "Flange alignment and fit-up",
-                        "Dimensional accuracy and pressure-ready fabrication",
-                      ].map((feature, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-2 bg-gradient-to-r from-orange-50 to-red-50 text-slate-800 font-medium rounded-full border-2 border-orange-100 shadow-sm hover:border-orange-300 hover:shadow-md transition-all duration-300"
-                        >
-                          ✔ {feature}
-                        </span>
-                      ))}
+                  <div className="flex-1 lg:w-1/2 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+                    <div className="flex items-center gap-2.5 mb-2.5">
+                      <Wrench size={16} className="text-orange-600" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                        Engineered Solution
+                      </span>
                     </div>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-lg">
-                      Applications:
-                    </h4>
-                    <p className="text-slate-600">
-                      Process piping, utility lines, marine and industrial
-                      systems
+
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 leading-snug">
+                      {product.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-5">
+                      {product.desc}
                     </p>
-                  </div>
-                </motion.div>
 
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex-1 lg:w-1/2 relative"
-                >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 backdrop-blur-sm">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 via-red-400 to-orange-400 rounded-3xl opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-500"></div>
-                    <div className="relative bg-white rounded-3xl overflow-hidden">
-                      <img
-                        src="/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Pipe Spools & Flanges.png"
-                        alt="Pipe Spools & Flanges"
-                        className="w-full h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+                    <div className="mb-5">
+                      <h4 className="font-bold text-slate-900 mb-2.5 text-xs uppercase tracking-wider">
+                        Key Capabilities:
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {product.capabilities.map((feature, i) => (
+                          <span
+                            key={i}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-slate-800 text-xs sm:text-sm font-medium rounded-none border border-orange-200"
+                          >
+                            <CheckCircle
+                              size={14}
+                              className="text-orange-600 shrink-0"
+                            />
+                            <span>{feature}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-200">
+                      <h4 className="font-bold text-slate-900 mb-1 text-xs uppercase tracking-wider">
+                        Applications:
+                      </h4>
+                      <p className="text-sm text-slate-600">
+                        {product.applications}
+                      </p>
                     </div>
                   </div>
-                </motion.div>
-              </div>
-            </motion.article>
 
-            {/* Custom Brackets & Foundations */}
-            <motion.article
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl shadow-2xl border border-orange-100/50 backdrop-blur-sm group"
-            >
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-orange-200/15 to-transparent rounded-full blur-3xl animate-pulse"></div>
-              <div
-                className="absolute bottom-0 left-0 w-60 h-60 bg-gradient-to-tr from-red-200/15 to-transparent rounded-full blur-2xl animate-pulse"
-                style={{ animationDelay: "1.5s" }}
-              ></div>
-
-              <div className="relative flex flex-col lg:flex-row-reverse items-center gap-12 p-8 lg:p-16">
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="flex-1 lg:w-1/2 text-center lg:text-left"
-                >
-                  <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-3 leading-tight">
-                    🏗️ Custom Brackets & Foundations
-                  </h3>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                    Engineered steel brackets and foundations designed to
-                    support equipment loads, absorb vibration, and ensure
-                    structural stability.
-                  </p>
-                  <div className="mb-6">
-                    <h4 className="font-bold text-slate-900 mb-4 text-lg">
-                      Key Capabilities:
-                    </h4>
-                    <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                      {[
-                        "Custom design & fabrication",
-                        "Load-bearing structural fabrication",
-                        "Alignment and installation-ready construction",
-                      ].map((feature, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-2 bg-gradient-to-r from-orange-50 to-red-50 text-slate-800 font-medium rounded-full border-2 border-orange-100 shadow-sm hover:border-orange-300 hover:shadow-md transition-all duration-300"
-                        >
-                          ✔ {feature}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="flex-1 lg:w-1/2 bg-slate-200 overflow-hidden relative min-h-[260px] lg:min-h-[340px]">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/25 via-transparent to-transparent pointer-events-none" />
                   </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-lg">
-                      Applications:
-                    </h4>
-                    <p className="text-slate-600">
-                      Machinery mounting, engines, pumps, structural supports
-                    </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex-1 lg:w-1/2 relative"
-                >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 backdrop-blur-sm">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 via-red-400 to-orange-400 rounded-3xl opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-500"></div>
-                    <div className="relative bg-white rounded-3xl overflow-hidden">
-                      <img
-                        src="/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Supports, brackets, platforms, and assemblies.png"
-                        alt="Custom Brackets & Foundations"
-                        className="w-full h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.article>
-
-            {/* Heavy Base Frames & Skids */}
-            <motion.article
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl shadow-2xl border border-orange-100/50 backdrop-blur-sm group"
-            >
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-orange-200/15 to-transparent rounded-full blur-3xl animate-pulse"></div>
-              <div
-                className="absolute bottom-0 left-0 w-60 h-60 bg-gradient-to-tr from-red-200/15 to-transparent rounded-full blur-2xl animate-pulse"
-                style={{ animationDelay: "1.5s" }}
-              ></div>
-
-              <div className="relative flex flex-col lg:flex-row items-center gap-12 p-8 lg:p-16">
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="flex-1 lg:w-1/2 text-center lg:text-left"
-                >
-                  <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-3 leading-tight">
-                    ⚙️ Heavy Base Frames & Skids
-                  </h3>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                    Robust base frames and skids fabricated for heavy machinery
-                    and modular equipment assemblies requiring high structural
-                    strength and stability.
-                  </p>
-                  <div className="mb-6">
-                    <h4 className="font-bold text-slate-900 mb-4 text-lg">
-                      Key Capabilities:
-                    </h4>
-                    <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                      {[
-                        "Heavy structural steel fabrication",
-                        "Precision leveling and alignment",
-                        "Welding, finishing, and load reinforcement",
-                      ].map((feature, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-2 bg-gradient-to-r from-orange-50 to-red-50 text-slate-800 font-medium rounded-full border-2 border-orange-100 shadow-sm hover:border-orange-300 hover:shadow-md transition-all duration-300"
-                        >
-                          ✔ {feature}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-lg">
-                      Applications:
-                    </h4>
-                    <p className="text-slate-600">
-                      Engines, compressors, pumps, packaged equipment
-                    </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex-1 lg:w-1/2 relative"
-                >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 backdrop-blur-sm">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 via-red-400 to-orange-400 rounded-3xl opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-500"></div>
-                    <div className="relative bg-white rounded-3xl overflow-hidden">
-                      <img
-                        src="/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Heavy Base Frames & Skids.png"
-                        alt="Heavy Base Frames & Skids"
-                        className="w-full h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.article>
-
-            {/* Jigs, Fixtures & Lifting Lugs */}
-            <motion.article
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="relative overflow-hidden bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl shadow-2xl border border-orange-100/50 backdrop-blur-sm group"
-            >
-              <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-orange-200/15 to-transparent rounded-full blur-3xl animate-pulse"></div>
-              <div
-                className="absolute bottom-0 left-0 w-60 h-60 bg-gradient-to-tr from-red-200/15 to-transparent rounded-full blur-2xl animate-pulse"
-                style={{ animationDelay: "1.5s" }}
-              ></div>
-
-              <div className="relative flex flex-col lg:flex-row-reverse items-center gap-12 p-8 lg:p-16">
-                <motion.div
-                  initial={{ opacity: 0, x: 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="flex-1 lg:w-1/2 text-center lg:text-left"
-                >
-                  <h3 className="text-xl lg:text-2xl font-black text-slate-900 mb-3 leading-tight">
-                    🔩 Jigs, Fixtures & Lifting Lugs
-                  </h3>
-                  <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                    Custom jigs, fixtures, and lifting lugs designed to support
-                    accurate manufacturing, safe handling, and efficient
-                    assembly operations.
-                  </p>
-                  <div className="mb-6">
-                    <h4 className="font-bold text-slate-900 mb-4 text-lg">
-                      Key Capabilities:
-                    </h4>
-                    <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                      {[
-                        "Precision fabrication",
-                        "Load-rated lifting lug design",
-                        "Custom fixtures for machining and assembly",
-                      ].map((feature, i) => (
-                        <span
-                          key={i}
-                          className="px-4 py-2 bg-gradient-to-r from-orange-50 to-red-50 text-slate-800 font-medium rounded-full border-2 border-orange-100 shadow-sm hover:border-orange-300 hover:shadow-md transition-all duration-300"
-                        >
-                          ✔ {feature}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 mb-2 text-lg">
-                      Applications:
-                    </h4>
-                    <p className="text-slate-600">
-                      Manufacturing setups, material handling, maintenance
-                      operations
-                    </p>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="flex-1 lg:w-1/2 relative"
-                >
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 backdrop-blur-sm">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-orange-400 via-red-400 to-orange-400 rounded-3xl opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-500"></div>
-                    <div className="relative bg-white rounded-3xl overflow-hidden">
-                      <img
-                        src="/FABRICATION & STRUCTURAL ENGINEERING SOLUTIONS/file_zip/Jigs, Fixtures & Lifting Lugs.png"
-                        alt="Jigs, Fixtures & Lifting Lugs"
-                        className="w-full h-80 lg:h-96 object-cover transition-transform duration-700 hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.article>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="relative py-20 md:py-28 bg-gradient-to-b from-white via-slate-50 to-slate-100">
-        {/* Soft Accent */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(249,115,22,0.14),transparent_65%)]" />
-
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          {/* ================= Heading ================= */}
+      {/* ================= STEEL PRODUCTS GRID ================= */}
+      <section className="py-10 md:py-12 bg-slate-50 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-14 md:mb-20"
+            initial={{ opacity: 0, x: -32 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={bidirectionalViewport}
+            transition={{ duration: 0.55, ease: SCROLL_EASE }}
+            style={{ willChange: "transform, opacity" }}
+            className="text-center mb-8"
           >
-            <span
-              className="inline-flex items-center justify-center mb-5 px-6 py-2 rounded-full 
-                       bg-orange-100 text-orange-700 
-                       text-xs font-semibold tracking-widest"
-            >
+            <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
               OUR PRODUCTS
             </span>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-5 tracking-tight">
-              Steel{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                Products
-              </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2.5 tracking-tight">
+              Steel <span className="text-orange-600">Products</span>
             </h2>
 
-            <p className="text-gray-600 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
+            <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
               A showcase of our steel fabrication and construction capabilities,
               engineered with precision, strength, and industrial-grade
               excellence.
             </p>
           </motion.div>
 
-          {/* ================= Cards ================= */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {projects.map((project, index) => (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.12 }}
-                className="group relative bg-white rounded-3xl overflow-hidden
-                 shadow-[0_20px_50px_rgba(0,0,0,0.12)]
-                 hover:shadow-[0_35px_80px_rgba(0,0,0,0.18)]
-                 transition-all duration-500"
+                key={project.title}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={bidirectionalViewport}
+                transition={{ duration: 0.55, delay: (index % 4) * 0.03, ease: SCROLL_EASE }}
+                style={{ willChange: "transform, opacity" }}
+                className="group bg-white rounded-none overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
               >
-                {/* Image */}
-                <div className="relative h-52 sm:h-56 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-slate-100">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover
-                     transition-transform duration-700
-                     group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-
-                  <div
-                    className="absolute inset-0 bg-gradient-to-t 
-                        from-black/40 via-black/10 to-transparent 
-                        opacity-0 group-hover:opacity-100 
-                        transition-opacity duration-500"
-                  />
+                  <span className="absolute top-3 left-3 bg-slate-900/85 text-white text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-none">
+                    {project.category}
+                  </span>
                 </div>
 
-                {/* Content */}
-                <div className="p-5 sm:p-6 flex flex-col">
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1">
+                <div className="p-5 flex flex-col flex-grow">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1 leading-snug">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm font-medium text-gray-600 mb-2">
+                  <p className="text-xs font-semibold text-orange-600 mb-2">
                     {project.subtitle}
                   </p>
 
-                  {/* 👇 FIX: description height control */}
-                  <p className="text-gray-500 text-sm leading-relaxed mb-2 line-clamp-3">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                     {project.description}
                   </p>
-
-                  {/* Footer */}
                 </div>
-
-                {/* Hover Ring */}
-                <div
-                  className="absolute inset-0 rounded-3xl ring-1 ring-transparent 
-                      group-hover:ring-orange-500/30 
-                      transition-all duration-500"
-                />
               </motion.div>
             ))}
           </div>
@@ -800,28 +545,25 @@ export default function ServicesPage() {
 
       <GetDemoSection />
 
-      {/* ===== MODERN PROCESS FLOW ===== */}
-      <section className="py-24 bg-gradient-to-b from-white to-orange-50">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="text-center mb-16">
-            <span className="inline-block mb-4 px-6 py-2 rounded-full bg-orange-100 text-orange-700 font-bold tracking-wide">
+      {/* ===== MODERN 4-STEP FABRICATION PROCESS ===== */}
+      <section className="py-10 md:py-12 bg-white border-t border-slate-200 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal direction="left" className="text-center mb-8">
+            <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
               OUR PROCESS
             </span>
 
-            <h3 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">
-              Our{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                4-Step Fabrication
-              </span>{" "}
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-2.5 tracking-tight">
+              Our <span className="text-orange-600">4-Step Fabrication</span>{" "}
               Process
             </h3>
 
-            <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+            <p className="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
               A systematic, quality-driven approach from concept to completion
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
                 step: "01",
@@ -844,26 +586,25 @@ export default function ServicesPage() {
                 desc: "Sandblasting, painting, and ISO-certified quality inspection.",
               },
             ].map((process, idx) => (
-              <div
-                key={idx}
-                className="relative group bg-white rounded-3xl p-8 text-center shadow-lg border border-orange-100 hover:shadow-2xl transition-all duration-300"
+              <ScrollReveal
+                key={process.step}
+                index={idx}
+                delay={(idx % 4) * 0.06}
+                className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
               >
-                <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-orange-500 to-red-500 opacity-0 group-hover:opacity-20 blur transition duration-500" />
-
-                <div className="relative z-10">
-                  <div className="mx-auto mb-6 w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-600 to-red-500 flex items-center justify-center text-white font-black text-lg shadow-lg">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
                     {process.step}
                   </div>
-
-                  <h4 className="font-black text-gray-900 mb-4 text-xl">
+                  <h4 className="font-bold text-slate-900 text-lg">
                     {process.title}
                   </h4>
-
-                  <p className="text-gray-600 leading-relaxed text-sm md:text-base">
-                    {process.desc}
-                  </p>
                 </div>
-              </div>
+
+                <p className="text-slate-600 leading-relaxed text-xs sm:text-sm">
+                  {process.desc}
+                </p>
+              </ScrollReveal>
             ))}
           </div>
         </div>

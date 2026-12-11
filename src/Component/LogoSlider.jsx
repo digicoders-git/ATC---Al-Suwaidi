@@ -1,6 +1,7 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Users } from "lucide-react";
+import { bidirectionalViewport, SCROLL_EASE } from "./ScrollReveal";
 
 const clientLogos = [
   "/HomeLogo/gulfcore-logo.png",
@@ -56,7 +57,6 @@ const clientLogos = [
   "/HomeLogo/EthosLogo.png",
   "/HomeLogo/Falkland-Logo.webp",
   "/HomeLogo/gec.png",
-  "/HomeLogo/GULF LIGHT'S.png",
   "/HomeLogo/hi power.png",
   "/HomeLogo/hydroserv-logo.webp",
   "/HomeLogo/IBA-Logo.png",
@@ -84,33 +84,19 @@ const clientLogos = [
   "/HomeLogo/Striking-01.png",
   "/HomeLogo/TECHNO TRUST ( RAJEN BAI).webp",
   "/HomeLogo/Veolia_logo.svg.png",
-  "/HomeLogo/winmax-engineering-wll-logo.png",
   "/HomeLogo/AL AQARIA TRADING & CONT.svg",
   "/HomeLogo/AL MASAQ TRADING.svg",
   "/HomeLogo/AL MEWHAR ( I.C.I.G. ).png",
   "/HomeLogo/AL WAHA ( EDLKHAR TRAD AND CONT).png",
-  "/HomeLogo/AL-Athar-Logo-1024x382 (1).png",
   "/HomeLogo/al-rami-sport-club-1659952030.webp",
   "/HomeLogo/apip_qatar_prod_106-500x500 (1).jpg",
   "/HomeLogo/cropped-Instgram-logoo-qatar-1.png",
-  "/HomeLogo/EC-logo-full-wh-ts1639225344-1024x420.webp",
-  "/HomeLogo/EXCELLO TRADING TRANSPORTATION & SERVICE.svg",
-  "/HomeLogo/gulfcore-logo (1).png",
-  "/HomeLogo/IBA-Logo (1).png",
-  "/HomeLogo/JMTC_LOGO_1 (1).png",
   "/HomeLogo/logo (1).png",
   "/HomeLogo/logo-1.png",
   "/HomeLogo/logo-mobile.png",
-  "/HomeLogo/LogoDCI_Site (1).jpg",
-  "/HomeLogo/manni-png (1).png",
-  "/HomeLogo/nec-logo-new (1).png",
-  "/HomeLogo/New-Project-1-e1646645532912 (1).png",
-  "/HomeLogo/OMRAN AL KHALEEJ TRAD 2.png",
-  "/HomeLogo/QIP-1 (1).webp",
   "/HomeLogo/RAYAN PACK.svg",
   "/HomeLogo/RODHA KHALID.svg",
   "/HomeLogo/UNIQUE GROUP.svg",
-  "/HomeLogo/Veolia_logo.svg (1).png",
   "/HomeLogo/1458715_logo_1606658608_n.png",
   "/HomeLogo/15822068003113.jpeg",
   "/HomeLogo/16027550536688.png",
@@ -119,7 +105,6 @@ const clientLogos = [
   "/HomeLogo/811aa1_dc5ac1505fc94a53b5c1aced79436bc6~mv2.png",
   "/HomeLogo/al ali engine.gif",
   "/HomeLogo/AL SULAITHEEN AGRICULTURAL COMPLEX ori.jpg",
-  "/HomeLogo/EthosLogo (1).png",
   "/HomeLogo/images (2) (12).jpeg",
   "/HomeLogo/images (2) (13).jpeg",
   "/HomeLogo/images (2) (15).jpeg",
@@ -140,158 +125,106 @@ const clientLogos = [
   "/HomeLogo/images (9) (5).png",
   "/HomeLogo/images (9) (6).png",
   "/HomeLogo/images (9) (8).png",
-  "/HomeLogo/images (9) (9).png"
+  "/HomeLogo/images (9) (9).png",
 ];
 
-export default function LogoSlider() {
-  // Split logos into 3 rows with more logos each
-  const logosPerRow = Math.ceil(clientLogos.length / 3);
-  const row1Logos = clientLogos.slice(0, logosPerRow);
-  const row2Logos = clientLogos.slice(logosPerRow, logosPerRow * 2);
-  const row3Logos = clientLogos.slice(logosPerRow * 2);
+function LogoMarqueeRow({ logos, direction = "left", duration = 45 }) {
+  const xRange = direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"];
 
   return (
-    <section className="relative py-24 bg-gradient-to-b from-slate-100 via-white to-orange-50 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-orange-400/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-400/10 rounded-full blur-3xl" />
-      </div>
+    <div className="relative overflow-hidden py-2.5">
+      <Motion.div
+        className="flex items-center gap-4 sm:gap-5 w-max"
+        animate={{ x: xRange }}
+        transition={{
+          x: {
+            repeat: Infinity,
+            repeatType: "loop",
+            duration,
+            ease: "linear",
+          },
+        }}
+      >
+        {[...logos, ...logos].map((logo, index) => (
+          <div
+            key={`${direction}-${index}`}
+            className="group relative flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 px-5 py-3.5 flex items-center justify-center bg-white rounded-none border border-slate-200/70 shadow-[0_3px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.09)] hover:border-orange-300 hover:-translate-y-1 transition-all duration-300"
+          >
+            <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+            <img
+              src={logo}
+              alt={`Client Partner ${(index % logos.length) + 1}`}
+              loading="lazy"
+              className="w-full h-full object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+              onError={(e) => {
+                if (e.currentTarget.parentElement) {
+                  e.currentTarget.parentElement.style.display = "none";
+                }
+              }}
+            />
+          </div>
+        ))}
+      </Motion.div>
+    </div>
+  );
+}
 
-      <div className="relative w-full px-6">
-        {/* HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16 max-w-7xl mx-auto"
+export default function LogoSlider() {
+  const logosPerRow = Math.ceil(clientLogos.length / 3);
+  const rows = [
+    { logos: clientLogos.slice(0, logosPerRow), direction: "left", duration: 48 },
+    { logos: clientLogos.slice(logosPerRow, logosPerRow * 2), direction: "right", duration: 52 },
+    { logos: clientLogos.slice(logosPerRow * 2), direction: "left", duration: 48 },
+  ];
+
+  return (
+    <section
+      className="relative w-full py-10 md:py-12 bg-white border-t border-slate-100 overflow-hidden"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      {/* HEADER */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
+          className="text-center mb-8 max-w-3xl mx-auto"
         >
-          <span className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-orange-100 text-orange-700 font-semibold">
-            <Users size={18} />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-orange-50 border border-orange-200/80 text-orange-600 text-xs font-semibold uppercase tracking-wider">
+            <Users size={14} />
             Trusted Partners
           </span>
 
-          <h2 className="mt-6 text-3xl md:text-4xl font-black">
+          <h2 className="mt-3.5 text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
             Our Valued{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">
               Client Partners
             </span>
           </h2>
 
-          <p className="mt-4 max-w-3xl mx-auto text-gray-600 text-lg">
+          <div className="mt-3 w-14 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 mx-auto" />
+
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
             Trusted by leading companies across Qatar for over 32 years of
             excellence in industrial services
           </p>
-        </motion.div>
+        </Motion.div>
+      </div>
 
-        {/* 3-ROW LOGO SLIDER */}
-        <div className="space-y-8">
-          {/* Row 1 - Moving Left */}
-          <div className="relative overflow-hidden">
-            <motion.div
-              className="flex items-center gap-5"
-              animate={{
-                x: ["0%", "-100%"]
-              }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 25,
-                  ease: "linear"
-                }
-              }}
-              style={{ width: "200%" }}
-            >
-              {[...row1Logos, ...row1Logos].map((logo, index) => (
-                <div
-                  key={`row1-${index}`}
-                  className="flex-shrink-0 w-48 h-24 flex items-center justify-center bg-white rounded-xl border border-gray-200 hover:border-orange-300 hover:shadow-lg transition-all duration-300 group"
-                >
-                  <img
-                    src={logo}
-                    alt={`Client ${index + 1}`}
-                    className="max-h-16 max-w-40 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </div>
+      {/* FULL-WIDTH 3-ROW LOGO MARQUEE WITH SEAMLESS EDGE FADE */}
+      <div className="relative w-full space-y-2 sm:space-y-3">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 lg:w-36 z-10 bg-gradient-to-r from-white via-white/85 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 lg:w-36 z-10 bg-gradient-to-l from-white via-white/85 to-transparent" />
 
-          {/* Row 2 - Moving Right */}
-          <div className="relative overflow-hidden">
-            <motion.div
-              className="flex items-center gap-8"
-              animate={{
-                x: ["-100%", "0%"]
-              }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 25,
-                  ease: "linear"
-                }
-              }}
-              style={{ width: "200%" }}
-            >
-              {[...row2Logos, ...row2Logos].map((logo, index) => (
-                <div
-                  key={`row2-${index}`}
-                  className="flex-shrink-0 w-48 h-24 flex items-center justify-center bg-white rounded-xl border border-gray-200 hover:border-orange-300 hover:shadow-lg transition-all duration-300 group"
-                >
-                  <img
-                    src={logo}
-                    alt={`Client ${index + 1}`}
-                    className="max-h-16 max-w-40 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Row 3 - Moving Left */}
-          <div className="relative overflow-hidden">
-            <motion.div
-              className="flex items-center gap-8"
-              animate={{
-                x: ["0%", "-100%"]
-              }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 25,
-                  ease: "linear"
-                }
-              }}
-              style={{ width: "200%" }}
-            >
-              {[...row3Logos, ...row3Logos].map((logo, index) => (
-                <div
-                  key={`row3-${index}`}
-                  className="flex-shrink-0 w-48 h-24 flex items-center justify-center bg-white rounded-xl border border-gray-200 hover:border-orange-300 hover:shadow-lg transition-all duration-300 group"
-                >
-                  <img
-                    src={logo}
-                    alt={`Client ${index + 1}`}
-                    className="max-h-16 max-w-40 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                    }}
-                  />
-                </div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
+        {rows.map((row, idx) => (
+          <LogoMarqueeRow
+            key={idx}
+            logos={row.logos}
+            direction={row.direction}
+            duration={row.duration}
+          />
+        ))}
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-// import { Link } from "react-router-dom";
+import ScrollReveal from "./ScrollReveal";
 
 export default function QualityProcess() {
   const navigate = useNavigate();
@@ -50,76 +50,82 @@ export default function QualityProcess() {
   ];
 
   return (
-    <section className="pb-20 bg-gradient-to-b from-white to-orange-50">
+    <section
+      className="py-10 md:py-12 bg-gradient-to-b from-white to-orange-50/40 overflow-x-clip"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
         {/* Heading */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900">
+        <ScrollReveal direction="left" className="max-w-3xl mx-auto text-center mb-8 md:mb-9">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
             Quality{" "}
             <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
               Process
             </span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 mt-4">
+          <p className="text-base md:text-lg text-gray-600 mt-3 font-normal">
             ISO 9001:2015 Certified Quality Management System
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
           {qualityStages.map((stage, idx) => {
             const Icon = stage.icon;
             return (
-              <article
+              <ScrollReveal
                 key={idx}
-                className="relative flex flex-col bg-white rounded-3xl border border-orange-100 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden"
+                index={idx}
+                delay={idx * 0.04}
+                as="article"
+                className="group relative flex flex-col bg-white rounded-none border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
               >
                 {/* Top gradient strip */}
                 <div
-                  className={`h-2 w-full bg-gradient-to-r ${stage.gradient}`}
+                  className={`h-1 w-full bg-gradient-to-r ${stage.gradient}`}
                 />
 
-                <div className="flex flex-col flex-1 p-8">
+                <div className="flex flex-col flex-1 p-6 md:p-7">
                   {/* Icon */}
                   <div
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-lg bg-gradient-to-br ${stage.gradient} mb-6`}
+                    className={`w-12 h-12 rounded-none flex items-center justify-center text-white shadow-md bg-gradient-to-br ${stage.gradient} mb-5 group-hover:scale-105 transition-transform duration-300`}
                   >
-                    <Icon className="text-2xl" />
+                    <Icon className="text-xl" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-gray-900 mb-5">
+                  <h3 className="text-lg font-semibold text-gray-900 group-hover:text-orange-600 transition-colors mb-4 leading-snug">
                     {stage.title}
                   </h3>
 
                   {/* Steps */}
-                  <ul className="space-y-3 flex-1">
+                  <ul className="space-y-2.5 flex-1">
                     {stage.steps.map((step, sidx) => (
                       <li
                         key={sidx}
-                        className="flex items-start gap-3 text-gray-600"
+                        className="flex items-start gap-2.5 text-gray-600"
                       >
-                        <FaCheckCircle className="text-orange-500 mt-1 shrink-0" />
-                        <span className="text-sm md:text-base">{step}</span>
+                        <FaCheckCircle className="text-orange-500 mt-1 shrink-0 text-sm" />
+                        <span className="text-sm leading-relaxed font-normal">{step}</span>
                       </li>
                     ))}
                   </ul>
 
                   {/* Button (UNCHANGED LINK) */}
-                  <div className="mt-8">
+                  <div className="mt-6 pt-4 border-t border-gray-100">
                     <button
                       onClick={() =>
                         navigate("/about", {
                           state: { scrollTo: "certificate" },
                         })
                       }
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white font-semibold shadow-lg hover:scale-[1.03] transition-transform"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-none bg-gradient-to-r from-orange-600 to-red-600 text-white text-xs sm:text-sm font-medium shadow-md hover:shadow-lg hover:scale-[1.02] transition-all duration-300 cursor-pointer"
                     >
                       VIEW CERTIFICATE AND LICENSES
                     </button>
                   </div>
                 </div>
-              </article>
+              </ScrollReveal>
             );
           })}
         </div>

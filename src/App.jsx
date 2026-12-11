@@ -3,6 +3,7 @@ import ModernFooter from "./Component/Footer";
 import Navbar from "./Component/Navbar";
 import Router from "./Page/Router";
 import { useState, useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 import RightSocialMedia from "./Component/RightSocialMedia";
 import { TranslateProvider } from "./Component/GoogleTranslateProvider";
@@ -27,7 +28,7 @@ function App() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <TranslateProvider>
         <Router />
         <Navbar />
@@ -45,7 +46,7 @@ function App() {
         )}
         <RightSocialMedia />
       </TranslateProvider>
-    </>
+    </MotionConfig>
   );
 }
 

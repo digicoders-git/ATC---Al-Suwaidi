@@ -52,7 +52,7 @@ function Slider() {
       subtitle: "From Design to Execution",
       description:
         "Specialized machining, repair, and engineering support for marine vessels and shipyard equipment, delivering durability, precision, and reliable performance in demanding marine environments",
-      image: "/image.png",
+      image: "/Slider4.jpg",
     },
     {
       id: 5,
@@ -83,26 +83,36 @@ function Slider() {
     );
 
   return (
-    <>
+    <div style={{ fontFamily: "'Roboto', sans-serif" }}>
       {/* ================= HERO SLIDER ================= */}
-      <section className="relative h-[78vh] mt-20 lg:mt-20 min-h-[600px] overflow-hidden">
-        {heroSlides.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              currentSlide === index
-                ? "opacity-100 z-10"
-                : "opacity-0 z-0 pointer-events-none"
-            }`}
-          >
-            {/* Background Image */}
+      <section className="relative h-[78vh] mt-16 sm:mt-[72px] min-h-[540px] overflow-hidden bg-slate-900">
+        {heroSlides.map((slide, index) => {
+          const shouldLoad =
+            index === 0 ||
+            index === currentSlide ||
+            index === (currentSlide + 1) % heroSlides.length ||
+            index === (currentSlide - 1 + heroSlides.length) % heroSlides.length;
+
+          return (
             <div
-              className="absolute inset-0 bg-cover bg-[center_top]"
-              style={{
-                backgroundImage: `url(${slide.image})`,
-                backgroundPosition: "center top",
-              }}
-            />
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                currentSlide === index
+                  ? "opacity-100 z-10"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
+            >
+              {/* Background Image */}
+              {shouldLoad && (
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding={index === 0 ? "sync" : "async"}
+                  className="absolute inset-0 w-full h-full object-cover object-top"
+                />
+              )}
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/55 to-black/40" />
@@ -119,40 +129,40 @@ function Slider() {
                     }`}
                   >
                     {/* Badge */}
-                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 rounded-full text-sm font-semibold mb-6">
-                      <Award size={16} />
+                    <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-orange-500 to-red-500 rounded-full text-xs font-medium mb-4">
+                      <Award size={14} />
                       {/* Steel Structure Specialists Since 1991 */}
                       {slide.heading}
                     </div>
 
                     {index === 0 ? (
-                      <h1 className="text-4xl md:text-6xl font-extrabold mb-6">
+                      <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold mb-4 leading-tight">
                         {slide.title}
                       </h1>
                     ) : (
-                      <h2 className="text-4xl md:text-6xl font-extrabold mb-6">
+                      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold mb-4 leading-tight">
                         {slide.title}
                       </h2>
                     )}
 
-                    <p className="text-lg md:text-xl text-gray-200 mb-8 leading-relaxed">
+                    <p className="text-sm sm:text-base md:text-[17px] text-gray-200 mb-6 leading-relaxed font-normal">
                       {slide.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap gap-3">
                       <a
                         href="#services"
-                        className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-orange-600 to-red-500 rounded-xl font-bold hover:scale-105 transition"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-gradient-to-r from-orange-600 to-red-500 rounded-lg text-xs sm:text-sm font-semibold hover:scale-105 transition"
                       >
-                        VEIW SERVICES
-                        <ArrowRight size={20} />
+                        VIEW SERVICES
+                        <ArrowRight size={16} />
                       </a>
 
                       <a
                         href="tel:+97444601087"
-                        className="inline-flex items-center gap-3 px-8 py-4 bg-white/10 border border-white/30 rounded-xl font-bold hover:bg-white/20 transition"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-white/10 border border-white/30 rounded-lg text-xs sm:text-sm font-semibold hover:bg-white/20 transition"
                       >
-                        <Phone size={20} />
+                        <Phone size={16} />
                         Call Now
                       </a>
                     </div>
@@ -161,7 +171,8 @@ function Slider() {
               </div>
             </div>
           </div>
-        ))}
+        );
+        })}
 
         {/* Dots */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex gap-3 z-20">
@@ -240,7 +251,7 @@ function Slider() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

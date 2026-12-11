@@ -1,9 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { CheckCircle } from "lucide-react";
+import { bidirectionalViewport, SCROLL_EASE } from "./ScrollReveal";
 
 const industries = [
   {
-    title: "🏭 Manufacturing Industry",
+    title: "Manufacturing Industry",
     desc: "We support manufacturing facilities with custom steel fabrication and engineered components that improve production efficiency and structural reliability. From machinery frames to industrial supports, our solutions are designed to withstand continuous operations and heavy-duty use.",
     image: "/Manufacturing industry.png",
     features: [
@@ -14,7 +16,7 @@ const industries = [
     ],
   },
   {
-    title: "🚗 Automobile Industry",
+    title: "Automobile Industry",
     desc: "Our steel fabrication services assist the automobile sector with accurate, high-strength components used in vehicle manufacturing, body building, and mechanical applications. We deliver fabrication that meets performance, safety, and durability requirements.",
     image: "/automobile industry copy.png",
     features: [
@@ -25,7 +27,7 @@ const industries = [
     ],
   },
   {
-    title: "🏗️ Construction Industry",
+    title: "Construction Industry",
     desc: "We provide the construction industry with robust structural steel fabrication for commercial, industrial, and infrastructure developments. Our steel components are engineered for strength, stability, and long-term performance on-site.",
     image: "/construction industry (2) copy.png",
     features: [
@@ -39,135 +41,91 @@ const industries = [
 
 function Stellbaseindristy() {
   return (
-    <section className="relative py-28 bg-gradient-to-b from-slate-50 via-white to-slate-100 font-inter">
-      {/* Soft Premium Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(249,115,22,0.12),transparent_60%)]" />
-
-      <div className="relative max-w-[1600px] mx-auto px-6">
+    <section
+      className="relative py-10 md:py-12 bg-white border-b border-slate-200 overflow-x-clip"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-24"
+          initial={{ opacity: 0, x: -32 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.55, ease: SCROLL_EASE }}
+          style={{ willChange: "transform, opacity" }}
+          className="text-center max-w-3xl mx-auto mb-8"
         >
-          <span
-            className="inline-block mb-5 px-7 py-2 rounded-full 
-          bg-orange-100 text-orange-700 
-          text-[13px] font-semibold tracking-[0.12em] shadow-sm"
-          >
-            INDUSTRIES WE SERVE
+          <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
+            Industries We Serve
           </span>
 
-          <h2
-            className="text-4xl md:text-5xl 
-          font-extrabold text-gray-900 
-          leading-[1.15] tracking-tight mb-6"
-          >
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-2.5">
             Steel Fabrication{" "}
-            <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent font-black">
-              Across Industries
-            </span>
+            <span className="text-orange-600">Across Industries</span>
           </h2>
 
-          <p
-            className="text-[17px]
-          leading-[1.75] 
-          max-w-3xl mx-auto font-bold text-black"
-          >
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Delivering high-performance steel fabrication solutions engineered
             for demanding industrial environments across multiple sectors.
           </p>
         </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {industries.map((item, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.15 }}
-              whileHover={{ y: -10 }}
-              className="group relative rounded-3xl bg-white overflow-hidden 
-              border border-gray-100 
-              shadow-[0_20px_50px_rgba(0,0,0,0.08)] 
-              hover:shadow-[0_30px_70px_rgba(0,0,0,0.12)] 
-              transition-all duration-500"
+              key={item.title}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={bidirectionalViewport}
+              transition={{ duration: 0.55, delay: (index % 3) * 0.03, ease: SCROLL_EASE }}
+              style={{ willChange: "transform, opacity" }}
+              className="group relative rounded-none bg-white overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
             >
+              {/* Top Accent */}
+              <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />
+
               {/* Image */}
-              <div className="relative h-60 overflow-hidden rounded-full mx-auto mt-6 w-60">
+              <div className="relative h-52 overflow-hidden bg-slate-100">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-full w-full object-cover 
-                  transition-transform duration-700 
-                  group-hover:scale-125 rounded-full"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent rounded-full" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent" />
               </div>
 
               {/* Content */}
-              <div className="relative p-8">
-                <h3
-                  className="text-[20px] font-bold 
-                text-gray-900 mb-4 tracking-tight 
-                group-hover:text-orange-600 transition-colors"
-                >
+              <div className="p-6 flex flex-col flex-grow">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2.5 tracking-tight group-hover:text-orange-600 transition-colors">
                   {item.title}
                 </h3>
 
-                <p
-                  className="text-gray-600 text-[18px]  font-semibold
-                leading-[1.7] font-normal mb-7"
-                >
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
                   {item.desc}
                 </p>
 
-                <h4
-                  className=" text-gray-900 
-                text-[19px] font-bold uppercase tracking-wider mb-3"
-                >
-                  Key Services:
-                </h4>
+                <div className="mt-auto pt-4 border-t border-slate-100">
+                  <h4 className="text-slate-900 text-xs font-bold uppercase tracking-wider mb-3">
+                    Key Services
+                  </h4>
 
-                <ul className="space-y-2 mb-6">
-                  {item.features.map((feature, i) => (
-                    <li
-                      key={i}
-                      className="text-[18px] font-semibold text-gray-700 
-                      font-medium leading-relaxed 
-                      flex items-start gap-3"
-                    >
-                      <span
-                        className="mt-1.5 h-1.5 w-1.5 
-                      rounded-full bg-gradient-to-r 
-                      from-orange-500 to-red-500 flex-shrink-0"
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* CTA */}
-                <div
-                  className="flex items-center gap-2 
-                text-orange-600 font-semibold 
-                text-[13px] tracking-wide 
-                opacity-0 group-hover:opacity-100 
-                transition-all duration-500"
-                ></div>
+                  <ul className="space-y-2">
+                    {item.features.map((feature, i) => (
+                      <li
+                        key={i}
+                        className="text-xs sm:text-sm text-slate-700 leading-relaxed flex items-start gap-2"
+                      >
+                        <CheckCircle
+                          size={15}
+                          className="text-orange-500 shrink-0 mt-0.5"
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-
-              {/* Premium Hover Outline */}
-              <div
-                className="absolute inset-0 rounded-3xl 
-              ring-1 ring-transparent 
-              group-hover:ring-orange-500/30 
-              transition-all duration-500"
-              />
             </motion.div>
           ))}
         </div>

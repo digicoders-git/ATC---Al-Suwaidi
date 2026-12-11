@@ -7,6 +7,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Introduction() {
   const coreOperations = [
@@ -27,53 +28,51 @@ export default function Introduction() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-white via-orange-50/30 to-white relative overflow-hidden">
+    <section
+      className="py-10 md:py-12 bg-gradient-to-br from-white via-orange-50/30 to-white relative overflow-hidden"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 right-20 w-96 h-96 bg-gradient-to-br from-orange-200/30 to-red-200/30 rounded-full blur-3xl animate-pulse"></div>
-        <div
-          className="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-br from-blue-200/20 to-purple-200/20 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "1.5s" }}
-        ></div>
+        <div className="absolute top-10 right-20 w-96 h-96 bg-gradient-to-br from-orange-200/25 to-red-200/25 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-br from-orange-100/20 to-amber-100/20 rounded-full blur-3xl"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Badge */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-full shadow-lg mb-6">
-            <Sparkles size={20} className="animate-spin" />
-            <span className="font-bold text-sm uppercase tracking-wider">
+        <ScrollReveal direction="left" className="text-center mb-8 md:mb-9">
+          <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 text-orange-600 px-4 py-1.5 rounded-none shadow-sm mb-4">
+            <Sparkles size={15} />
+            <span className="font-semibold text-xs uppercase tracking-wider">
               Who We Are
             </span>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-              Introduction
-            </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+            Introduction
           </h2>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-start">
           {/* Left Content */}
-          <div className="space-y-8">
+          <div className="space-y-6 md:space-y-8">
             {/* Main Introduction Card */}
-            <div className="bg-white rounded-3xl p-8 shadow-xl border-2 border-orange-100 hover:shadow-2xl transition-all duration-500 relative overflow-hidden group">
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-50/50 to-red-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <ScrollReveal direction="left" className="bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 relative overflow-hidden group">
+              {/* Top Accent Line */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
               {/* Icon */}
-              <div className="relative mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
-                  <Award className="text-white" size={32} />
+              <div className="relative mb-5">
+                <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300">
+                  <Award className="text-white" size={24} />
                 </div>
               </div>
 
               {/* Content */}
               <div className="relative">
-                <p className="text-gray-700 text-lg leading-relaxed mb-6">
+                <p className="text-gray-700 text-base md:text-[17px] leading-relaxed mb-5 font-normal">
                   We are proud to introduce{" "}
-                  <span className="font-bold text-orange-600">
+                  <span className="font-semibold text-orange-600">
                     Al Suwaidi Technical Center
                   </span>{" "}
                   as one of the most diverse and reliable suppliers of steel
@@ -84,23 +83,23 @@ export default function Introduction() {
                 </p>
 
                 {/* Decorative Line */}
-                <div className="flex items-center gap-2 mb-6">
-                  <div className="h-1 w-16 rounded-full bg-gradient-to-r from-orange-500 to-red-500"></div>
-                  <div className="h-1 w-8 rounded-full bg-gradient-to-r from-orange-500 to-red-500 opacity-60"></div>
-                  <div className="h-1 w-4 rounded-full bg-gradient-to-r from-orange-500 to-red-500 opacity-30"></div>
+                <div className="flex items-center gap-2 mb-5">
+                  <div className="h-0.5 w-16 bg-gradient-to-r from-orange-500 to-red-500"></div>
+                  <div className="h-0.5 w-8 bg-gradient-to-r from-orange-500 to-red-500 opacity-60"></div>
+                  <div className="h-0.5 w-4 bg-gradient-to-r from-orange-500 to-red-500 opacity-30"></div>
                 </div>
 
-                <p className="text-gray-600 text-base leading-relaxed">
+                <p className="text-gray-600 text-sm md:text-base leading-relaxed font-normal">
                   We are confident in our ability to deliver customized
                   solutions that meet the highest standards of international
                   quality and excellence.
                 </p>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* CTA Card */}
-            <div className="bg-gradient-to-br from-orange-500 to-red-500 rounded-3xl p-8 shadow-2xl text-white relative overflow-hidden">
-              {/* Animated Background Pattern */}
+            <ScrollReveal direction="left" delay={0.1} className="bg-gradient-to-br from-orange-600 to-red-600 rounded-none p-6 md:p-8 shadow-[0_10px_30px_rgba(234,88,12,0.25)] text-white relative overflow-hidden">
+              {/* Background Pattern */}
               <div className="absolute inset-0 opacity-10">
                 <div
                   className="absolute inset-0"
@@ -113,73 +112,75 @@ export default function Introduction() {
               </div>
 
               <div className="relative">
-                <div className="flex items-center gap-3 mb-4">
-                  <TrendingUp size={32} className="animate-pulse" />
-                  <h3 className="text-2xl font-bold">Our Commitment</h3>
+                <div className="flex items-center gap-3 mb-3">
+                  <TrendingUp size={24} />
+                  <h3 className="text-xl md:text-2xl font-bold">Our Commitment</h3>
                 </div>
 
-                <p className="text-white/95 text-lg leading-relaxed mb-6">
+                <p className="text-white/95 text-sm md:text-base leading-relaxed mb-6 font-normal">
                   We look forward to the opportunity to demonstrate how Al
                   Suwaidi Technical Center can help optimize your profits
                   through capital engineering asset acquisition and equipment
                   procurement in the near future.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3">
                   {/* Get Started */}
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-2 bg-white text-orange-600 px-6 py-3 rounded-xl font-semibold shadow-lg hover:scale-105 transition-transform duration-300"
+                    className="inline-flex items-center gap-2 bg-white text-orange-600 px-5 py-2.5 rounded-none text-sm font-medium shadow-md hover:scale-105 transition-transform duration-300"
                   >
                     Get Started
-                    <ArrowRight size={20} />
+                    <ArrowRight size={16} />
                   </Link>
 
                   {/* Download Company Profile */}
                   <a
                     href="/ATC Company Profile.pdf"
                     download
-                    className="inline-flex items-center gap-2 border-2 border-white/80 text-white px-6 py-3 rounded-xl font-semibold hover:bg-white hover:text-orange-600 transition-all duration-300"
+                    className="inline-flex items-center gap-2 border border-white/80 text-white px-5 py-2.5 rounded-none text-sm font-medium hover:bg-white hover:text-orange-600 transition-all duration-300"
                   >
                     Download Profile
-                    <ArrowRight size={20} />
+                    <ArrowRight size={16} />
                   </a>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Right Content - Core Operations */}
-          <div className="bg-white rounded-3xl p-8 shadow-xl border-2 border-orange-100 hover:shadow-2xl transition-all duration-500 sticky top-24">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg">
-                <CheckCircle className="text-white" size={24} />
+          <ScrollReveal direction="right" delay={0.08} className="bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 relative">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-11 h-11 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md">
+                <CheckCircle className="text-white" size={20} />
               </div>
-              <h3 className="text-2xl font-bold text-gray-800">
+              <h3 className="text-xl md:text-2xl font-bold text-gray-900">
                 Core Operations
               </h3>
             </div>
 
-            <p className="text-gray-600 mb-6 text-base">
+            <p className="text-gray-600 mb-5 text-sm md:text-base font-normal">
               For your quick reference, our core operations include:
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-3">
               {coreOperations.map((operation, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-4 group hover:translate-x-2 transition-transform duration-300"
+                  className="flex items-start gap-3 group hover:translate-x-1 transition-transform duration-200"
                 >
-                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
-                    <CheckCircle className="text-white" size={16} />
+                  <div className="flex-shrink-0 w-6 h-6 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-sm mt-0.5">
+                    <CheckCircle className="text-white" size={13} />
                   </div>
-                  <span className="text-gray-700 text-base leading-relaxed pt-1">
+                  <span className="text-gray-700 text-sm md:text-[15px] leading-relaxed font-normal">
                     {operation}
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

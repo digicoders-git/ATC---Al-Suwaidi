@@ -61,6 +61,33 @@ export default function ModernNavbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const services = [
     {
       label: "Fabrication & Structural Engineering Solutions",
@@ -143,28 +170,37 @@ export default function ModernNavbar() {
     <>
       {/* Main Navbar */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        style={{ fontFamily: "'Roboto', sans-serif" }}
+        className={`fixed top-0 left-0 right-0 z-50 rounded-none transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-100"
-            : "bg-white border-b border-gray-100"
+            ? "bg-white/95 backdrop-blur-md shadow-[0_10px_28px_-4px_rgba(0,0,0,0.16)] border-b border-gray-100"
+            : "bg-white shadow-[0_8px_24px_-4px_rgba(0,0,0,0.12)] border-b border-gray-100"
         }`}
       >
-        <nav className="max-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
+        <nav className="w-full max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-6">
+          <div className="flex items-center justify-between gap-2 h-16 sm:h-[72px]">
             {/* Logo Section */}
-            <div className="flex flex-col lg:ps-15 h-full">
+            <Link
+              to="/"
+              onClick={() => {
+                setMobileOpen(false);
+                setServicesOpen(false);
+              }}
+              className="flex items-center shrink-0 h-12 sm:h-14 overflow-hidden"
+              aria-label="Al Suwaidi Technical Center Home"
+            >
               <img
                 src="/jmjmj.png"
                 alt="Al Suwaidi Technical Center Logo"
                 title="Al Suwaidi Technical Center"
-                className="w-35 h-auto self-center"
+                className="w-32 sm:w-36 lg:w-36 xl:w-40 h-auto max-w-none"
               />
-            </div>
+            </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden xl:flex xl:items-center xl:gap-1 flex-1 justify-center">
+            {/* Desktop & Laptop Navigation */}
+            <div className="hidden lg:flex lg:items-center lg:gap-0.5 xl:gap-1.5 2xl:gap-2.5 flex-1 justify-center min-w-0">
               {navLinks.map((link) => (
-                <div key={link.label} className="relative">
+                <div key={link.label} className="relative shrink-0">
                   {link.hasDropdown ? (
                     <div
                       ref={dropdownRef}
@@ -182,7 +218,10 @@ export default function ModernNavbar() {
                       }}
                     >
                       <button
-                        className={`flex items-center gap-1 px-5 py-3 rounded-xl text-base font-bold transition-all duration-300 group ${
+                        type="button"
+                        onClick={() => setServicesOpen((prev) => !prev)}
+                        aria-expanded={servicesOpen}
+                        className={`flex items-center gap-1 lg:px-1.5 lg:py-2 xl:px-2.5 2xl:px-3.5 xl:py-2 rounded-lg text-[15px] font-medium whitespace-nowrap transition-all duration-300 group ${
                           activeLink === "/services" ||
                           activeLink.startsWith("/services/")
                             ? "text-orange-600 bg-orange-50 shadow-sm"
@@ -191,7 +230,7 @@ export default function ModernNavbar() {
                       >
                         {link.label}
                         <ChevronDown
-                          size={16}
+                          size={15}
                           className={`transition-transform duration-300 ${
                             servicesOpen ? "rotate-180" : ""
                           }`}
@@ -200,31 +239,31 @@ export default function ModernNavbar() {
 
                       {/* Services Dropdown */}
                       {servicesOpen && (
-                        <div className="absolute left-1/2 p-2 -translate-x-1/2 mt-2 w-[600px] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden backdrop-blur-sm">
-                          <div className="">
-                            <div className="grid grid-cols-2 gap-2">
+                        <div className="absolute left-1/2 p-2.5 -translate-x-1/2 mt-1.5 w-[min(560px,calc(100vw-2rem))] max-h-[calc(100vh-6rem)] overflow-y-auto bg-white rounded-none shadow-2xl border border-gray-200 backdrop-blur-sm">
+                          <div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                               {services.map((service) => (
                                 <button
                                   key={service.to}
                                   onClick={() => handleServiceClick(service.to)}
-                                  className="w-full text-left flex items-center gap-4 p-4 rounded-xl hover:bg-orange-50 hover:shadow-md transition-all duration-300 group border border-transparent hover:border-orange-200"
+                                  className="w-full text-left flex items-center gap-2 p-2 xl:p-2.5 rounded-none hover:bg-orange-50 hover:shadow-sm transition-all duration-200 group border border-transparent hover:border-orange-200"
                                 >
                                   <div className="flex-1">
-                                    <div className="font-bold text-gray-800 group-hover:text-orange-600 text-sm leading-tight">
+                                    <div className="font-medium text-gray-700 group-hover:text-orange-600 text-[13px] leading-snug">
                                       {service.label}
                                     </div>
                                   </div>
                                 </button>
                               ))}
                             </div>
-                            <div className="mt-6 pt-4 border-t border-gray-100 text-center">
+                            <div className="mt-2.5 pt-2.5 border-t border-gray-100 text-center">
                               <Link
                                 to="/services"
                                 onClick={() => setServicesOpen(false)}
-                                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                               >
                                 View All Services
-                                <ArrowRight size={16} />
+                                <ArrowRight size={14} />
                               </Link>
                             </div>
                           </div>
@@ -234,7 +273,8 @@ export default function ModernNavbar() {
                   ) : (
                     <Link
                       to={link.to}
-                      className={`relative px-5 py-3 rounded-xl text-base font-bold transition-all duration-300 group ${
+                      onClick={() => setServicesOpen(false)}
+                      className={`relative block lg:px-1.5 lg:py-2 xl:px-2.5 2xl:px-3.5 xl:py-2 rounded-lg text-[15px] font-medium whitespace-nowrap transition-all duration-300 group ${
                         activeLink === link.to
                           ? "text-orange-600 bg-orange-50 shadow-sm"
                           : "text-gray-700 hover:text-orange-600 hover:bg-gray-50"
@@ -242,8 +282,8 @@ export default function ModernNavbar() {
                     >
                       {link.label}
                       <span
-                        className={`absolute bottom-2 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-orange-600 to-red-500 transition-all duration-300 ${
-                          activeLink === link.to ? "w-8" : "w-0 group-hover:w-8"
+                        className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-orange-600 to-red-500 transition-all duration-300 ${
+                          activeLink === link.to ? "w-6" : "w-0 group-hover:w-6"
                         }`}
                       />
                     </Link>
@@ -253,41 +293,46 @@ export default function ModernNavbar() {
             </div>
 
             {/* Right Action Buttons */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
               <GoogleTranslateButton />
               {/* CTA Button */}
               <Link
                 to="/get-quote"
-                className="hidden md:inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setServicesOpen(false);
+                }}
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 text-white font-medium text-sm whitespace-nowrap shadow-md hover:shadow-lg hover:scale-105 transform transition-all duration-300"
               >
                 Get Quote
-                <ArrowRight size={16} />
+                <ArrowRight size={15} />
               </Link>
 
               {/* Phone Button - Mobile */}
               <a
                 href="tel:+97444601087"
-                className="md:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-orange-600 to-red-500 text-white shadow-lg"
+                aria-label="Call Al Suwaidi Technical Center"
+                className="sm:hidden flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-orange-600 to-red-500 text-white shadow-md"
               >
-                <Phone size={20} />
+                <Phone size={15} />
               </a>
 
-              {/* Mobile Menu Button */}
+              {/* Mobile & Tablet Menu Button */}
               <button
                 onClick={() => setMobileOpen(true)}
-                className="xl:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 transition-all duration-300"
+                className="lg:hidden flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300"
                 aria-label="Open menu"
               >
-                <Menu size={24} className="text-gray-700" />
+                <Menu size={19} className="text-gray-700" />
               </button>
             </div>
           </div>
         </nav>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile & Tablet Menu Overlay */}
       <div
-        className={`fixed inset-0 z-50 xl:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-300 ${
           mobileOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
         aria-hidden={!mobileOpen}
@@ -302,19 +347,20 @@ export default function ModernNavbar() {
 
         {/* Side Menu */}
         <aside
-          className={`absolute left-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 ease-out ${
+          style={{ fontFamily: "'Roboto', sans-serif" }}
+          className={`absolute left-0 top-0 h-full w-full max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           }`}
           role="dialog"
           aria-modal="true"
         >
           {/* Menu Header */}
-          <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+          <div className="p-4 sm:p-5 border-b border-gray-200 flex items-center justify-between shrink-0">
             <img
               src="/logo2.png"
               alt="Al Suwaidi Technical Center Logo"
               title="Al Suwaidi Technical Center"
-              className="w-20 h-20"
+              className="w-14 h-14 sm:w-16 sm:h-16 object-contain"
             />
 
             <button
@@ -322,14 +368,14 @@ export default function ModernNavbar() {
               className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-all duration-300"
               aria-label="Close menu"
             >
-              <X size={20} className="text-gray-700" />
+              <X size={18} className="text-gray-700" />
             </button>
           </div>
 
           {/* Menu Content */}
-          <div className="p-6 h-[calc(100vh-140px)] overflow-y-auto">
+          <div className="p-4 sm:p-5 flex-1 overflow-y-auto">
             {/* Navigation Links */}
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {navLinks.map((link) => (
                 <div
                   key={link.label}
@@ -339,11 +385,11 @@ export default function ModernNavbar() {
                     <>
                       <button
                         onClick={() => setServicesOpen(!servicesOpen)}
-                        className="w-full flex items-center justify-between py-4 text-base font-bold text-gray-800"
+                        className="w-full flex items-center justify-between py-3 text-sm font-medium text-gray-800"
                       >
                         <span>{link.label}</span>
                         <ChevronDown
-                          size={16}
+                          size={15}
                           className={`transition-transform duration-300 ${
                             servicesOpen ? "rotate-180" : ""
                           }`}
@@ -352,33 +398,33 @@ export default function ModernNavbar() {
 
                       <div
                         className={`overflow-hidden transition-all duration-300 ${
-                          servicesOpen ? "max-h-[800px] mb-4" : "max-h-0"
+                          servicesOpen ? "max-h-[1400px] mb-3" : "max-h-0"
                         }`}
                       >
-                        <div className="pl-4 space-y-2">
+                        <div className="pl-2 sm:pl-3 space-y-1">
                           {services.map((service) => (
                             <button
                               key={service.to}
                               onClick={() => handleServiceClick(service.to)}
-                              className="w-full text-left flex items-start gap-3 py-3 px-4 rounded-lg hover:bg-orange-50 transition-all duration-300 text-sm font-medium"
+                              className="w-full text-left flex items-start gap-2.5 py-2 px-2.5 rounded-none hover:bg-orange-50 transition-all duration-200 text-xs font-medium"
                             >
-                              <span className="text-lg mt-0.5 flex-shrink-0">{service.icon}</span>
-                              <span className="text-gray-700 leading-tight">
+                              <span className="text-sm mt-0.5 flex-shrink-0">{service.icon}</span>
+                              <span className="text-gray-700 leading-snug">
                                 {service.label}
                               </span>
                             </button>
                           ))}
-                          <div className="mt-4 pt-3 border-t border-gray-200">
+                          <div className="mt-3 pt-2.5 border-t border-gray-200">
                             <Link
                               to="/services"
                               onClick={() => {
                                 setServicesOpen(false);
                                 setMobileOpen(false);
                               }}
-                              className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300"
+                              className="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                             >
                               View All Services
-                              <ArrowRight size={16} />
+                              <ArrowRight size={14} />
                             </Link>
                           </div>
                         </div>
@@ -387,15 +433,15 @@ export default function ModernNavbar() {
                   ) : (
                     <Link
                       to={link.to}
-                      className={`flex items-center justify-between py-4 text-base font-bold transition-colors duration-300 ${
+                      className={`flex items-center justify-between py-3 text-sm font-medium transition-colors duration-300 ${
                         activeLink === link.to
-                          ? "text-orange-600 bg-orange-50 px-4 rounded-lg"
+                          ? "text-orange-600 bg-orange-50 px-3 rounded-lg"
                           : "text-gray-800 hover:text-orange-600"
                       }`}
                       onClick={() => setMobileOpen(false)}
                     >
                       <span>{link.label}</span>
-                      <ArrowRight size={16} className="text-gray-400" />
+                      <ArrowRight size={15} className="text-gray-400" />
                     </Link>
                   )}
                 </div>
@@ -403,14 +449,14 @@ export default function ModernNavbar() {
             </div>
 
             {/* Get Quote Button */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
+            <div className="mt-5 pt-5 border-t border-gray-200">
               <Link
                 to="/get-quote"
                 onClick={() => setMobileOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-4 px-6 bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-5 bg-gradient-to-r from-orange-500 to-red-500 text-white font-medium text-sm rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
               >
                 Get Quote
-                <ArrowRight size={18} />
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>

@@ -14,6 +14,7 @@ import {
   FaBolt,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import ScrollReveal from "../Component/ScrollReveal";
 
 /* ===================== DATA ===================== */
 
@@ -127,19 +128,19 @@ export default function Services() {
   const [active, setActive] = useState(null);
 
   return (
-    <>
+    <div style={{ fontFamily: "'Roboto', sans-serif" }}>
       {/* ===================== HERO SECTION ===================== */}
-      <section className="relative overflow-hidden mt-20 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
+      <section className="relative overflow-hidden mt-16 sm:mt-[72px] bg-gradient-to-br from-orange-600 via-orange-700 to-red-600">
         {/* background effects */}
         <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-orange-400/30 rounded-full blur-3xl" />
         <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-red-500/30 rounded-full blur-3xl" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 text-center text-white">
-          <span className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/15 backdrop-blur border border-white/20 text-sm font-semibold tracking-widest">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 text-center text-white">
+          <span className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/20 text-xs font-semibold tracking-widest">
             OUR SERVICES
           </span>
 
-          <h1 className="mt-8 text-4xl md:text-5xl lg:text-6xl font-black leading-tight">
+          <h1 className="mt-6 text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
             <span className="block bg-gradient-to-r from-white via-orange-200 to-white bg-clip-text text-transparent">
               Engineering & Fabrication
             </span>
@@ -148,22 +149,22 @@ export default function Services() {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-orange-100">
+          <p className="mt-5 max-w-3xl mx-auto text-base md:text-lg text-orange-100 font-normal">
             Al Suwaidi Technical Centre delivers end-to-end industrial
             engineering, fabrication and manufacturing services backed by
             decades of expertise.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
               href="#services"
-              className="px-8 py-4 rounded-xl bg-white text-orange-600 font-bold shadow-lg hover:scale-105 transition"
+              className="px-6 py-3 rounded-none bg-white text-orange-600 font-semibold text-sm shadow-lg hover:scale-105 transition"
             >
               Explore Services
             </a>
             <Link
               to="/contact"
-              className="px-8 py-4 rounded-xl border border-white/40 text-white font-bold hover:bg-white/10 transition"
+              className="px-6 py-3 rounded-none border border-white/40 text-white font-semibold text-sm hover:bg-white/10 transition"
             >
               Request a Quote
             </Link>
@@ -174,88 +175,102 @@ export default function Services() {
       {/* ===================== SERVICES SECTION ===================== */}
       <section
         id="services"
-        className="py-24 bg-gradient-to-br from-white to-slate-50"
+        className="py-10 md:py-12 bg-gradient-to-br from-white to-slate-50 overflow-x-clip"
       >
         <div className="max-w-7xl mx-auto px-6">
           {/* header */}
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900">
+          <ScrollReveal direction="left" className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               Our Core Services
             </h2>
-            <p className="mt-4 text-slate-600 max-w-2xl mx-auto text-lg">
+            <p className="mt-3 text-slate-600 max-w-2xl mx-auto text-base md:text-lg font-normal">
               Comprehensive industrial services designed for durability,
               precision and long-term performance.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             {SERVICES.map((s, idx) => {
               const Icon = s.icon;
               return (
-                <div
+                <ScrollReveal
                   key={s.id}
-                  onMouseEnter={() => setActive(s.id)}
-                  onMouseLeave={() => setActive(null)}
-                  className="group relative bg-white rounded-3xl p-6 border border-slate-100
-                  shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-3"
-                  style={{
-                    animation: `fadeUp .6s ease ${idx * 90}ms both`,
-                  }}
+                  index={idx}
+                  delay={(idx % 3) * 0.06}
+                  className={
+                    SERVICES.length % 3 === 1 && idx === SERVICES.length - 1
+                      ? "lg:col-start-2 h-full"
+                      : "h-full"
+                  }
                 >
-                  {/* icon */}
                   <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center mb-5
-                    bg-gradient-to-br from-orange-500 to-red-500 shadow-lg"
+                    onMouseEnter={() => setActive(s.id)}
+                    onMouseLeave={() => setActive(null)}
+                    className="group relative bg-white rounded-none p-6 border border-slate-200/80 hover:border-orange-300
+                    shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]
+                    transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between h-full"
                   >
-                    <Icon className="text-white text-xl" />
+                    <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+
+                    <div>
+                      {/* icon */}
+                      <div
+                        className="w-12 h-12 rounded-none flex items-center justify-center mb-4
+                        bg-gradient-to-br from-orange-500 to-red-500 shadow-md"
+                      >
+                        <Icon className="text-white text-lg" />
+                      </div>
+
+                      <h3 className="text-base md:text-[17px] font-semibold text-slate-900 group-hover:text-orange-600 transition-colors leading-snug">
+                        {s.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed font-normal">{s.short}</p>
+                    </div>
+
+                    <div>
+                      <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <Link
+                          to={`/services/${s.id}`}
+                          className="flex items-center gap-2 text-sm font-medium text-orange-600 hover:text-orange-700 transition"
+                        >
+                          Learn more <FaChevronRight />
+                        </Link>
+                        <span className="text-xs px-2.5 py-0.5 rounded-none border border-slate-200 text-slate-500 font-normal">
+                          {s.category}
+                        </span>
+                      </div>
+
+                      {/* hover details */}
+                      <div
+                        className={`mt-3 text-xs text-slate-600 leading-relaxed transition-all duration-300 overflow-hidden ${
+                          active === s.id
+                            ? "max-h-40 opacity-100"
+                            : "max-h-0 opacity-0"
+                        }`}
+                      >
+                        {s.details}
+                      </div>
+                    </div>
                   </div>
-
-                  <h3 className="text-lg font-bold text-slate-900">
-                    {s.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm text-slate-600">{s.short}</p>
-
-                  <div className="mt-6 flex items-center justify-between">
-                    <Link
-                      to={`/services/${s.id}`}
-                      className="flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700 transition"
-                    >
-                      Learn more <FaChevronRight />
-                    </Link>
-                    <span className="text-xs px-3 py-1 rounded-full border text-slate-400">
-                      {s.category}
-                    </span>
-                  </div>
-
-                  {/* hover details */}
-                  <div
-                    className={`mt-4 text-sm text-slate-700 transition-all duration-300 overflow-hidden ${
-                      active === s.id
-                        ? "max-h-40 opacity-100"
-                        : "max-h-0 opacity-0"
-                    }`}
-                  >
-                    {s.details}
-                  </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
 
           {/* CTA */}
-          <div className="text-center mt-16">
+          <ScrollReveal direction="right" className="text-center mt-12">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-2xl
-              bg-gradient-to-r from-orange-600 to-red-500 text-white font-bold
-              shadow-xl hover:scale-105 transition"
+              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-none
+              bg-gradient-to-r from-orange-600 to-red-500 text-white font-medium text-sm md:text-base
+              shadow-lg hover:shadow-xl hover:scale-105 transition"
             >
               Request a Custom Quote
               <FaChevronRight />
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -266,6 +281,6 @@ export default function Services() {
           to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-    </>
+    </div>
   );
 }

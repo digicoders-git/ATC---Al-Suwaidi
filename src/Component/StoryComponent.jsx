@@ -7,12 +7,11 @@ import {
   Shield,
   Users,
   Award,
-  Factory,
-  Wrench,
   CheckCircle,
   Target,
   Star
 } from "lucide-react";
+import { bidirectionalViewport, SCROLL_EASE } from "./ScrollReveal";
 
 const storyData = [
   {
@@ -81,19 +80,23 @@ const storyData = [
 
 export default function StoryComponent() {
   return (
-    <section className="py-20 bg-gradient-to-b from-white to-slate-50">
-      <div className="max-w-7xl mx-auto px-6">
+    <section
+      className="py-10 md:py-12 bg-gradient-to-b from-white to-slate-50 overflow-x-clip"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
+      <div className="max-w-7xl mx-auto px-4 md:px-8">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
+          className="text-center mb-8 md:mb-10"
         >
-          <span className="inline-block mb-4 px-6 py-2 rounded-full bg-orange-100 text-orange-700 font-bold tracking-wide">
+          <span className="inline-block mb-3 px-4 py-1.5 rounded-none bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wider">
             OUR JOURNEY
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
             Building Excellence{" "}
             <span className="bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
               Since 1991
@@ -102,40 +105,43 @@ export default function StoryComponent() {
         </motion.div>
 
         {/* Story Sections */}
-        <div className="space-y-16">
+        <div className="space-y-6 md:space-y-8">
           {storyData.map((section, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              className="bg-gradient-to-br from-white via-orange-50/20 to-red-50/10 rounded-3xl p-8 md:p-12 shadow-xl border border-orange-100 hover:shadow-2xl transition-all duration-500"
+              initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={bidirectionalViewport}
+              transition={{ duration: 0.55, delay: 0.02, ease: SCROLL_EASE }}
+              style={{ willChange: "transform, opacity" }}
+              className="relative bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300"
             >
-              <div className="flex items-start gap-6 mb-6">
-                <div className="p-4 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 text-white shadow-lg">
-                  <section.icon size={32} />
+              <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 text-white shadow-md flex items-center justify-center shrink-0">
+                  <section.icon size={22} />
                 </div>
-                <div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-slate-900 mb-4">
-                    {section.title}
-                  </h3>
-                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-slate-900">
+                  {section.title}
+                </h3>
               </div>
 
-              <p className="text-lg text-slate-700 leading-relaxed mb-6">
+              <p className="text-sm md:text-base text-slate-700 leading-relaxed mb-5 font-normal">
                 {section.content}
               </p>
 
               {/* Services List */}
               {section.services && (
-                <div className="mb-6">
-                  <h4 className="text-xl font-semibold text-slate-900 mb-4">Today, the company's services include:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="mb-5">
+                  <h4 className="text-base font-semibold text-slate-900 mb-3">
+                    Today, the company's services include:
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {section.services.map((service, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <CheckCircle size={20} className="text-orange-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">{service}</span>
+                      <div key={i} className="flex items-start gap-2.5">
+                        <CheckCircle size={16} className="text-orange-600 flex-shrink-0 mt-1" />
+                        <span className="text-sm md:text-base text-slate-700 font-normal">{service}</span>
                       </div>
                     ))}
                   </div>
@@ -144,12 +150,12 @@ export default function StoryComponent() {
 
               {/* Stages List */}
               {section.stages && (
-                <div className="mb-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="mb-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {section.stages.map((stage, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <CheckCircle size={20} className="text-orange-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">{stage}</span>
+                      <div key={i} className="flex items-start gap-2.5">
+                        <CheckCircle size={16} className="text-orange-600 flex-shrink-0 mt-1" />
+                        <span className="text-sm md:text-base text-slate-700 font-normal">{stage}</span>
                       </div>
                     ))}
                   </div>
@@ -158,12 +164,12 @@ export default function StoryComponent() {
 
               {/* Industries List */}
               {section.industries && (
-                <div className="mb-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="mb-5">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {section.industries.map((industry, i) => (
-                      <div key={i} className="bg-white/50 rounded-2xl p-6 border border-orange-100">
-                        <h5 className="font-bold text-slate-900 mb-2">{industry.name}</h5>
-                        <p className="text-slate-600 text-sm">{industry.desc}</p>
+                      <div key={i} className="bg-slate-50 rounded-none p-5 border border-gray-200">
+                        <h5 className="font-semibold text-slate-900 mb-1.5">{industry.name}</h5>
+                        <p className="text-slate-600 text-sm font-normal">{industry.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -172,13 +178,15 @@ export default function StoryComponent() {
 
               {/* Commitments List */}
               {section.commitments && (
-                <div className="mb-6">
-                  <h4 className="text-xl font-semibold text-slate-900 mb-4">Key commitments include:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="mb-5">
+                  <h4 className="text-base font-semibold text-slate-900 mb-3">
+                    Key commitments include:
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {section.commitments.map((commitment, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <CheckCircle size={20} className="text-orange-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-700">{commitment}</span>
+                      <div key={i} className="flex items-start gap-2.5">
+                        <CheckCircle size={16} className="text-orange-600 flex-shrink-0 mt-1" />
+                        <span className="text-sm md:text-base text-slate-700 font-normal">{commitment}</span>
                       </div>
                     ))}
                   </div>
@@ -187,8 +195,8 @@ export default function StoryComponent() {
 
               {/* Note */}
               {section.note && (
-                <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg">
-                  <p className="text-slate-700 italic">{section.note}</p>
+                <div className="bg-orange-50/70 border-l-4 border-orange-500 p-4 rounded-none">
+                  <p className="text-sm md:text-base text-slate-700 italic font-normal">{section.note}</p>
                 </div>
               )}
             </motion.div>
@@ -197,18 +205,19 @@ export default function StoryComponent() {
 
         {/* Footer */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mt-16 bg-gradient-to-r from-orange-600 to-red-600 rounded-3xl p-12 text-white"
+          initial={{ opacity: 0, x: 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={bidirectionalViewport}
+          transition={{ duration: 0.75, ease: SCROLL_EASE }}
+          className="text-center mt-10 bg-gradient-to-r from-orange-600 to-red-600 rounded-none p-8 md:p-10 text-white shadow-lg"
         >
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Star size={32} className="text-orange-200" />
-            <h3 className="text-3xl font-bold">AL SUWAIDI TECHNICAL CENTER</h3>
-            <Star size={32} className="text-orange-200" />
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <Star size={24} className="text-orange-200" />
+            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">AL SUWAIDI TECHNICAL CENTER</h3>
+            <Star size={24} className="text-orange-200" />
           </div>
-          <p className="text-xl mb-4">Industrial Engineering & Technical Works</p>
-          <p className="text-lg text-orange-100">Experience. Precision. Reliability.</p>
+          <p className="text-base md:text-lg mb-2 font-normal">Industrial Engineering & Technical Works</p>
+          <p className="text-sm md:text-base text-orange-100 font-medium">Experience. Precision. Reliability.</p>
         </motion.div>
       </div>
     </section>
