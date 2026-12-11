@@ -148,7 +148,7 @@ function LogoMarqueeRow({ logos, direction = "left", duration = 45 }) {
         {[...logos, ...logos].map((logo, index) => (
           <div
             key={`${direction}-${index}`}
-            className="group relative flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 px-5 py-3.5 flex items-center justify-center bg-white rounded-none border border-slate-200/70 shadow-[0_3px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.09)] hover:border-orange-300 hover:-translate-y-1 transition-all duration-300"
+            className="group relative flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 px-5 py-3.5 flex items-center justify-center bg-white rounded-[5px] border border-slate-200/70 shadow-[0_3px_12px_rgba(15,23,42,0.04)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.09)] hover:border-orange-300 hover:-translate-y-1 transition-all duration-300 overflow-hidden"
           >
             <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
             <img

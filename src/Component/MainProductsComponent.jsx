@@ -321,14 +321,14 @@ export default function MainProductsComponent() {
               viewport={bidirectionalViewport}
               transition={{ duration: 0.55, delay: 0.02, ease: SCROLL_EASE }}
               style={{ willChange: "transform, opacity" }}
-              className="relative bg-white rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 overflow-hidden transition-[border-color,box-shadow] duration-300 group"
+              className="relative bg-white rounded-[5px] shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 overflow-hidden transition-[border-color,box-shadow] duration-300 group"
             >
               <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-500" />
 
               <div className="grid lg:grid-cols-2 gap-0 items-center">
                 {/* Image Side */}
                 <div className={`p-5 md:p-6 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <div className="bg-slate-50 rounded-none border border-gray-200/80 overflow-hidden">
+                  <div className="bg-slate-50 rounded-[5px] border border-gray-200/80 overflow-hidden">
                     <div className="relative h-64 sm:h-72 lg:h-80 overflow-hidden">
                       <img
                         src={product.image}
@@ -420,7 +420,7 @@ export default function MainProductsComponent() {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.95, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
-                className="bg-white rounded-none shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+                className="bg-white rounded-[5px] shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden"
               >
                 {/* Modal Header */}
                 <div className="flex items-center justify-between gap-4 px-5 py-4 bg-gradient-to-r from-orange-600 to-red-600 text-white shrink-0">

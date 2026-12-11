@@ -104,7 +104,7 @@ export default function Testimonials() {
               index={index}
               delay={(index % 3) * 0.03}
               as="article"
-              className="group relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
+              className="group relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-[5px] p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between overflow-hidden"
             >
               {/* Top Accent Line on Hover */}
               <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />

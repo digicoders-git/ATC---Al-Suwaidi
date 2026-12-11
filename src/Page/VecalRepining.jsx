@@ -297,7 +297,7 @@ const renderServiceArticle = (service, index, labelPrefix) => {
       viewport={bidirectionalViewport}
       transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
       style={{ willChange: "transform, opacity" }}
-      className="relative overflow-hidden bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
+      className="relative overflow-hidden bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
     >
       <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />
       <div
@@ -477,7 +477,7 @@ export default function VehicleWheelsRepairPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
@@ -563,7 +563,7 @@ export default function VehicleWheelsRepairPage() {
                   key={output.title}
                   index={idx}
                   delay={(idx % 3) * 0.06}
-                  className="bg-white rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all"
+                  className="bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all"
                 >
                   <div className="w-12 h-12 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center mb-4">
                     <output.icon className="text-orange-600" size={22} />
@@ -608,7 +608,7 @@ export default function VehicleWheelsRepairPage() {
                   key={process.step}
                   index={idx}
                   delay={(idx % 4) * 0.06}
-                  className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
+                  className="bg-slate-50 rounded-[5px] p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
@@ -630,7 +630,7 @@ export default function VehicleWheelsRepairPage() {
           {/* Outputs Summary Banner */}
           <ScrollReveal
             direction="left"
-            className="bg-orange-50/70 rounded-none p-6 sm:p-8 border border-orange-200"
+            className="bg-orange-50/70 rounded-[5px] p-6 sm:p-8 border border-orange-200"
           >
             <h4 className="text-xl sm:text-2xl font-bold text-slate-900 mb-5 text-center">
               Outputs
@@ -639,7 +639,7 @@ export default function VehicleWheelsRepairPage() {
               {outputsList.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white rounded-none border border-orange-100 px-4 py-3.5 flex items-center gap-3 shadow-sm"
+                  className="bg-white rounded-[5px] border border-orange-100 px-4 py-3.5 flex items-center gap-3 shadow-sm"
                 >
                   <CheckCircle
                     className="text-orange-600 shrink-0"

@@ -134,9 +134,9 @@ const Services = () => {
                 <Link
                   to={service.link}
                   className="group relative bg-white border border-gray-200/80 hover:border-orange-300
-                    rounded-none p-5 md:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]
+                    rounded-[5px] p-5 md:p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]
                     transform transition-all duration-300 hover:-translate-y-1.5
-                    focus-within:shadow-[0_14px_34px_rgba(0,0,0,0.14)] flex flex-col justify-between h-full"
+                    focus-within:shadow-[0_14px_34px_rgba(0,0,0,0.14)] flex flex-col justify-between h-full overflow-hidden"
                   aria-labelledby={`service-${index}`}
                 >
                   {/* Top Accent Line on Hover */}

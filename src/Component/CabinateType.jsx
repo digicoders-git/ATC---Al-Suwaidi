@@ -118,7 +118,7 @@ export default function ServiceCabinetCards() {
             viewport={bidirectionalViewport}
             transition={{ duration: 0.55, delay: (index % 3) * 0.03, ease: SCROLL_EASE }}
             style={{ willChange: "transform, opacity" }}
-            className="group relative bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
+            className="group relative bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
           >
             <div className={`h-1 w-full bg-gradient-to-r ${item.accent}`} />
 
@@ -129,7 +129,7 @@ export default function ServiceCabinetCards() {
                   index % 2 === 1 ? "lg:order-2" : ""
                 }`}
               >
-                <div className="bg-white rounded-none border border-slate-200 p-4 w-full h-72 sm:h-80 flex items-center justify-center overflow-hidden">
+                <div className="bg-white rounded-[5px] border border-slate-200 p-4 w-full h-72 sm:h-80 flex items-center justify-center overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.title}

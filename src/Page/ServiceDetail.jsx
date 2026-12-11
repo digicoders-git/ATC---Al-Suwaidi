@@ -225,7 +225,7 @@ export default function ServiceDetail() {
           <div className="grid lg:grid-cols-3 gap-10">
             {/* Main Content */}
             <ScrollReveal direction="left" className="lg:col-span-2">
-              <div className="bg-white rounded-none border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+              <div className="bg-white rounded-[5px] border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
                 <h2 className="text-3xl font-bold text-slate-900 mb-6">
                   Service Overview
                 </h2>
@@ -250,7 +250,7 @@ export default function ServiceDetail() {
             {/* Sidebar */}
             <ScrollReveal direction="right" delay={0.08} className="space-y-8">
               {/* Contact Card */}
-              <div className="bg-white rounded-none border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+              <div className="bg-white rounded-[5px] border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
                 <h3 className="text-xl font-bold text-slate-900 mb-6">
                   Get a Quote
                 </h3>
@@ -274,7 +274,7 @@ export default function ServiceDetail() {
               </div>
 
               {/* Related Services */}
-              <div className="bg-white rounded-none border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+              <div className="bg-white rounded-[5px] border border-slate-200 p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
                 <h3 className="text-xl font-bold text-slate-900 mb-6">
                   Related Services
                 </h3>
@@ -287,7 +287,7 @@ export default function ServiceDetail() {
                         <Link 
                           key={relatedService.id}
                           to={`/services/${relatedService.id}`}
-                          className="flex items-center gap-4 p-4 rounded-none border border-slate-200 hover:bg-slate-50 transition"
+                          className="flex items-center gap-4 p-4 rounded-[5px] border border-slate-200 hover:bg-slate-50 transition"
                         >
                           <div className="w-10 h-10 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shrink-0">
                             <RelatedIcon className="text-white text-sm" />

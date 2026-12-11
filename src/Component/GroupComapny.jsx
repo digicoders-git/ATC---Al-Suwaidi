@@ -86,17 +86,18 @@ export default function GroupCompanies() {
           {companies.map((company, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -32 : 32 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={bidirectionalViewport}
-              transition={{ delay: (index % 3) * 0.06, duration: 0.75, ease: SCROLL_EASE }}
+              transition={{ delay: (index % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
+              style={{ willChange: "transform, opacity" }}
               className={`group relative ${
                 index === companies.length - 1 && companies.length % 3 === 1
                   ? "sm:col-span-2 lg:col-span-1 lg:col-start-2"
                   : ""
               }`}
             >
-              <div className="relative bg-white rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-200/80 hover:border-orange-300 h-full flex flex-col justify-between">
+              <div className="relative bg-white rounded-[5px] p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-200/80 hover:border-orange-300 h-full flex flex-col justify-between overflow-hidden">
                 {/* Accent bar */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 

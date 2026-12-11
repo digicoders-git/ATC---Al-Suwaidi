@@ -284,7 +284,7 @@ export default function CareersPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="p-2.5 rounded-none bg-white/15">
@@ -337,7 +337,7 @@ export default function CareersPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: index * 0.04, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
                 onClick={() => openLightbox(image, index)}
               >
                 <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
@@ -396,7 +396,7 @@ export default function CareersPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 4) * 0.03, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+                className="group relative bg-white rounded-[5px] overflow-hidden p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
               >
                 <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
                 <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform">
@@ -443,7 +443,7 @@ export default function CareersPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={bidirectionalViewport}
               transition={{ duration: 0.75, ease: SCROLL_EASE }}
-              className="relative bg-white rounded-none p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-200/80 border-t-4 border-t-orange-500"
+              className="relative bg-white rounded-[5px] overflow-hidden p-6 sm:p-8 lg:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-200/80 border-t-4 border-t-orange-500"
             >
               <div className="text-center mb-8">
                 <div className="inline-flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-none font-semibold text-sm shadow-md mb-3">
@@ -616,7 +616,7 @@ export default function CareersPage() {
             {/* Call */}
             <ScrollReveal
               index={0}
-              className="group relative bg-white rounded-none p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+              className="group relative bg-white rounded-[5px] overflow-hidden p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
             >
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mx-auto mb-4 shadow-md">
@@ -646,7 +646,7 @@ export default function CareersPage() {
             <ScrollReveal
               index={1}
               delay={0.02}
-              className="group relative bg-white rounded-none p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+              className="group relative bg-white rounded-[5px] overflow-hidden p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
             >
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mx-auto mb-4 shadow-md">
@@ -676,7 +676,7 @@ export default function CareersPage() {
             <ScrollReveal
               index={2}
               delay={0.04}
-              className="group relative bg-white rounded-none p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+              className="group relative bg-white rounded-[5px] overflow-hidden p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
             >
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mx-auto mb-4 shadow-md">
@@ -697,7 +697,7 @@ export default function CareersPage() {
             <ScrollReveal
               index={3}
               delay={0.06}
-              className="group relative bg-white rounded-none p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+              className="group relative bg-white rounded-[5px] overflow-hidden p-6 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
             >
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mx-auto mb-4 shadow-md">
@@ -728,7 +728,7 @@ export default function CareersPage() {
           onClick={closeLightbox}
         >
           <div
-            className="relative max-w-4xl w-full bg-white rounded-none overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full bg-white rounded-[5px] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-gradient-to-r from-orange-600 to-red-600 px-5 py-3 text-white flex items-center justify-between">

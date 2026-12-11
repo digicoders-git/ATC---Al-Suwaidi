@@ -291,7 +291,7 @@ const GetQuotePage = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
@@ -336,7 +336,7 @@ const GetQuotePage = () => {
                 viewport={bidirectionalViewport}
                 transition={{ delay: (idx % 4) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col p-6"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col p-6"
               >
                 <div
                   className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${method.accent}`}
@@ -415,7 +415,7 @@ const GetQuotePage = () => {
                 viewport={bidirectionalViewport}
                 transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 p-6 flex flex-col"
+                className="group bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 p-6 flex flex-col"
               >
                 <div className="flex items-center gap-4 mb-5 pb-4 border-b border-slate-100">
                   <div className="w-14 h-14 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white text-xl font-bold shadow-sm">
@@ -502,7 +502,7 @@ const GetQuotePage = () => {
                   <button
                     type="button"
                     onClick={() => handleQuickAction(item.key)}
-                    className="group relative text-left bg-slate-50 hover:bg-white rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all cursor-pointer flex flex-col w-full"
+                    className="group relative text-left bg-slate-50 hover:bg-white rounded-[5px] overflow-hidden border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all cursor-pointer flex flex-col w-full"
                   >
                     <div
                       className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${item.accent}`}
@@ -534,7 +534,7 @@ const GetQuotePage = () => {
           </div>
 
           {/* 3-Step Process */}
-          <div className="bg-slate-50 rounded-none border border-slate-200 p-6 sm:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="bg-slate-50 rounded-[5px] border border-slate-200 p-6 sm:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <ScrollReveal direction="right" className="text-center max-w-2xl mx-auto mb-8">
               <span className="inline-block text-xs font-bold uppercase tracking-wider text-orange-600 bg-white border border-orange-200 px-3 py-1 rounded-none mb-2.5">
                 How It Works
@@ -557,7 +557,7 @@ const GetQuotePage = () => {
                   viewport={bidirectionalViewport}
                   transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
                   style={{ willChange: "transform, opacity" }}
-                  className="bg-white rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-sm hover:shadow-md transition-[border-color,box-shadow] flex flex-col"
+                  className="bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 p-6 shadow-sm hover:shadow-md transition-[border-color,box-shadow] flex flex-col"
                 >
                   <div className="flex items-center gap-3.5 mb-3">
                     <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white text-sm font-bold shadow-sm">

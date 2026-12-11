@@ -126,7 +126,7 @@ export default function TeamChart() {
                     viewport={bidirectionalViewport}
                     transition={{ delay: index * 0.04, duration: 0.55, ease: SCROLL_EASE }}
                     style={{ willChange: "transform, opacity" }}
-                    className={`relative rounded-none px-6 py-4 min-w-[260px] sm:min-w-[320px] text-center transition-[border-color,box-shadow] duration-300 ${
+                    className={`relative rounded-[5px] px-6 py-4 min-w-[260px] sm:min-w-[320px] text-center transition-[border-color,box-shadow] duration-300 ${
                       isDark
                         ? "bg-gradient-to-r from-slate-900 to-slate-800 text-white border-t-4 border-orange-500 shadow-[0_8px_24px_rgba(15,23,42,0.2)]"
                         : isBrand
@@ -213,7 +213,7 @@ export default function TeamChart() {
                   className="flex flex-col"
                 >
                   <div
-                    className={`bg-white border border-gray-200 ${dept.borderColor} border-t-4 p-4 shadow-[0_6px_18px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3`}
+                    className={`bg-white rounded-[5px] border border-gray-200 ${dept.borderColor} border-t-4 p-4 shadow-[0_6px_18px_rgba(0,0,0,0.06)] flex items-center justify-between gap-3`}
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -238,7 +238,7 @@ export default function TeamChart() {
                         <span
                           className={`absolute -left-4 top-1/2 -translate-y-1/2 w-4 h-0.5 ${dept.tickColor}`}
                         />
-                        <div className="w-full bg-slate-50 hover:bg-white border border-gray-200/80 hover:border-orange-300 px-3.5 py-2.5 shadow-xs hover:shadow-md transition-all duration-200 flex items-center gap-2.5">
+                        <div className="w-full bg-slate-50 hover:bg-white rounded-[5px] border border-gray-200/80 hover:border-orange-300 px-3.5 py-2.5 shadow-xs hover:shadow-md transition-all duration-200 flex items-center gap-2.5">
                           <div
                             className={`w-7 h-7 rounded-none bg-gradient-to-br ${dept.color} flex items-center justify-center flex-shrink-0`}
                           >

@@ -114,7 +114,7 @@ export default function StoryComponent() {
               viewport={bidirectionalViewport}
               transition={{ duration: 0.55, delay: 0.02, ease: SCROLL_EASE }}
               style={{ willChange: "transform, opacity" }}
-              className="relative bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300"
+              className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300"
             >
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
@@ -167,7 +167,7 @@ export default function StoryComponent() {
                 <div className="mb-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {section.industries.map((industry, i) => (
-                      <div key={i} className="bg-slate-50 rounded-none p-5 border border-gray-200">
+                      <div key={i} className="bg-slate-50 rounded-[5px] p-5 border border-gray-200">
                         <h5 className="font-semibold text-slate-900 mb-1.5">{industry.name}</h5>
                         <p className="text-slate-600 text-sm font-normal">{industry.desc}</p>
                       </div>
@@ -195,7 +195,7 @@ export default function StoryComponent() {
 
               {/* Note */}
               {section.note && (
-                <div className="bg-orange-50/70 border-l-4 border-orange-500 p-4 rounded-none">
+                <div className="bg-orange-50/70 border-l-4 border-orange-500 p-4 rounded-[5px]">
                   <p className="text-sm md:text-base text-slate-700 italic font-normal">{section.note}</p>
                 </div>
               )}
@@ -209,7 +209,7 @@ export default function StoryComponent() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={bidirectionalViewport}
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
-          className="text-center mt-10 bg-gradient-to-r from-orange-600 to-red-600 rounded-none p-8 md:p-10 text-white shadow-lg"
+          className="text-center mt-10 bg-gradient-to-r from-orange-600 to-red-600 rounded-[5px] p-8 md:p-10 text-white shadow-lg"
         >
           <div className="flex items-center justify-center gap-3 mb-3">
             <Star size={24} className="text-orange-200" />

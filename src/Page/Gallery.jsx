@@ -443,7 +443,7 @@ export default function GalleryPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="p-2.5 rounded-none bg-white/15">
@@ -467,7 +467,7 @@ export default function GalleryPage() {
       {/* Video Section */}
       <section className="py-10 md:py-12 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <ScrollReveal direction="left" className="relative rounded-none overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.12)] border border-gray-200/80 bg-black">
+          <ScrollReveal direction="left" className="relative rounded-[5px] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.12)] border border-gray-200/80 bg-black">
             <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
             <video
               ref={videoRef}
@@ -517,7 +517,7 @@ export default function GalleryPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 3) * 0.03, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
                 onClick={() => openLightbox(team, index, true)}
               >
                 <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
@@ -543,7 +543,7 @@ export default function GalleryPage() {
           </div>
 
           {/* Team Description */}
-          <ScrollReveal direction="right" className="bg-orange-50/60 rounded-none p-6 md:p-7 border border-orange-200/80 border-l-4 border-l-orange-500 shadow-sm">
+          <ScrollReveal direction="right" className="bg-orange-50/60 rounded-[5px] overflow-hidden p-6 md:p-7 border border-orange-200/80 border-l-4 border-l-orange-500 shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">
               Unified Technical Workforce at Al Suwaidi Technical Centre
             </h3>
@@ -584,7 +584,7 @@ export default function GalleryPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 3) * 0.03, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
                 onClick={() => openLightbox(workshop, index, false, true)}
               >
                 <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
@@ -610,7 +610,7 @@ export default function GalleryPage() {
           </div>
 
           {/* Workshop Description */}
-          <ScrollReveal direction="left" className="bg-orange-50/60 rounded-none p-6 md:p-7 border border-orange-200/80 border-l-4 border-l-orange-500 shadow-sm">
+          <ScrollReveal direction="left" className="bg-orange-50/60 rounded-[5px] overflow-hidden p-6 md:p-7 border border-orange-200/80 border-l-4 border-l-orange-500 shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 mb-2 text-center">
               Our Workshop at Al Suwaidi Technical Centre
             </h3>
@@ -668,7 +668,7 @@ export default function GalleryPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer"
                 onClick={() => openLightbox(image, index)}
               >
                 <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
@@ -714,7 +714,7 @@ export default function GalleryPage() {
           onClick={closeLightbox}
         >
           <div
-            className="relative max-w-4xl w-full bg-white rounded-none overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full bg-white rounded-[5px] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

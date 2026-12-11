@@ -80,7 +80,7 @@ function Stellbaseindristy() {
               viewport={bidirectionalViewport}
               transition={{ duration: 0.55, delay: (index % 3) * 0.03, ease: SCROLL_EASE }}
               style={{ willChange: "transform, opacity" }}
-              className="group relative rounded-none bg-white overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
+              className="group relative rounded-[5px] bg-white overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_32px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
             >
               {/* Top Accent */}
               <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />

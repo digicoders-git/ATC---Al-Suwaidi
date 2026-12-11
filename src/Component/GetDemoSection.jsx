@@ -100,7 +100,7 @@ export default function GetDemoSection() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="bg-white rounded-none shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 animate-in overflow-hidden"
+            className="bg-white rounded-[5px] shadow-2xl w-full max-w-lg transform transition-all duration-300 scale-100 animate-in overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}

@@ -207,7 +207,7 @@ export default function Services() {
                   <div
                     onMouseEnter={() => setActive(s.id)}
                     onMouseLeave={() => setActive(null)}
-                    className="group relative bg-white rounded-none p-6 border border-slate-200/80 hover:border-orange-300
+                    className="group relative bg-white rounded-[5px] overflow-hidden p-6 border border-slate-200/80 hover:border-orange-300
                     shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)]
                     transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between h-full"
                   >

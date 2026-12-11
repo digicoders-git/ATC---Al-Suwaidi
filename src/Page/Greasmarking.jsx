@@ -333,7 +333,7 @@ const renderServiceArticle = (service, index, labelPrefix) => {
       viewport={bidirectionalViewport}
       transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
       style={{ willChange: "transform, opacity" }}
-      className="relative overflow-hidden bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
+      className="relative overflow-hidden bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
     >
       <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />
       <div
@@ -513,7 +513,7 @@ export default function GearsMakingMillingPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
@@ -541,7 +541,7 @@ export default function GearsMakingMillingPage() {
             {/* GEAR MANUFACTURING OVERVIEW CARD */}
             <ScrollReveal
               direction="left"
-              className="bg-slate-50 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 flex flex-col"
+              className="bg-slate-50 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 flex flex-col"
             >
               <div className="flex items-start gap-4 mb-5 pb-4 border-b border-slate-200">
                 <div className="w-12 h-12 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">
@@ -579,7 +579,7 @@ export default function GearsMakingMillingPage() {
             {/* PRECISION MACHINING OVERVIEW CARD */}
             <ScrollReveal
               direction="right"
-              className="bg-slate-50 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 flex flex-col"
+              className="bg-slate-50 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] p-6 sm:p-8 flex flex-col"
             >
               <div className="flex items-start gap-4 mb-5 pb-4 border-b border-slate-200">
                 <div className="w-12 h-12 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">
@@ -717,7 +717,7 @@ export default function GearsMakingMillingPage() {
                 key={process.step}
                 index={idx}
                 delay={(idx % 3) * 0.06}
-                className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
+                className="bg-slate-50 rounded-[5px] p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
@@ -738,7 +738,7 @@ export default function GearsMakingMillingPage() {
           {/* Output Section */}
           <ScrollReveal
             direction="left"
-            className="bg-orange-50/70 rounded-none p-6 sm:p-8 border border-orange-200 mb-10"
+            className="bg-orange-50/70 rounded-[5px] p-6 sm:p-8 border border-orange-200 mb-10"
           >
             <h4 className="text-xl sm:text-2xl font-bold text-slate-900 mb-5 text-center">
               Output
@@ -751,7 +751,7 @@ export default function GearsMakingMillingPage() {
               ].map((output) => (
                 <div
                   key={output}
-                  className="bg-white rounded-none border border-orange-100 px-4 py-3.5 flex items-center gap-3 shadow-sm"
+                  className="bg-white rounded-[5px] border border-orange-100 px-4 py-3.5 flex items-center gap-3 shadow-sm"
                 >
                   <CheckCircle className="text-orange-600 shrink-0" size={18} />
                   <span className="text-slate-800 text-sm font-medium">
@@ -765,7 +765,7 @@ export default function GearsMakingMillingPage() {
           {/* CTA Section */}
           <ScrollReveal
             direction="right"
-            className="bg-slate-900 rounded-none p-6 sm:p-10 text-center text-white border-t-4 border-orange-500"
+            className="bg-slate-900 rounded-[5px] overflow-hidden p-6 sm:p-10 text-center text-white border-t-4 border-orange-500"
           >
             <h3 className="text-2xl md:text-3xl font-bold mb-2.5">
               To Know More, Contact Us

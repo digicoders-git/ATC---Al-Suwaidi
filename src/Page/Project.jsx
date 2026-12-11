@@ -384,7 +384,7 @@ export default function Projects() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="p-2.5 rounded-none bg-white/15">
@@ -455,7 +455,7 @@ export default function Projects() {
                 index={i}
                 delay={(i % 3) * 0.03}
                 as="article"
-                className="group relative bg-white rounded-none overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
+                className="group relative bg-white rounded-[5px] overflow-hidden border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between"
               >
                 <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
@@ -520,7 +520,7 @@ export default function Projects() {
               />
 
               {/* MODAL */}
-              <div className="relative z-10 w-full max-w-3xl bg-white rounded-none shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+              <div className="relative z-10 w-full max-w-3xl bg-white rounded-[5px] shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
                 {/* HEADER */}
                 <div className="flex items-start justify-between gap-3 px-5 py-4 bg-gradient-to-r from-orange-600 to-red-600 text-white shrink-0">
                   <div>
@@ -694,7 +694,7 @@ export default function Projects() {
                 viewport={bidirectionalViewport}
                 transition={{ delay: (idx % 3) * 0.03, duration: 0.55, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative w-full rounded-none bg-white border border-gray-200/80 hover:border-orange-300 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
+                className="group relative w-full rounded-[5px] overflow-hidden bg-white border border-gray-200/80 hover:border-orange-300 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
               >
                 <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 

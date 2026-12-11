@@ -38,7 +38,7 @@ export default function VisionMission() {
             viewport={bidirectionalViewport}
             className="relative group h-full"
           >
-            <div className="relative bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 border border-gray-200/80 hover:border-orange-300 transition-all duration-300 h-full flex flex-col">
+            <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 border border-gray-200/80 hover:border-orange-300 transition-all duration-300 h-full flex flex-col">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-600" />
               <div className="flex items-center justify-center w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-600 shadow-md mb-5">
                 <FaBullseye className="text-xl text-white" />
@@ -66,7 +66,7 @@ export default function VisionMission() {
             viewport={bidirectionalViewport}
             className="relative group h-full"
           >
-            <div className="relative bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 border border-gray-200/80 hover:border-orange-300 transition-all duration-300 h-full flex flex-col">
+            <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 border border-gray-200/80 hover:border-orange-300 transition-all duration-300 h-full flex flex-col">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-600" />
               <div className="flex items-center justify-center w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-600 shadow-md mb-5">
                 <FaFlagCheckered className="text-xl text-white" />

@@ -198,7 +198,7 @@ const ContactUs = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="p-2.5 rounded-none bg-white/15">
@@ -238,7 +238,7 @@ const ContactUs = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* CALL */}
-            <ScrollReveal index={0} className="group relative bg-white rounded-none overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
+            <ScrollReveal index={0} className="group relative bg-white rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="p-6 flex flex-col items-center text-center h-full">
                 <div className="w-12 h-12 mb-4 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
@@ -257,7 +257,7 @@ const ContactUs = () => {
             </ScrollReveal>
 
             {/* ADDRESS */}
-            <ScrollReveal index={1} delay={0.02} className="group relative bg-white rounded-none overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
+            <ScrollReveal index={1} delay={0.02} className="group relative bg-white rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="p-6 flex flex-col items-center text-center h-full">
                 <div className="w-12 h-12 mb-4 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
@@ -274,7 +274,7 @@ const ContactUs = () => {
             </ScrollReveal>
 
             {/* EMAIL */}
-            <ScrollReveal index={2} delay={0.04} className="group relative bg-white rounded-none overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
+            <ScrollReveal index={2} delay={0.04} className="group relative bg-white rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="p-6 flex flex-col items-center text-center h-full">
                 <div className="w-12 h-12 mb-4 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
@@ -296,7 +296,7 @@ const ContactUs = () => {
             </ScrollReveal>
 
             {/* WORKING HOURS */}
-            <ScrollReveal index={3} delay={0.06} className="group relative bg-white rounded-none overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
+            <ScrollReveal index={3} delay={0.06} className="group relative bg-white rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300">
               <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
               <div className="p-6 flex flex-col items-center text-center h-full">
                 <div className="w-12 h-12 mb-4 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
@@ -349,7 +349,7 @@ const ContactUs = () => {
                 key={index}
                 index={index}
                 delay={(index % 4) * 0.02}
-                className="group relative bg-white rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
+                className="group relative bg-white rounded-[5px] overflow-hidden p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300"
               >
                 <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 <div
@@ -394,7 +394,7 @@ const ContactUs = () => {
 
               {/* Contact Details */}
               <div className="space-y-4">
-                <div className="group flex items-start gap-4 p-5 bg-white rounded-none border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
+                <div className="group flex items-start gap-4 p-5 bg-white rounded-[5px] border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
                   <div className="w-11 h-11 bg-gradient-to-br from-orange-500 to-red-500 rounded-none flex items-center justify-center flex-shrink-0 shadow-sm">
                     <FaMapMarkerAlt className="text-white text-lg" />
                   </div>
@@ -412,7 +412,7 @@ const ContactUs = () => {
                   </div>
                 </div>
 
-                <div className="group flex items-start gap-4 p-5 bg-white rounded-none border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
+                <div className="group flex items-start gap-4 p-5 bg-white rounded-[5px] border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
                   <div className="w-11 h-11 bg-gradient-to-br from-red-500 to-orange-500 rounded-none flex items-center justify-center flex-shrink-0 shadow-sm">
                     <FaPhone className="text-white text-lg" />
                   </div>
@@ -434,7 +434,7 @@ const ContactUs = () => {
                   </div>
                 </div>
 
-                <div className="group flex items-start gap-4 p-5 bg-white rounded-none border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
+                <div className="group flex items-start gap-4 p-5 bg-white rounded-[5px] border border-gray-200/80 border-l-4 border-l-orange-500 shadow-[0_4px_16px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_26px_rgba(0,0,0,0.1)] transition-all duration-300">
                   <div className="w-11 h-11 bg-gradient-to-br from-orange-600 to-red-600 rounded-none flex items-center justify-center flex-shrink-0 shadow-sm">
                     <FaEnvelope className="text-white text-lg" />
                   </div>
@@ -453,7 +453,7 @@ const ContactUs = () => {
                 </div>
 
                 {/* Social Media */}
-                <div className="p-5 bg-orange-50/60 rounded-none border border-orange-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="p-5 bg-orange-50/60 rounded-[5px] border border-orange-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <h4 className="font-semibold text-gray-900 text-sm uppercase tracking-wider">
                     Follow Us
                   </h4>
@@ -493,7 +493,7 @@ const ContactUs = () => {
             </ScrollReveal>
 
             {/* Right Side - Contact Form */}
-            <ScrollReveal direction="right" delay={0.08} className="bg-white p-6 md:p-8 rounded-none shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-200/80 border-t-4 border-t-orange-500">
+            <ScrollReveal direction="right" delay={0.08} className="bg-white p-6 md:p-8 rounded-[5px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-gray-200/80 border-t-4 border-t-orange-500">
               <div className="mb-6">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">
                   Send Us a Message

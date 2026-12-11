@@ -126,7 +126,7 @@ export default function CabinetsManufacturingPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
@@ -170,7 +170,7 @@ export default function CabinetsManufacturingPage() {
 
           <ScrollReveal
             direction="right"
-            className="max-w-3xl mx-auto bg-slate-50 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)] p-6 sm:p-8 text-left"
+            className="max-w-3xl mx-auto bg-slate-50 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)] p-6 sm:p-8 text-left"
           >
             <ul className="grid sm:grid-cols-2 gap-4 text-slate-700 text-sm sm:text-base">
               {[
@@ -237,7 +237,7 @@ export default function CabinetsManufacturingPage() {
                 key={capability.title}
                 index={idx}
                 delay={(idx % 4) * 0.06}
-                className="bg-slate-50 rounded-none border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all"
+                className="bg-slate-50 rounded-[5px] border border-slate-200 hover:border-orange-400 p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all"
               >
                 <div className="w-11 h-11 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center mb-4">
                   <capability.icon className="text-orange-600" size={22} />
@@ -260,7 +260,7 @@ export default function CabinetsManufacturingPage() {
       <section className="py-10 md:py-12 bg-slate-50 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Why Choose Us & Quality Standards */}
-          <div className="bg-white rounded-none p-6 sm:p-8 border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="bg-white rounded-[5px] p-6 sm:p-8 border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <ScrollReveal direction="left">
                 <h3 className="text-2xl font-bold text-slate-900 mb-5">
@@ -292,7 +292,7 @@ export default function CabinetsManufacturingPage() {
                   ].map((item) => (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3.5 p-3 rounded-none border border-slate-100 bg-slate-50/70"
+                      className="flex items-start gap-3.5 p-3 rounded-[5px] border border-slate-100 bg-slate-50/70"
                     >
                       <div className="w-10 h-10 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">
                         <item.icon className="text-orange-600" size={18} />
@@ -312,7 +312,7 @@ export default function CabinetsManufacturingPage() {
 
               <ScrollReveal
                 direction="right"
-                className="bg-gradient-to-br from-orange-600 to-red-600 rounded-none p-6 sm:p-8 text-white shadow-md"
+                className="bg-gradient-to-br from-orange-600 to-red-600 rounded-[5px] p-6 sm:p-8 text-white shadow-md"
               >
                 <div className="mb-5">
                   <h4 className="text-xl sm:text-2xl font-bold mb-2">
@@ -350,7 +350,7 @@ export default function CabinetsManufacturingPage() {
             {/* Manufacturing Enquiry */}
             <ScrollReveal
               index={0}
-              className="bg-white p-5 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-white p-5 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">
@@ -371,7 +371,7 @@ export default function CabinetsManufacturingPage() {
             <ScrollReveal
               index={1}
               delay={0.06}
-              className="bg-white p-5 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-white p-5 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">
@@ -392,7 +392,7 @@ export default function CabinetsManufacturingPage() {
             <ScrollReveal
               index={2}
               delay={0.12}
-              className="bg-white p-5 rounded-none border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-white p-5 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">
@@ -417,7 +417,7 @@ export default function CabinetsManufacturingPage() {
             <ScrollReveal
               index={3}
               delay={0.18}
-              className="bg-white p-5 rounded-none border border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-white p-5 rounded-[5px] border border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 shrink-0 rounded-none bg-orange-50 border border-orange-200 flex items-center justify-center">

@@ -31,7 +31,7 @@ export default function ContactMapSimple() {
         </ScrollReveal>
 
         {/* Map Card */}
-        <ScrollReveal direction="right" className="relative rounded-none overflow-hidden border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] bg-white">
+        <ScrollReveal direction="right" className="relative rounded-[5px] overflow-hidden border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] bg-white">
           <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-500" />
           <div className="relative w-full h-[260px] sm:h-[320px] md:h-[380px] lg:h-[440px]">
             <iframe

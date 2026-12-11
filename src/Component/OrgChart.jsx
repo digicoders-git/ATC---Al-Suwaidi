@@ -58,11 +58,11 @@ export default function OrgChart() {
         </ScrollReveal>
 
         {/* Chart Container */}
-        <ScrollReveal direction="right" className="bg-white border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] p-5 sm:p-8 md:p-10">
+        <ScrollReveal direction="right" className="bg-white rounded-[5px] border border-gray-200/80 shadow-[0_8px_30px_rgba(0,0,0,0.08)] p-5 sm:p-8 md:p-10">
           {/* Level 1 & 2: Top Executive Hierarchy */}
           <div className="flex flex-col items-center">
             {/* Managing Director */}
-            <div className="relative bg-gradient-to-r from-slate-900 to-slate-800 text-white px-7 py-4 min-w-[240px] sm:min-w-[270px] text-center shadow-[0_8px_24px_rgba(15,23,42,0.2)] border-t-4 border-orange-500">
+            <div className="relative bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-[5px] px-7 py-4 min-w-[240px] sm:min-w-[270px] text-center shadow-[0_8px_24px_rgba(15,23,42,0.2)] border-t-4 border-orange-500">
               <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-orange-400 font-semibold mb-1">
                 <Crown size={13} />
                 Executive Leadership
@@ -76,7 +76,7 @@ export default function OrgChart() {
             <div className="w-0.5 h-7 bg-orange-500" />
 
             {/* General Manager */}
-            <div className="relative bg-gradient-to-r from-orange-600 to-red-600 text-white px-7 py-3.5 min-w-[230px] sm:min-w-[260px] text-center shadow-[0_8px_24px_rgba(234,88,12,0.25)]">
+            <div className="relative bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-[5px] px-7 py-3.5 min-w-[230px] sm:min-w-[260px] text-center shadow-[0_8px_24px_rgba(234,88,12,0.25)]">
               <div className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-orange-100 font-medium mb-0.5">
                 <Briefcase size={12} />
                 Operations Head
@@ -128,7 +128,7 @@ export default function OrgChart() {
                     return (
                       <div key={idx} className="flex flex-col items-center">
                         <div
-                          className={`w-full text-center px-4 py-3 border transition-all duration-200 hover:-translate-y-0.5 ${
+                          className={`w-full text-center px-4 py-3 rounded-[5px] border transition-all duration-200 hover:-translate-y-0.5 ${
                             isHead
                               ? "bg-orange-50 border-orange-300 border-t-4 border-t-orange-600 text-gray-900 shadow-[0_6px_18px_rgba(234,88,12,0.12)]"
                               : "bg-white border-gray-200 border-l-4 border-l-orange-500 text-gray-800 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.1)]"

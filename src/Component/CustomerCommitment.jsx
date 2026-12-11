@@ -31,7 +31,7 @@ export default function CustomerCommitment() {
           viewport={bidirectionalViewport}
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
+          <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
             <div className="flex items-center gap-4 mb-5">
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md shrink-0">
@@ -59,7 +59,7 @@ export default function CustomerCommitment() {
               </div>
             </div>
 
-            <div className="bg-orange-50/70 rounded-none p-5 border border-orange-200/80">
+            <div className="bg-orange-50/70 rounded-[5px] p-5 border border-orange-200/80">
               <p className="text-gray-700 text-sm md:text-base font-medium italic text-center">
                 "We measure our success not only by project completion, but by lasting client relationships."
               </p>
@@ -74,7 +74,7 @@ export default function CustomerCommitment() {
           viewport={bidirectionalViewport}
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80">
+          <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
             <div className="text-center mb-6">
               <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 px-4 py-1.5 rounded-none mb-4">
@@ -132,7 +132,7 @@ export default function CustomerCommitment() {
           viewport={bidirectionalViewport}
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
         >
-          <div className="relative bg-white rounded-none p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
+          <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 lg:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
             <div className="flex items-center gap-4 mb-5">
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md shrink-0">
@@ -160,7 +160,7 @@ export default function CustomerCommitment() {
               </div>
             </div>
 
-            <div className="bg-orange-50/70 rounded-none p-5 border border-orange-200/80">
+            <div className="bg-orange-50/70 rounded-[5px] p-5 border border-orange-200/80">
               <p className="text-gray-700 text-sm md:text-base font-medium italic text-center">
                 "By investing in our people, we ensure continuity, consistency, and technical excellence."
               </p>

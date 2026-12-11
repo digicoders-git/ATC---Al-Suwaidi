@@ -278,7 +278,7 @@ export default function ServicesPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-white/10 backdrop-blur-md rounded-none p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
+                  className="bg-white/10 backdrop-blur-md rounded-[5px] p-4 sm:p-5 border border-white/20 hover:bg-white/15 transition-all text-center"
                 >
                   <div className="flex flex-col items-center gap-2">
                     <div className="w-10 h-10 rounded-none bg-white/20 flex items-center justify-center">
@@ -323,7 +323,7 @@ export default function ServicesPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="relative overflow-hidden bg-white rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
+                className="relative overflow-hidden bg-white rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
               >
                 <div className="h-1 w-full bg-gradient-to-r from-orange-500 to-red-600" />
                 <div
@@ -408,7 +408,7 @@ export default function ServicesPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 4) * 0.02, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="relative overflow-hidden bg-slate-50 rounded-none border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
+                className="relative overflow-hidden bg-slate-50 rounded-[5px] border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] duration-300 group"
               >
                 <div
                   className={`flex flex-col lg:flex-row items-stretch ${
@@ -511,7 +511,7 @@ export default function ServicesPage() {
                 viewport={bidirectionalViewport}
                 transition={{ duration: 0.55, delay: (index % 4) * 0.03, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group bg-white rounded-none overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
+                className="group bg-white rounded-[5px] overflow-hidden border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-[border-color,box-shadow] duration-300 flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden bg-slate-100">
                   <img
@@ -590,7 +590,7 @@ export default function ServicesPage() {
                 key={process.step}
                 index={idx}
                 delay={(idx % 4) * 0.06}
-                className="bg-slate-50 rounded-none p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
+                className="bg-slate-50 rounded-[5px] p-6 border border-slate-200 hover:border-orange-400 shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_28px_rgba(234,88,12,0.1)] transition-all duration-300 flex flex-col"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-11 h-11 shrink-0 rounded-none bg-gradient-to-br from-orange-600 to-red-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">

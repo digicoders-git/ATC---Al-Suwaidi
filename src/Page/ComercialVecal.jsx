@@ -117,7 +117,7 @@ function SpecGridCard({ title = "Key Specifications", tag, items, columns = 2 })
     columns === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2";
 
   return (
-    <div className="rounded-none border border-orange-200 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)] overflow-hidden">
+    <div className="rounded-[5px] border border-orange-200 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)] overflow-hidden">
       <div className="bg-gradient-to-r from-[#FF6600] to-[#E64800] px-4 py-2.5 flex items-center justify-between text-white">
         <span className="text-xs font-bold uppercase tracking-wider">
           {title}
@@ -134,7 +134,7 @@ function SpecGridCard({ title = "Key Specifications", tag, items, columns = 2 })
           return (
             <div
               key={row.label}
-              className="rounded-none border border-slate-200 bg-white p-3 hover:border-orange-300 transition-colors"
+              className="rounded-[5px] border border-slate-200 bg-white p-3 hover:border-orange-300 transition-colors"
             >
               <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-orange-600 mb-1">
                 {Icon && <Icon size={13} className="text-orange-500 shrink-0" />}
@@ -272,7 +272,7 @@ export default function CommercialVehicleBodiesPage() {
           <ScrollReveal
             direction="left"
             delay={0.1}
-            className="bg-slate-50 border-l-4 border-orange-600 p-5 rounded-none"
+            className="bg-slate-50 border-l-4 border-orange-600 p-5 rounded-[5px] overflow-hidden"
           >
             <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-orange-600 mb-1.5">
               BUILT FOR PERFORMANCE. READY FOR WORK.
@@ -314,7 +314,7 @@ export default function CommercialVehicleBodiesPage() {
               {flatbedHighlights.map((highlight) => (
                 <div
                   key={highlight}
-                  className="flex items-start gap-2.5 rounded-none border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm text-slate-700 font-medium shadow-sm"
+                  className="flex items-start gap-2.5 rounded-[5px] border border-slate-200 bg-white px-4 py-3 text-xs sm:text-sm text-slate-700 font-medium shadow-sm"
                 >
                   <CheckCircle2
                     size={16}
@@ -327,7 +327,7 @@ export default function CommercialVehicleBodiesPage() {
           </ScrollReveal>
 
           {/* FLATBED TRAILER */}
-          <div className="mb-8 rounded-none border border-slate-200 bg-white p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="mb-8 rounded-[5px] border border-slate-200 bg-white p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal
                 direction="left"
@@ -347,7 +347,7 @@ export default function CommercialVehicleBodiesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-none overflow-hidden border border-slate-200 bg-slate-100 group">
+                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-slate-100 group">
                   <img
                     src="/image copy 9.png"
                     alt="Flatbed Trailer Heavy Duty Chassis"
@@ -372,7 +372,7 @@ export default function CommercialVehicleBodiesPage() {
           </div>
 
           {/* HIGH SIDE TRAILER */}
-          <div className="rounded-none border border-slate-200 bg-white p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="rounded-[5px] border border-slate-200 bg-white p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal direction="left" className="lg:col-span-5">
                 <span className="inline-block px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider mb-2.5">
@@ -399,7 +399,7 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-7"
               >
-                <div className="rounded-none overflow-hidden border border-slate-200 bg-slate-100 group">
+                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-slate-100 group">
                   <img
                     src="/image copy 10.png"
                     alt="High Side Trailer Bulk Material Transport"
@@ -425,7 +425,7 @@ export default function CommercialVehicleBodiesPage() {
           </ScrollReveal>
 
           {/* LOWBED TRAILER */}
-          <div className="mb-10 bg-slate-50 border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="mb-10 bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <ScrollReveal direction="left">
               <h3 className="text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900 mb-1">
                 LOWBED TRAILER
@@ -470,7 +470,7 @@ export default function CommercialVehicleBodiesPage() {
           </div>
 
           {/* DOUBLE DECK CAR CARRIER */}
-          <div className="bg-slate-50 border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal
                 direction="left"
@@ -520,7 +520,7 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-7 order-1 lg:order-2"
               >
-                <div className="rounded-none overflow-hidden border border-slate-200 bg-white">
+                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white">
                   <img
                     src="/image copy 12.png"
                     alt="Double Deck Car Carrier Multi-Vehicle Trailer"
@@ -560,7 +560,7 @@ export default function CommercialVehicleBodiesPage() {
             </p>
           </ScrollReveal>
 
-          <div className="bg-white border border-slate-200 p-4 sm:p-6 space-y-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="bg-white rounded-[5px] border border-slate-200 p-4 sm:p-6 space-y-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             {/* Row 1: 3 Cards Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
@@ -642,10 +642,10 @@ export default function CommercialVehicleBodiesPage() {
           </ScrollReveal>
 
           {/* TIPPER DUMP TRUCK */}
-          <div className="mb-8 rounded-none border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="mb-8 rounded-[5px] border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal direction="left" className="lg:col-span-6">
-                <div className="rounded-none overflow-hidden border border-slate-200 bg-white group">
+                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white group">
                   <img
                     src="/image copy 13.png"
                     alt="Hydraulic Tipper Dump Truck"
@@ -689,7 +689,7 @@ export default function CommercialVehicleBodiesPage() {
           </div>
 
           {/* TIPPER DUMP TRAILER */}
-          <div className="rounded-none border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="rounded-[5px] border border-slate-200 bg-slate-50 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal
                 direction="left"
@@ -726,7 +726,7 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-6 order-1 lg:order-2"
               >
-                <div className="rounded-none overflow-hidden border border-slate-200 bg-white group">
+                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white group">
                   <img
                     src="/image copy 14.png"
                     alt="Heavy Tipper Dump Semi-Trailer"
@@ -752,7 +752,7 @@ export default function CommercialVehicleBodiesPage() {
           </ScrollReveal>
 
           {/* WATER TANKER TRUCK */}
-          <div className="mb-8 bg-white border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="mb-8 bg-white rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal direction="left" className="lg:col-span-8">
                 <div className="border border-slate-200 bg-slate-100 overflow-hidden">
@@ -800,7 +800,7 @@ export default function CommercialVehicleBodiesPage() {
           </div>
 
           {/* SEWAGE TANKER TRUCK */}
-          <div className="bg-white border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="bg-white rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal
                 direction="left"
@@ -873,7 +873,7 @@ export default function CommercialVehicleBodiesPage() {
           {/* MOBILE WORKSHOP TRUCK */}
           <ScrollReveal
             direction="left"
-            className="bg-slate-50 border border-slate-200 p-5 sm:p-6 mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+            className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-6 mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
           >
             <div className="border border-slate-200 bg-white overflow-hidden mb-4">
               <img
@@ -897,7 +897,7 @@ export default function CommercialVehicleBodiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ScrollReveal
               direction="left"
-              className="bg-slate-50 border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="border border-slate-200 bg-white overflow-hidden mb-4">
                 <img
@@ -918,7 +918,7 @@ export default function CommercialVehicleBodiesPage() {
             <ScrollReveal
               direction="right"
               delay={0.08}
-              className="bg-slate-50 border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+              className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
               <div className="border border-slate-200 bg-white overflow-hidden mb-4">
                 <img
@@ -959,7 +959,7 @@ export default function CommercialVehicleBodiesPage() {
             </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <ScrollReveal direction="left" className="lg:col-span-5 space-y-5">
               {municipalBlocks.map((block) => (
                 <div

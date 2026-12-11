@@ -231,7 +231,7 @@ export default function OurStoryPage() {
                             viewport={bidirectionalViewport}
                             transition={{ duration: 0.55, ease: SCROLL_EASE }}
                             style={{ willChange: "transform, opacity" }}
-                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
+                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-[5px] overflow-hidden p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
                           >
                             <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
                             <div className="flex items-center gap-3.5 mb-3">
@@ -272,7 +272,7 @@ export default function OurStoryPage() {
                             viewport={bidirectionalViewport}
                             transition={{ duration: 0.55, delay: 0.04, ease: SCROLL_EASE }}
                             style={{ willChange: "transform, opacity" }}
-                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
+                            className="relative bg-white border border-gray-200/80 hover:border-orange-300 rounded-[5px] overflow-hidden p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300"
                           >
                             <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
                             <div className="flex items-center gap-3.5 mb-3">
@@ -351,7 +351,7 @@ export default function OurStoryPage() {
                 viewport={bidirectionalViewport}
                 transition={{ delay: (idx % 2) * 0.04, duration: 0.55, ease: SCROLL_EASE }}
                 style={{ willChange: "transform, opacity" }}
-                className="group relative bg-white rounded-none p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300 text-center"
+                className="group relative bg-white rounded-[5px] overflow-hidden p-6 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300 text-center"
               >
                 <span className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
                 <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-none flex items-center justify-center mx-auto mb-4 shadow-md group-hover:scale-105 transition-transform">

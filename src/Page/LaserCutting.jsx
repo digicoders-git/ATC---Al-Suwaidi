@@ -361,7 +361,7 @@ export default function LaserCutting() {
                 index={idx}
                 delay={(idx % 3) * 0.06}
                 as="article"
-                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all duration-300 flex flex-col justify-between group"
+                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900">
@@ -403,10 +403,10 @@ export default function LaserCutting() {
       {/* ─── ABOUT US SECTION ─── */}
       <section className="py-10 md:py-12 bg-slate-50 border-b border-slate-200 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-slate-200 p-5 sm:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-[5px] border border-slate-200 p-5 sm:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <ScrollReveal
               direction="left"
-              className="lg:col-span-6 overflow-hidden border border-slate-200 bg-slate-100 group"
+              className="lg:col-span-6 overflow-hidden rounded-[5px] border border-slate-200 bg-slate-100 group"
             >
               <img
                 src="/Industrial Laser Cutting and Machined Parts.png"
@@ -451,7 +451,7 @@ export default function LaserCutting() {
       {/* ─── WHY YOU CHOOSE US SECTION ─── */}
       <section className="py-10 md:py-12 bg-white border-b border-slate-200 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 border border-slate-200 p-5 sm:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <ScrollReveal
               direction="left"
               className="lg:col-span-6 order-2 lg:order-1"
@@ -476,7 +476,7 @@ export default function LaserCutting() {
                 {whyChoosePoints.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2.5 bg-white border border-slate-200 px-3.5 py-2.5"
+                    className="flex items-start gap-2.5 bg-white rounded-[5px] border border-slate-200 px-3.5 py-2.5"
                   >
                     <CheckCircle
                       size={16}
@@ -502,7 +502,7 @@ export default function LaserCutting() {
 
             <ScrollReveal
               direction="right"
-              className="lg:col-span-6 order-1 lg:order-2 overflow-hidden border border-slate-200 bg-white group"
+              className="lg:col-span-6 order-1 lg:order-2 overflow-hidden rounded-[5px] border border-slate-200 bg-white group"
             >
               <img
                 src="/Industrial Steelworking_ Sparks, Gears, and Welding.png"
@@ -571,7 +571,7 @@ export default function LaserCutting() {
                   key={`${project.src}-${idx}`}
                   type="button"
                   onClick={() => setSelectedImage(project.src)}
-                  className="relative shrink-0 w-[82%] sm:w-[46%] lg:w-[24%] snap-start aspect-[4/4.4] overflow-hidden bg-slate-900 border border-slate-800 hover:border-orange-500 rounded-none group cursor-pointer text-left transition-colors"
+                  className="relative shrink-0 w-[82%] sm:w-[46%] lg:w-[24%] snap-start aspect-[4/4.4] overflow-hidden bg-slate-900 border border-slate-800 hover:border-orange-500 rounded-[5px] group cursor-pointer text-left transition-colors"
                 >
                   <img
                     src={project.src}
@@ -615,7 +615,7 @@ export default function LaserCutting() {
                 index={idx}
                 delay={(idx % 3) * 0.06}
                 as="article"
-                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all duration-300 flex flex-col justify-between group"
+                className="shrink-0 w-[82%] sm:w-[60%] md:w-auto snap-start bg-slate-50 border border-slate-200 hover:border-orange-400 rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_30px_rgba(234,88,12,0.12)] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900">
@@ -681,7 +681,7 @@ export default function LaserCutting() {
                 return (
                   <div
                     key={faq.q}
-                    className={`bg-white border rounded-none transition-colors ${
+                    className={`bg-white border rounded-[5px] transition-colors ${
                       isOpen ? "border-orange-400" : "border-slate-200"
                     }`}
                   >
@@ -739,7 +739,7 @@ export default function LaserCutting() {
               initial={{ scale: 0.94 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.94 }}
-              className="relative max-w-4xl max-h-[90vh] rounded-none border border-slate-700 bg-slate-950 overflow-hidden shadow-2xl"
+              className="relative max-w-4xl max-h-[90vh] rounded-[5px] border border-slate-700 bg-slate-950 overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <img

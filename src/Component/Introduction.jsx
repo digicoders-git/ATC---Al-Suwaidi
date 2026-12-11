@@ -57,7 +57,7 @@ export default function Introduction() {
           {/* Left Content */}
           <div className="space-y-6 md:space-y-8">
             {/* Main Introduction Card */}
-            <ScrollReveal direction="left" className="bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 relative overflow-hidden group">
+            <ScrollReveal direction="left" className="bg-white rounded-[5px] p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 relative overflow-hidden group">
               {/* Top Accent Line */}
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
@@ -98,7 +98,7 @@ export default function Introduction() {
             </ScrollReveal>
 
             {/* CTA Card */}
-            <ScrollReveal direction="left" delay={0.1} className="bg-gradient-to-br from-orange-600 to-red-600 rounded-none p-6 md:p-8 shadow-[0_10px_30px_rgba(234,88,12,0.25)] text-white relative overflow-hidden">
+            <ScrollReveal direction="left" delay={0.05} className="bg-gradient-to-br from-orange-600 to-red-600 rounded-[5px] p-6 md:p-8 shadow-[0_10px_30px_rgba(234,88,12,0.25)] text-white relative overflow-hidden">
               {/* Background Pattern */}
               <div className="absolute inset-0 opacity-10">
                 <div
@@ -149,7 +149,7 @@ export default function Introduction() {
           </div>
 
           {/* Right Content - Core Operations */}
-          <ScrollReveal direction="right" delay={0.08} className="bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 relative">
+          <ScrollReveal direction="right" delay={0.04} className="bg-white rounded-[5px] p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-[border-color,box-shadow] duration-300 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
             <div className="flex items-center gap-3 mb-5">

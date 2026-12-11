@@ -132,7 +132,7 @@ export default function Blog() {
                         index={idx}
                         delay={(idx % 3) * 0.03}
                         as="article"
-                        className="group relative bg-white rounded-none overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300 flex flex-col"
+                        className="group relative bg-white rounded-[5px] overflow-hidden shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 border border-gray-200/80 hover:border-orange-300 flex flex-col"
                       >
                         <span className="absolute top-0 left-0 right-0 z-10 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
 
@@ -199,7 +199,7 @@ export default function Blog() {
               )}
 
               {/* CTA */}
-              <ScrollReveal direction="right" className="mt-12 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-none p-8 md:p-10 text-center text-white relative overflow-hidden shadow-lg">
+              <ScrollReveal direction="right" className="mt-12 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-[5px] p-8 md:p-10 text-center text-white relative overflow-hidden shadow-lg">
                 <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl" />
                 <h3 className="text-2xl md:text-3xl font-bold mb-2.5 tracking-tight">Ready to Start Your Project?</h3>
                 <p className="text-orange-100 mb-6 max-w-xl mx-auto text-sm sm:text-base font-normal">

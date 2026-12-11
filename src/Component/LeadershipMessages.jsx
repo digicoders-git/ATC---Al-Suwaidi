@@ -71,7 +71,7 @@ export default function LeadershipMessages() {
               transition={{ duration: 0.75, delay: index * 0.08, ease: SCROLL_EASE }}
               className="group relative"
             >
-              <div className="relative bg-white rounded-none p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300 border border-gray-200/80 hover:border-orange-300">
+              <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300 border border-gray-200/80 hover:border-orange-300">
                 <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${leader.color}`} />
                 <div className="flex flex-col lg:flex-row gap-6 items-start">
                   <div className="flex-shrink-0 text-center lg:text-left lg:w-64">
@@ -111,7 +111,7 @@ export default function LeadershipMessages() {
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
           className="mb-10"
         >
-          <div className="relative bg-orange-50/50 rounded-none p-6 md:p-8 lg:p-10 border border-orange-200/80 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+          <div className="relative bg-orange-50/50 rounded-[5px] p-6 md:p-8 lg:p-10 border border-orange-200/80 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 bg-white border border-orange-200 px-4 py-1.5 rounded-none mb-4">
                 <FaRocket className="text-orange-600 text-xs" />
@@ -133,7 +133,7 @@ export default function LeadershipMessages() {
               {futureGoals.map((goal, index) => (
                 <div
                   key={index}
-                  className="bg-white rounded-none p-5 shadow-[0_6px_20px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 text-center border border-gray-200/80"
+                  className="bg-white rounded-[5px] p-5 shadow-[0_6px_20px_rgba(0,0,0,0.07)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 text-center border border-gray-200/80"
                 >
                   <div className="w-11 h-11 mx-auto mb-3 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md">
                     <FaCheckCircle className="text-white text-lg" />
@@ -166,7 +166,7 @@ export default function LeadershipMessages() {
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
           className="text-center"
         >
-          <div className="relative bg-white rounded-none p-6 md:p-8 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80">
+          <div className="relative bg-white rounded-[5px] overflow-hidden p-6 md:p-8 text-center shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-red-500" />
             <div className="flex items-center justify-center mb-4">
               <div className="w-12 h-12 rounded-none bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-md">

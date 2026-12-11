@@ -129,7 +129,7 @@ export default function BlogDetail() {
 
         {/* Featured Image — overlapping hero */}
         {imageUrl && (
-          <ScrollReveal direction="left" className="relative -mt-8 mb-8 rounded-none overflow-hidden shadow-[0_12px_34px_rgba(0,0,0,0.16)] border-4 border-white">
+          <ScrollReveal direction="left" className="relative -mt-8 mb-8 rounded-[5px] overflow-hidden shadow-[0_12px_34px_rgba(0,0,0,0.16)] border-4 border-white">
             <img
               src={imageUrl}
               alt={blog?.heading}
@@ -140,7 +140,7 @@ export default function BlogDetail() {
         )}
 
         {/* Article Card */}
-        <ScrollReveal direction="right" className="bg-white rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80 overflow-hidden">
+        <ScrollReveal direction="right" className="bg-white rounded-[5px] shadow-[0_6px_24px_rgba(0,0,0,0.08)] border border-gray-200/80 overflow-hidden">
 
           {/* Article header strip */}
           <div className="h-1 bg-gradient-to-r from-orange-500 to-red-500" />
@@ -180,7 +180,7 @@ export default function BlogDetail() {
         </ScrollReveal>
 
         {/* CTA Banner */}
-        <ScrollReveal direction="left" className="mt-10 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-none p-8 text-center text-white relative overflow-hidden shadow-lg">
+        <ScrollReveal direction="left" className="mt-10 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-[5px] p-8 text-center text-white relative overflow-hidden shadow-lg">
           <div className="absolute -top-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-2xl" />
           <h3 className="text-2xl md:text-3xl font-bold mb-2 tracking-tight">Ready to Work With Us?</h3>
           <p className="text-orange-100 mb-6 max-w-lg mx-auto text-sm md:text-base font-normal">

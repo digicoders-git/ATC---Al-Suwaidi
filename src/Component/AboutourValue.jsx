@@ -77,7 +77,7 @@ export default function WhoWeAre() {
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
           className="relative group mb-10 md:mb-12"
         >
-          <div className="relative bg-white rounded-none shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 overflow-hidden">
+          <div className="relative bg-white rounded-[5px] shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] border border-gray-200/80 hover:border-orange-300 transition-all duration-300 overflow-hidden">
             <div className="absolute top-0 left-0 h-full w-1.5 bg-gradient-to-b from-orange-500 to-red-500" />
 
             <div className="p-6 md:p-8 lg:p-10">
@@ -138,7 +138,7 @@ export default function WhoWeAre() {
                 transition={{ duration: 0.75, delay: (index % 3) * 0.06, ease: SCROLL_EASE }}
                 className="group relative"
               >
-                <div className="relative bg-white rounded-none p-5 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-200/80 hover:border-orange-300 text-center h-full flex flex-col justify-between">
+                <div className="relative bg-white rounded-[5px] overflow-hidden p-5 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-200/80 hover:border-orange-300 text-center h-full flex flex-col justify-between">
                   <span className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
 
                   <div>
@@ -174,7 +174,7 @@ export default function WhoWeAre() {
           transition={{ duration: 0.75, ease: SCROLL_EASE }}
           className="mt-8 md:mt-10 text-center"
         >
-          <div className="bg-orange-50/70 rounded-none p-6 border border-orange-200/80 shadow-sm">
+          <div className="bg-orange-50/70 rounded-[5px] p-6 border border-orange-200/80 shadow-sm">
             <p className="text-gray-700 text-sm md:text-base font-medium max-w-3xl mx-auto">
               &quot;Our commitment to these values ensures that every project we undertake reflects our dedication to excellence, integrity, and long-term partnership with our clients.&quot;
             </p>

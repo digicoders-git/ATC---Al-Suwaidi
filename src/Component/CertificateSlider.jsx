@@ -115,7 +115,7 @@ export default function CertificateSlider() {
               index={idx}
               delay={(idx % 3) * 0.03}
               as="article"
-              className="group relative bg-white rounded-none border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer flex flex-col overflow-hidden"
+              className="group relative bg-white rounded-[5px] border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 cursor-pointer flex flex-col overflow-hidden"
             >
               <div onClick={() => setActiveIndex(idx)} className="flex flex-col flex-1">
               {/* Top Accent Strip */}
@@ -172,7 +172,7 @@ export default function CertificateSlider() {
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="bg-white rounded-none max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl"
+            className="bg-white rounded-[5px] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-gradient-to-r from-orange-600 to-red-600 px-5 py-3.5 text-white flex items-center justify-between shrink-0">

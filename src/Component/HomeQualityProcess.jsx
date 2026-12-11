@@ -78,7 +78,7 @@ export default function QualityProcess() {
                 index={idx}
                 delay={idx * 0.04}
                 as="article"
-                className="group relative flex flex-col bg-white rounded-none border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
+                className="group relative flex flex-col bg-white rounded-[5px] border border-gray-200/80 hover:border-orange-300 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-[border-color,box-shadow] duration-300 overflow-hidden"
               >
                 {/* Top gradient strip */}
                 <div
