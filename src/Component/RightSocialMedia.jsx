@@ -26,7 +26,10 @@ export default function RightSocialMedia() {
   ];
 
   return (
-    <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4">
+    <div
+      className="fixed right-2 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-1.5"
+      style={{ fontFamily: "'Roboto', sans-serif" }}
+    >
       {socials.map((item, idx) => {
         const Icon = item.icon;
         return (
@@ -36,20 +39,24 @@ export default function RightSocialMedia() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={item.label}
-            className="group relative w-12 h-12 rounded-xl
+            className="group relative w-10 h-10 rounded-[4px]
                        bg-gradient-to-br from-orange-500 via-orange-600 to-red-600
+                       border border-white/35 hover:border-white
                        flex items-center justify-center
-                       shadow-lg shadow-orange-500/40
-                       hover:scale-110 transition-all duration-300"
+                       shadow-[0_4px_14px_rgba(0,0,0,0.22)]
+                       hover:scale-105 transition-[transform,border-color,box-shadow] duration-200"
           >
             {/* Icon */}
-            <Icon className="text-white text-lg" />
+            <Icon className="text-white text-base" />
 
             {/* Hover Tooltip */}
             <span
-              className="absolute right-14 opacity-0 group-hover:opacity-100
-                         bg-black text-white text-xs px-3 py-1 rounded-md
-                         whitespace-nowrap transition-all duration-300"
+              className="pointer-events-none invisible opacity-0 translate-x-1.5
+                         group-hover:visible group-hover:opacity-100 group-hover:translate-x-0
+                         absolute right-12
+                         bg-slate-900 text-white text-xs font-semibold px-2.5 py-1 rounded-[4px]
+                         border border-slate-700 shadow-lg
+                         whitespace-nowrap transition-[opacity,transform] duration-200"
             >
               {item.label}
             </span>
