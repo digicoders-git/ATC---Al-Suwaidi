@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import {
   Layers,
@@ -10,6 +10,39 @@ import {
   Shield,
   Package,
 } from "lucide-react";
+
+const insulatedGallery = [
+  {
+    src: "/insulated-refrigerated-trailer.jpg",
+    alt: "Refrigerated Tri-Axle Semi-Trailer at Al Suwaidi Technical Center",
+    label: "Refrigerated Tri-Axle Semi-Trailer",
+  },
+  {
+    src: "/White Box Truck on Orange Backdrop.png",
+    alt: "Insulated Box Delivery Truck",
+    label: "Insulated Box Delivery Truck",
+  },
+  {
+    src: "/White Curtain-Side Trailer on Orange.png",
+    alt: "Insulated Panel Cutaway Semi-Trailer",
+    label: "Insulated Panel Cutaway Semi-Trailer",
+  },
+  {
+    src: "/White Refrigerated Trailer on Orange Background.png",
+    alt: "Open Rear Insulated Dry Box Trailer",
+    label: "Open Rear Insulated Dry Box Trailer",
+  },
+  {
+    src: "/White Trailer Against Orange Backdrop.png",
+    alt: "White Insulated Dry Box Semi-Trailer",
+    label: "White Insulated Dry Box Semi-Trailer",
+  },
+  {
+    src: "/Open Refrigerated Delivery Truck.png",
+    alt: "Insulated Box Truck with Open Side & Rear Doors",
+    label: "Multi-Door Refrigerated Delivery Truck",
+  },
+];
 
 const fabricatedItems = [
   "FLAT BED TRAILER",
@@ -201,6 +234,9 @@ function ThreeColSpecTable({ columns }) {
 }
 
 export default function CommercialVehicleBodiesPage() {
+  const [activeInsulatedIndex, setActiveInsulatedIndex] = useState(0);
+  const activeInsulated = insulatedGallery[activeInsulatedIndex];
+
   return (
     <div
       className="min-h-screen bg-slate-50 text-slate-800 overflow-x-clip"
@@ -222,69 +258,201 @@ export default function CommercialVehicleBodiesPage() {
         </Motion.div>
       </header>
 
-      {/* ─── 2. OVERVIEW & WHAT WE FABRICATE SECTION ─── */}
-      <section className="py-10 md:py-12 bg-white border-b border-slate-200">
+      {/* ─── 2. SPECIALIZED FABRICATION SECTION ─── */}
+      <section className="py-10 md:py-12 bg-slate-50 border-b border-slate-200 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="left">
-            <span className="inline-block mb-3 px-3 py-1 rounded-none bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
-              Commercial Vehicle Body Building
-            </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900 mb-4">
-              BUILT TO <span className="text-[#FF5500]">WORK,</span>
-              <br />
-              NOT JUST TO LOOK <span className="text-[#FF5500]">THE PART</span>
-            </h1>
-
-            <p className="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed mb-4">
-              Commercial vehicle body fabrication is where we transform bare
-              truck and trailer chassis into dependable working vehicles built
-              for real-world transport. From flatbeds and tippers to tankers,
-              recovery units, cranes, and specialized mobile solutions, every
-              body is designed around the job it needs to perform.
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-8">
-              Our fabrication covers logistics, construction, municipal,
-              industrial, recovery, and specialized transport applications. Each
-              build is engineered for structural strength, practical operation,
-              safe load handling, and long-term durability across demanding
-              working conditions in Qatar.
-            </p>
-          </ScrollReveal>
-
-          <ScrollReveal direction="right" delay={0.05} className="mb-8">
-            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900 mb-4">
-              WHAT WE FABRICATE IN THIS SECTION:
+          <ScrollReveal direction="right">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900">
+              <span className="text-[#FF6600]">SPECIALIZED</span> FABRICATION
             </h2>
 
-            <div className="flex flex-wrap gap-2.5">
-              {fabricatedItems.map((item) => (
-                <div
-                  key={item}
-                  className="bg-slate-900 hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wide px-4 py-2 rounded-none transition-colors shadow-sm"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
+            <TriToneDivider />
 
-          <ScrollReveal
-            direction="left"
-            delay={0.1}
-            className="bg-slate-50 border-l-4 border-orange-600 p-5 rounded-[5px] overflow-hidden"
-          >
-            <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-orange-600 mb-1.5">
-              BUILT FOR PERFORMANCE. READY FOR WORK.
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              From heavy-duty trailers and tankers to recovery, crane, and
-              specialized mobile units, our fabrication solutions are built
-              around strength, functionality, safety, and reliability —
-              delivering vehicles that are ready to perform in demanding working
-              conditions across Qatar.
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+              Beyond standard truck and trailer bodies, we fabricate
+              purpose-built units for specific operational needs — from mobile
+              field workshops to insulated cold storage and site accommodation.
             </p>
           </ScrollReveal>
+
+          {/* MOBILE WORKSHOP TRUCK */}
+          <ScrollReveal
+            direction="left"
+            className="bg-white rounded-[5px] border border-slate-200 p-5 sm:p-6 mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+          >
+            <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+              <img
+                src="/image copy 17.png"
+                alt="Mobile Workshop Truck"
+                className="w-full h-auto max-h-[440px] object-cover block"
+              />
+            </div>
+            <h3 className="text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900 mb-1.5">
+              MOBILE WORKSHOP TRUCK
+            </h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              A fully fabricated truck body designed and equipped as a mobile
+              maintenance workshop, providing a safe, organized, and fully
+              functional workspace for on-site inspection, repair, servicing,
+              and technical maintenance operations.
+            </p>
+          </ScrollReveal>
+
+          {/* 2-Column Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ScrollReveal
+              direction="left"
+              className="bg-white rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+            >
+              <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+                <img
+                  src="/image copy 18.png"
+                  alt="Mobile Home Trailer Caravan"
+                  className="w-full h-60 sm:h-72 object-cover block"
+                />
+              </div>
+              <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
+                MOBILE HOME TRAILER (CARAVAN)
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Fabricated mobile units used as site offices or worker
+                accommodation.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal
+              direction="right"
+              delay={0.08}
+              className="bg-white rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
+            >
+              <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+                <img
+                  src="/image copy 19.png"
+                  alt="Mobile Restaurant Food Truck Van"
+                  className="w-full h-60 sm:h-72 object-cover block"
+                />
+              </div>
+              <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
+                MOBILE RESTAURANT TRUCK/VAN
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Fabricated mobile units, trucks and vans used as a mobile cafe,
+                food van, and restaurants.
+              </p>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3. OVERVIEW & WHAT WE FABRICATE SECTION ─── */}
+      <section className="py-10 md:py-14 bg-white border-b border-slate-200 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-stretch">
+            {/* Left Column: Overview Narrative + Performance Banner */}
+            <ScrollReveal
+              direction="left"
+              className="lg:col-span-6 flex flex-col justify-between gap-6"
+            >
+              <div>
+                <span className="inline-block mb-3 px-3 py-1 rounded-[5px] bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
+                  Commercial Vehicle Body Building
+                </span>
+
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900">
+                  BUILT TO <span className="text-[#FF5500]">WORK,</span>
+                  <br />
+                  NOT JUST TO LOOK{" "}
+                  <span className="text-[#FF5500]">THE PART</span>
+                </h1>
+
+                <TriToneDivider />
+
+                <p className="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed mb-4">
+                  Commercial vehicle body fabrication is where we transform bare
+                  truck and trailer chassis into dependable working vehicles
+                  built for real-world transport. From flatbeds and tippers to
+                  tankers, recovery units, cranes, and specialized mobile
+                  solutions, every body is designed around the job it needs to
+                  perform.
+                </p>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Our fabrication covers logistics, construction, municipal,
+                  industrial, recovery, and specialized transport applications.
+                  Each build is engineered for structural strength, practical
+                  operation, safe load handling, and long-term durability across
+                  demanding working conditions in Qatar.
+                </p>
+              </div>
+
+              <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-[5px] p-5 sm:p-6 border-t-4 border-t-[#FF6600] shadow-[0_10px_28px_rgba(15,23,42,0.12)] overflow-hidden">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <div className="w-8 h-8 rounded-[5px] bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400 shrink-0">
+                    <Shield size={16} />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-orange-400">
+                    BUILT FOR PERFORMANCE. READY FOR WORK.
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  From heavy-duty trailers and tankers to recovery, crane, and
+                  specialized mobile units, our fabrication solutions are built
+                  around strength, functionality, safety, and reliability —
+                  delivering vehicles that are ready to perform in demanding
+                  working conditions across Qatar.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Right Column: Structured Fabrication Matrix Card */}
+            <ScrollReveal
+              direction="right"
+              delay={0.08}
+              className="lg:col-span-6"
+            >
+              <div className="h-full bg-slate-50 rounded-[5px] border border-slate-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col">
+                <div className="h-1 w-full bg-gradient-to-r from-[#FF6600] to-[#E64800]" />
+
+                <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-[5px] bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-600 shrink-0">
+                        <Truck size={16} />
+                      </div>
+                      <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900">
+                        WHAT WE FABRICATE IN THIS SECTION:
+                      </h2>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-[5px] bg-orange-50 border border-orange-200 text-orange-600 text-[11px] font-bold uppercase tracking-wider">
+                      {fabricatedItems.length} Solutions
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {fabricatedItems.map((item, idx) => (
+                      <div
+                        key={item}
+                        className={`group bg-white hover:bg-orange-50/60 border border-slate-200 hover:border-orange-300 rounded-[5px] px-3.5 py-2.5 flex items-center gap-2.5 transition-colors shadow-xs ${
+                          fabricatedItems.length % 2 === 1 &&
+                          idx === fabricatedItems.length - 1
+                            ? "sm:col-span-2"
+                            : ""
+                        }`}
+                      >
+                        <CheckCircle2
+                          size={14}
+                          className="text-orange-600 shrink-0 group-hover:scale-110 transition-transform"
+                        />
+                        <span className="text-xs font-semibold uppercase tracking-wide text-slate-800 leading-snug">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -522,7 +690,7 @@ export default function CommercialVehicleBodiesPage() {
               >
                 <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white">
                   <img
-                    src="/image copy 12.png"
+                    src="/double-deck-car-carrier.jpg"
                     alt="Double Deck Car Carrier Multi-Vehicle Trailer"
                     className="w-full h-auto max-h-[380px] object-cover block"
                   />
@@ -541,86 +709,102 @@ export default function CommercialVehicleBodiesPage() {
         </div>
       </section>
 
-      {/* ─── 5. INSULATED & REFRIGERATED TRAILER BODIES SECTION ─── */}
+      {/* ─── 6. INSULATED & REFRIGERATED TRAILER BODIES SECTION ─── */}
       <section className="py-10 md:py-12 bg-slate-50 border-b border-slate-200 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="left">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900">
-              <span className="text-[#FF6600]">INSULATED</span> &amp;{" "}
-              <span className="text-[#E64800]">REFRIGERATED</span> TRAILER
-              BODIES
-            </h2>
+          <div className="bg-white rounded-[5px] border border-slate-200 p-5 sm:p-8 shadow-[0_6px_24px_rgba(0,0,0,0.06)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+              {/* Left Column: Text & Features */}
+              <ScrollReveal direction="left" className="lg:col-span-5 space-y-4">
+                <span className="inline-block px-3 py-1 rounded-[5px] bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold uppercase tracking-wider">
+                  Cold-Chain &amp; Thermal Logistics
+                </span>
 
-            <TriToneDivider />
+                <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight leading-snug text-slate-900">
+                  <span className="text-[#FF6600]">INSULATED</span> &amp;{" "}
+                  <span className="text-[#E64800]">REFRIGERATED</span> TRAILER
+                  BODIES
+                </h2>
 
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-              Insulated Dry Box and Insulated Refrigerated Trailers Designed to
-              maintain cool, stable temperatures for fresh and
-              temperature-sensitive goods during transportation.
-            </p>
-          </ScrollReveal>
+                <TriToneDivider />
 
-          <div className="bg-white rounded-[5px] border border-slate-200 p-4 sm:p-6 space-y-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
-            {/* Row 1: 3 Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {[
-                {
-                  src: "/White Box Truck on Orange Backdrop.png",
-                  alt: "Insulated Box Delivery Truck",
-                },
-                {
-                  src: "/White Curtain-Side Trailer on Orange.png",
-                  alt: "Insulated Panel Cutaway Semi-Trailer",
-                },
-                {
-                  src: "/White Refrigerated Trailer on Orange Background.png",
-                  alt: "Open Rear Insulated Dry Box Trailer",
-                },
-              ].map((img, idx) => (
-                <ScrollReveal
-                  key={img.src}
-                  direction={idx % 2 === 0 ? "left" : "right"}
-                  delay={(idx % 3) * 0.06}
-                  className="bg-slate-50 border border-slate-200 p-2 hover:border-orange-400 transition-colors"
-                >
-                  <div className="overflow-hidden bg-[#FF6600] h-48 sm:h-52">
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="w-full h-full object-cover block"
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  Insulated Dry Box and Insulated Refrigerated Trailers Designed
+                  to maintain cool, stable temperatures for fresh and
+                  temperature-sensitive goods during transportation.
+                </p>
+
+                <div className="bg-slate-50 rounded-[5px] border border-slate-200 p-4 space-y-2.5">
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                    <CheckCircle2
+                      size={16}
+                      className="text-orange-600 shrink-0 mt-0.5"
                     />
+                    <span>
+                      High-density insulated dry box &amp; refrigerated panel
+                      construction
+                    </span>
                   </div>
-                </ScrollReveal>
-              ))}
-            </div>
-
-            {/* Row 2: 2 Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {[
-                {
-                  src: "/White Trailer Against Orange Backdrop.png",
-                  alt: "White Insulated Dry Box Semi-Trailer",
-                },
-                {
-                  src: "/Open Refrigerated Delivery Truck.png",
-                  alt: "Insulated Box Truck with Open Side & Rear Doors",
-                },
-              ].map((img, idx) => (
-                <ScrollReveal
-                  key={img.src}
-                  direction={idx % 2 === 0 ? "left" : "right"}
-                  delay={(idx % 2) * 0.06}
-                  className="bg-slate-50 border border-slate-200 p-2 hover:border-orange-400 transition-colors"
-                >
-                  <div className="overflow-hidden bg-[#FF6600] h-56 sm:h-64">
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      className="w-full h-full object-cover block"
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                    <CheckCircle2
+                      size={16}
+                      className="text-orange-600 shrink-0 mt-0.5"
                     />
+                    <span>
+                      Heavy-duty rear &amp; side-door sealing for cold retention
+                    </span>
                   </div>
-                </ScrollReveal>
-              ))}
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium">
+                    <CheckCircle2
+                      size={16}
+                      className="text-orange-600 shrink-0 mt-0.5"
+                    />
+                    <span>
+                      Custom-built for trucks, delivery vans &amp; semi-trailers
+                    </span>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* Right Column: Side Image Showcase + 5-Image Thumbnails */}
+              <ScrollReveal
+                direction="right"
+                delay={0.08}
+                className="lg:col-span-7 space-y-3"
+              >
+                <div className="relative rounded-[5px] overflow-hidden border border-slate-200 bg-[#FF6600] group h-64 sm:h-80 lg:h-[360px]">
+                  <img
+                    src={activeInsulated.src}
+                    alt={activeInsulated.alt}
+                    className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-[5px] text-xs font-semibold tracking-wide">
+                    {activeInsulated.label}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                  {insulatedGallery.map((item, idx) => (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setActiveInsulatedIndex(idx)}
+                      aria-label={item.label}
+                      className={`relative rounded-[5px] overflow-hidden border bg-[#FF6600] h-14 sm:h-16 transition-all cursor-pointer ${
+                        idx === activeInsulatedIndex
+                          ? "border-orange-600 ring-2 ring-orange-300 opacity-100"
+                          : "border-slate-200 opacity-75 hover:opacity-100 hover:border-orange-400"
+                      }`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        className="w-full h-full object-cover block"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
@@ -853,94 +1037,8 @@ export default function CommercialVehicleBodiesPage() {
         </div>
       </section>
 
-      {/* ─── 8. SPECIALIZED FABRICATION SECTION ─── */}
-      <section className="py-10 md:py-12 bg-white border-b border-slate-200 overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="right">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900">
-              <span className="text-[#FF6600]">SPECIALIZED</span> FABRICATION
-            </h2>
-
-            <TriToneDivider />
-
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-              Beyond standard truck and trailer bodies, we fabricate
-              purpose-built units for specific operational needs — from mobile
-              field workshops to insulated cold storage and site accommodation.
-            </p>
-          </ScrollReveal>
-
-          {/* MOBILE WORKSHOP TRUCK */}
-          <ScrollReveal
-            direction="left"
-            className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-6 mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
-          >
-            <div className="border border-slate-200 bg-white overflow-hidden mb-4">
-              <img
-                src="/image copy 17.png"
-                alt="Mobile Workshop Truck"
-                className="w-full h-auto max-h-[440px] object-cover block"
-              />
-            </div>
-            <h3 className="text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900 mb-1.5">
-              MOBILE WORKSHOP TRUCK
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              A fully fabricated truck body designed and equipped as a mobile
-              maintenance workshop, providing a safe, organized, and fully
-              functional workspace for on-site inspection, repair, servicing,
-              and technical maintenance operations.
-            </p>
-          </ScrollReveal>
-
-          {/* 2-Column Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <ScrollReveal
-              direction="left"
-              className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
-            >
-              <div className="border border-slate-200 bg-white overflow-hidden mb-4">
-                <img
-                  src="/image copy 18.png"
-                  alt="Mobile Home Trailer Caravan"
-                  className="w-full h-60 sm:h-72 object-cover block"
-                />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
-                MOBILE HOME TRAILER (CARAVAN)
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Fabricated mobile units used as site offices or worker
-                accommodation.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal
-              direction="right"
-              delay={0.08}
-              className="bg-slate-50 rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
-            >
-              <div className="border border-slate-200 bg-white overflow-hidden mb-4">
-                <img
-                  src="/image copy 19.png"
-                  alt="Mobile Restaurant Food Truck Van"
-                  className="w-full h-60 sm:h-72 object-cover block"
-                />
-              </div>
-              <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
-                MOBILE RESTAURANT TRUCK/VAN
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Fabricated mobile units, trucks and vans used as a mobile cafe,
-                food van, and restaurants.
-              </p>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
       {/* ─── 9. MUNICIPAL & UTILITY VEHICLE BODIES SECTION ─── */}
-      <section className="py-10 md:py-12 bg-slate-50 overflow-x-clip">
+      <section className="py-10 md:py-12 bg-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="left">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight leading-snug text-slate-900">

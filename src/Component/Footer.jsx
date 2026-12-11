@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   MapPin,
@@ -14,6 +14,8 @@ import {
 import ScrollReveal from "./ScrollReveal";
 
 export default function Footer() {
+  const [showAllServices, setShowAllServices] = useState(false);
+
   const services = [
     {
       label: "Fabrication & Structural Engineering Solutions",
@@ -225,7 +227,7 @@ export default function Footer() {
               Our Services
             </h4>
             <div className="space-y-2.5 sm:space-y-2">
-              {services.map((service, i) => (
+              {(showAllServices ? services : services.slice(0, 5)).map((service, i) => (
                 <Link
                   key={i}
                   to={service.to}
@@ -239,6 +241,26 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            {services.length > 5 && (
+              <button
+                type="button"
+                onClick={() => setShowAllServices((prev) => !prev)}
+                aria-expanded={showAllServices}
+                className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 rounded-[5px] bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium transition-all cursor-pointer"
+              >
+                <span>
+                  {showAllServices
+                    ? "Show Less"
+                    : `..... View More (${services.length - 5})`}
+                </span>
+                <ArrowRight
+                  size={12}
+                  className={`transition-transform duration-200 ${
+                    showAllServices ? "-rotate-90" : "rotate-90"
+                  }`}
+                />
+              </button>
+            )}
           </ScrollReveal>
 
           {/* Quick Links */}
