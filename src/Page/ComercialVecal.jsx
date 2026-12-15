@@ -343,6 +343,28 @@ function ScrollReveal({
   );
 }
 
+const VEHICLE_IMG_HOVER =
+  "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]";
+
+/** Reusable automotive showcase frame adding lift, border glow, sheen sweep, and accent reveal on hover. */
+function VehicleImageFrame({ children, className = "" }) {
+  return (
+    <div
+      className={`relative rounded-[5px] overflow-hidden border border-slate-200 group transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-orange-400/80 hover:shadow-[0_14px_30px_rgba(255,102,0,0.14),0_6px_14px_rgba(15,23,42,0.08)] ${className}`}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-[150%] group-hover:translate-x-[340%] transition-transform duration-1000 ease-out z-[2]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#FF6600] via-[#FF8533] to-[#E64800] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out z-[2]"
+      />
+    </div>
+  );
+}
+
 function ImageSlot({
   label,
   hint = "Image placeholder — add src when ready",
@@ -364,17 +386,15 @@ function ImageSlot({
             : "bg-slate-100";
 
     return (
-      <div
-        className={`rounded-[5px] overflow-hidden border border-slate-200 ${bgTone} group ${aspectClass} ${className}`}
-      >
+      <VehicleImageFrame className={`${bgTone} ${aspectClass} ${className}`}>
         <img
           src={src}
           alt={alt || label}
-          className={`w-full h-full block transition-transform duration-500 group-hover:scale-105 ${
+          className={`w-full h-full block ${VEHICLE_IMG_HOVER} ${
             fit === "contain" ? "object-contain p-4 sm:p-5" : "object-cover"
           }`}
         />
-      </div>
+      </VehicleImageFrame>
     );
   }
 
@@ -1451,11 +1471,11 @@ export default function CommercialVehicleBodiesPage() {
                 className="lg:col-span-5 order-1 lg:order-2"
               >
                 <ImageSlot
-                  src="/freezer-van-front.jpg"
+                  src="/freezer-van-front-white.png"
                   alt="Freezer Van Front View with Roof Cooling Unit"
                   label="Freezer Van — Front View with Roof Unit"
                   hint="Add front freezer van image"
-                  tone="dark"
+                  tone="white"
                   fit="contain"
                   aspectClass="h-64 sm:h-80 lg:h-[340px]"
                 />
@@ -1528,16 +1548,16 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-7 space-y-3"
               >
-                <div className="relative rounded-[5px] overflow-hidden border border-slate-200 bg-[#FF6600] group aspect-[16/9]">
+                <VehicleImageFrame className="bg-[#FF6600] aspect-[16/9]">
                   <img
                     src={activeInsulated.src}
                     alt={activeInsulated.alt}
-                    className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full h-full object-cover block ${VEHICLE_IMG_HOVER}`}
                   />
-                  <div className="absolute bottom-3 left-3 bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-[5px] text-xs font-semibold tracking-wide">
+                  <div className="absolute bottom-3 left-3 z-[3] bg-slate-900/85 backdrop-blur-sm text-white px-3 py-1.5 rounded-[5px] text-xs font-semibold tracking-wide">
                     {activeInsulated.label}
                   </div>
-                </div>
+                </VehicleImageFrame>
 
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                   {insulatedGallery.map((item, idx) => (
@@ -1546,7 +1566,7 @@ export default function CommercialVehicleBodiesPage() {
                       type="button"
                       onClick={() => setActiveInsulatedIndex(idx)}
                       aria-label={item.label}
-                      className={`relative rounded-[5px] overflow-hidden border bg-[#FF6600] h-14 sm:h-16 transition-all cursor-pointer ${
+                      className={`group relative rounded-[5px] overflow-hidden border bg-[#FF6600] h-14 sm:h-16 transition-all cursor-pointer ${
                         idx === activeInsulatedIndex
                           ? "border-orange-600 ring-2 ring-orange-300 opacity-100"
                           : "border-slate-200 opacity-75 hover:opacity-100 hover:border-orange-400"
@@ -1555,7 +1575,7 @@ export default function CommercialVehicleBodiesPage() {
                       <img
                         src={item.src}
                         alt={item.alt}
-                        className="w-full h-full object-cover block"
+                        className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-105"
                       />
                     </button>
                   ))}
@@ -1585,13 +1605,13 @@ export default function CommercialVehicleBodiesPage() {
           <div className="mb-8 rounded-[5px] border border-slate-200 bg-white p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal direction="left" className="lg:col-span-6">
-                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-slate-100 group">
+                <VehicleImageFrame className="bg-slate-100">
                   <img
                     src="/image copy 13.png"
                     alt="Hydraulic Tipper Dump Truck"
-                    className="w-full aspect-[2/1] object-cover block transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full aspect-[2/1] object-cover block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
 
               <ScrollReveal
@@ -1666,13 +1686,13 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-6 order-1 lg:order-2"
               >
-                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-slate-100 group">
+                <VehicleImageFrame className="bg-slate-100">
                   <img
                     src="/image copy 14.png"
                     alt="Heavy Tipper Dump Semi-Trailer"
-                    className="w-full aspect-[2/1] object-cover block transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full aspect-[2/1] object-cover block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
             </div>
           </div>
@@ -1695,13 +1715,13 @@ export default function CommercialVehicleBodiesPage() {
           <div className="mb-8 bg-slate-50 rounded-[5px] border border-slate-200 p-5 sm:p-7 shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <ScrollReveal direction="left" className="lg:col-span-8">
-                <div className="rounded-[5px] border border-slate-200 bg-white overflow-hidden">
+                <VehicleImageFrame className="bg-white">
                   <img
                     src="/image copy 15.png"
                     alt="Water Tanker Truck Heavy Chassis"
-                    className="w-full h-auto block"
+                    className={`w-full h-auto block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
               <ScrollReveal
                 direction="right"
@@ -1769,13 +1789,13 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-8 order-1 lg:order-2"
               >
-                <div className="rounded-[5px] border border-slate-200 bg-white overflow-hidden">
+                <VehicleImageFrame className="bg-white">
                   <img
                     src="/image copy 20.png"
                     alt="Sewage Tanker Truck Wastewater Transport"
-                    className="w-full h-auto block"
+                    className={`w-full h-auto block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
             </div>
 
@@ -1815,13 +1835,13 @@ export default function CommercialVehicleBodiesPage() {
             direction="left"
             className="bg-white rounded-[5px] border border-slate-200 p-5 sm:p-6 mb-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
           >
-            <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+            <VehicleImageFrame className="bg-slate-50 mb-4">
               <img
                 src="/image copy 17.png"
                 alt="Mobile Workshop Truck"
-                className="w-full h-auto block"
+                className={`w-full h-auto block ${VEHICLE_IMG_HOVER}`}
               />
-            </div>
+            </VehicleImageFrame>
             <h3 className="text-base sm:text-lg font-bold uppercase tracking-wide text-slate-900 mb-1.5">
               MOBILE WORKSHOP TRUCK
             </h3>
@@ -1839,13 +1859,13 @@ export default function CommercialVehicleBodiesPage() {
               direction="left"
               className="bg-white rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
-              <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+              <VehicleImageFrame className="bg-slate-50 mb-4">
                 <img
                   src="/image copy 18.png"
                   alt="Mobile Home Trailer Caravan"
-                  className="w-full aspect-[16/10] object-cover block"
+                  className={`w-full aspect-[16/10] object-cover block ${VEHICLE_IMG_HOVER}`}
                 />
-              </div>
+              </VehicleImageFrame>
               <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
                 MOBILE HOME TRAILER (CARAVAN)
               </h3>
@@ -1860,13 +1880,13 @@ export default function CommercialVehicleBodiesPage() {
               delay={0.08}
               className="bg-white rounded-[5px] border border-slate-200 p-5 shadow-[0_6px_24px_rgba(0,0,0,0.05)]"
             >
-              <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden mb-4">
+              <VehicleImageFrame className="bg-slate-50 mb-4">
                 <img
                   src="/image copy 19.png"
                   alt="Mobile Restaurant Food Truck Van"
-                  className="w-full aspect-[16/10] object-cover block"
+                  className={`w-full aspect-[16/10] object-cover block ${VEHICLE_IMG_HOVER}`}
                 />
-              </div>
+              </VehicleImageFrame>
               <h3 className="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-900 mb-1">
                 MOBILE RESTAURANT TRUCK/VAN
               </h3>
@@ -1938,13 +1958,13 @@ export default function CommercialVehicleBodiesPage() {
                   </p>
                 </div>
 
-                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white group">
+                <VehicleImageFrame className="bg-white">
                   <img
                     src="/image copy 9.png"
                     alt="Flatbed Trailer Heavy Duty Chassis"
-                    className="w-full aspect-[3/2] object-cover block transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full aspect-[3/2] object-cover block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
 
               <ScrollReveal
@@ -1990,13 +2010,13 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-7"
               >
-                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-white group">
+                <VehicleImageFrame className="bg-white">
                   <img
                     src="/image copy 10.png"
                     alt="High Side Trailer Bulk Material Transport"
-                    className="w-full aspect-[3/2] object-cover block transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full aspect-[3/2] object-cover block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
             </div>
           </div>
@@ -2029,13 +2049,13 @@ export default function CommercialVehicleBodiesPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <ScrollReveal direction="left" className="lg:col-span-8">
-                <div className="rounded-[5px] border border-slate-200 bg-slate-50 overflow-hidden">
+                <VehicleImageFrame className="bg-slate-50">
                   <img
                     src="/image copy 11.png"
                     alt="Lowbed Trailer Heavy Machinery Transport"
-                    className="w-full h-auto block"
+                    className={`w-full h-auto block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
               <ScrollReveal
                 direction="right"
@@ -2111,13 +2131,13 @@ export default function CommercialVehicleBodiesPage() {
                 delay={0.08}
                 className="lg:col-span-7 order-1 lg:order-2"
               >
-                <div className="rounded-[5px] overflow-hidden border border-slate-200 bg-slate-50">
+                <VehicleImageFrame className="bg-slate-50">
                   <img
                     src="/double-deck-car-carrier.jpg"
                     alt="Double Deck Car Carrier Multi-Vehicle Trailer"
-                    className="w-full h-auto block"
+                    className={`w-full h-auto block ${VEHICLE_IMG_HOVER}`}
                   />
-                </div>
+                </VehicleImageFrame>
               </ScrollReveal>
             </div>
 
@@ -2281,15 +2301,14 @@ export default function CommercialVehicleBodiesPage() {
               ))}
             </ScrollReveal>
 
-            <ScrollReveal
-              direction="right"
-              className="lg:col-span-7 bg-slate-50 border border-slate-200 p-4"
-            >
-              <img
-                src="/image copy 16.png"
-                alt="Municipal Refuse and Utility Compactor Truck"
-                className="w-full h-auto max-h-[400px] object-contain block mx-auto"
-              />
+            <ScrollReveal direction="right" className="lg:col-span-7">
+              <VehicleImageFrame className="bg-slate-50 p-4">
+                <img
+                  src="/image copy 16.png"
+                  alt="Municipal Refuse and Utility Compactor Truck"
+                  className={`w-full h-auto max-h-[400px] object-contain block mx-auto ${VEHICLE_IMG_HOVER}`}
+                />
+              </VehicleImageFrame>
             </ScrollReveal>
           </div>
         </div>
