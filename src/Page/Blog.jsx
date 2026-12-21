@@ -104,28 +104,28 @@ export default function Blog() {
       <section className="py-10 md:py-12 bg-gradient-to-br from-slate-50 to-white overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
 
-          {!loading && !error && (
-            <ScrollReveal direction="left" className="text-center mb-8 md:mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                Latest <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">Articles</span>
-              </h2>
-              <div className="mt-2.5 w-14 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 mx-auto" />
-              <p className="mt-3 text-slate-500 text-sm font-normal">{filtered.length} article{filtered.length !== 1 ? "s" : ""} found</p>
-            </ScrollReveal>
-          )}
+          {/* Single Unified Heading */}
+          <ScrollReveal direction="left" className="text-center mb-8 md:mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
+              Latest <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">Articles</span>
+            </h2>
+            <div className="mt-2.5 w-14 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 mx-auto" />
+          </ScrollReveal>
 
-          {/* Loading */}
+          {/* 1. Online Soro Articles First */}
+          <div id="soro-blog" className="mb-10"></div>
+
+          {/* 2. Normal Backend API Articles After Online Articles */}
           {loading && (
-            <div className="flex flex-col items-center justify-center py-24 gap-4">
-              <Loader2 className="animate-spin text-orange-500" size={44} />
+            <div className="flex flex-col items-center justify-center py-12 gap-4">
+              <Loader2 className="animate-spin text-orange-500" size={40} />
               <p className="text-gray-500 font-medium text-sm sm:text-base">Loading articles...</p>
             </div>
           )}
 
-          {/* Error */}
           {error && (
-            <div className="flex flex-col items-center justify-center py-24 gap-4">
-              <AlertCircle className="text-red-500" size={44} />
+            <div className="flex flex-col items-center justify-center py-12 gap-4">
+              <AlertCircle className="text-red-500" size={40} />
               <p className="text-gray-700 font-semibold text-lg">Failed to load articles</p>
               <p className="text-gray-500 text-sm">{error}</p>
               <button
@@ -137,14 +137,15 @@ export default function Blog() {
             </div>
           )}
 
-          {/* Blog Grid */}
           {!loading && !error && (
             <>
-              {filtered.length === 0 ? (
-                <div className="text-center py-16 text-gray-500 text-base font-medium bg-white border border-gray-200 p-8 shadow-sm">
-                  {blogs.length === 0 ? "No articles published yet." : "No matching articles found."}
+              {filtered.length === 0 && search.trim() !== "" && (
+                <div className="text-center py-12 text-gray-500 text-base font-medium bg-white border border-gray-200 p-8 shadow-sm">
+                  No matching articles found.
                 </div>
-              ) : (
+              )}
+
+              {filtered.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
                   {filtered.map((blog, idx) => {
                     const imageUrl = getImageUrl(blog.image);
@@ -219,34 +220,23 @@ export default function Blog() {
                   })}
                 </div>
               )}
-
-              {/* CTA */}
-              <ScrollReveal direction="right" className="mt-12 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-[5px] p-8 md:p-10 text-center text-white relative overflow-hidden shadow-lg">
-                <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl" />
-                <h3 className="text-2xl md:text-3xl font-bold mb-2.5 tracking-tight">Ready to Start Your Project?</h3>
-                <p className="text-orange-100 mb-6 max-w-xl mx-auto text-sm sm:text-base font-normal">
-                  Al Suwaidi Technical Centre — 32+ years of engineering excellence in Qatar.
-                </p>
-                <Link
-                  to="/get-quote"
-                  className="inline-flex items-center gap-2.5 px-7 py-3 rounded-none bg-white text-orange-600 text-sm sm:text-base font-semibold shadow-lg hover:bg-orange-50 transition"
-                >
-                  Get a Free Quote <ArrowRight size={16} />
-                </Link>
-              </ScrollReveal>
             </>
           )}
 
-          {/* Soro Online Articles Embed */}
-          <div className="mt-12 pt-10 border-t border-slate-200">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
-                Featured <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">Online Articles</span>
-              </h2>
-              <div className="mt-2.5 w-14 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 mx-auto" />
-            </div>
-            <div id="soro-blog"></div>
-          </div>
+          {/* CTA */}
+          <ScrollReveal direction="right" className="mt-12 bg-gradient-to-br from-orange-600 via-orange-700 to-red-600 rounded-[5px] p-8 md:p-10 text-center text-white relative overflow-hidden shadow-lg">
+            <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-2xl" />
+            <h3 className="text-2xl md:text-3xl font-bold mb-2.5 tracking-tight">Ready to Start Your Project?</h3>
+            <p className="text-orange-100 mb-6 max-w-xl mx-auto text-sm sm:text-base font-normal">
+              Al Suwaidi Technical Centre — 32+ years of engineering excellence in Qatar.
+            </p>
+            <Link
+              to="/get-quote"
+              className="inline-flex items-center gap-2.5 px-7 py-3 rounded-none bg-white text-orange-600 text-sm sm:text-base font-semibold shadow-lg hover:bg-orange-50 transition"
+            >
+              Get a Free Quote <ArrowRight size={16} />
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
 
