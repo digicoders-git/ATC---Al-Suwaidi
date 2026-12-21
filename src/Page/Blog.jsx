@@ -7,6 +7,8 @@ import {
 import ScrollReveal from "../Component/ScrollReveal";
 
 const API_BASE = import.meta.env.VITE_BASE_URL || "http://localhost:3300";
+const SORO_EMBED_URL =
+  "https://app.trysoro.com/api/embed/4e08bfe8-12f6-42bc-a968-5c5ba1951166";
 
 /* ─── MAIN BLOG PAGE ─── */
 export default function Blog() {
@@ -17,9 +19,29 @@ export default function Blog() {
 
   useEffect(() => {
     fetch(`${API_BASE}/blog/get`)
-      .then((r) => { if (!r.ok) throw new Error("Server se data nahi aaya"); return r.json(); })
+      .then((r) => { if (!r.ok) throw new Error("Failed to fetch data from server"); return r.json(); })
       .then((d) => { setBlogs(Array.isArray(d) ? d : d.data || d.blogs || []); setLoading(false); })
       .catch((e) => { setError(e.message); setLoading(false); });
+  }, []);
+
+  // Load Soro embedded blog script whenever the /blog page mounts
+  useEffect(() => {
+    const container = document.getElementById("soro-blog");
+    if (container) container.innerHTML = "";
+
+    const existing = document.querySelector('script[data-soro-embed="true"]');
+    if (existing) existing.remove();
+
+    const script = document.createElement("script");
+    script.src = SORO_EMBED_URL;
+    script.defer = true;
+    script.dataset.soroEmbed = "true";
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+      if (container) container.innerHTML = "";
+    };
   }, []);
 
   const getImageUrl = (image) => {
@@ -96,7 +118,7 @@ export default function Blog() {
           {loading && (
             <div className="flex flex-col items-center justify-center py-24 gap-4">
               <Loader2 className="animate-spin text-orange-500" size={44} />
-              <p className="text-gray-500 font-medium text-sm sm:text-base">Articles load ho rahe hain...</p>
+              <p className="text-gray-500 font-medium text-sm sm:text-base">Loading articles...</p>
             </div>
           )}
 
@@ -104,13 +126,13 @@ export default function Blog() {
           {error && (
             <div className="flex flex-col items-center justify-center py-24 gap-4">
               <AlertCircle className="text-red-500" size={44} />
-              <p className="text-gray-700 font-semibold text-lg">Articles load nahi hue</p>
+              <p className="text-gray-700 font-semibold text-lg">Failed to load articles</p>
               <p className="text-gray-500 text-sm">{error}</p>
               <button
                 onClick={() => window.location.reload()}
                 className="mt-2 px-6 py-2.5 rounded-none bg-gradient-to-r from-orange-500 to-red-500 text-white text-sm font-medium hover:shadow-lg transition cursor-pointer"
               >
-                Dobara Try Karo
+                Try Again
               </button>
             </div>
           )}
@@ -120,7 +142,7 @@ export default function Blog() {
             <>
               {filtered.length === 0 ? (
                 <div className="text-center py-16 text-gray-500 text-base font-medium bg-white border border-gray-200 p-8 shadow-sm">
-                  {blogs.length === 0 ? "Abhi koi article publish nahi hua." : "Koi article nahi mila."}
+                  {blogs.length === 0 ? "No articles published yet." : "No matching articles found."}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
@@ -214,6 +236,17 @@ export default function Blog() {
               </ScrollReveal>
             </>
           )}
+
+          {/* Soro Online Articles Embed */}
+          <div className="mt-12 pt-10 border-t border-slate-200">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
+                Featured <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">Online Articles</span>
+              </h2>
+              <div className="mt-2.5 w-14 h-0.5 bg-gradient-to-r from-orange-500 to-red-500 mx-auto" />
+            </div>
+            <div id="soro-blog"></div>
+          </div>
         </div>
       </section>
 

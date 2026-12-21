@@ -16,7 +16,7 @@ export default function BlogDetail() {
     window.scrollTo(0, 0);
     fetch(`${API_BASE}/blog/get/${id}`)
       .then((res) => {
-        if (!res.ok) throw new Error("Blog nahi mila");
+        if (!res.ok) throw new Error("Article not found");
         return res.json();
       })
       .then((data) => {
@@ -56,7 +56,7 @@ export default function BlogDetail() {
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
       <Loader2 className="animate-spin text-orange-500" size={48} />
-      <p className="text-gray-500 font-medium text-base">Article load ho raha hai...</p>
+      <p className="text-gray-500 font-medium text-base">Loading article...</p>
     </div>
   );
 
@@ -67,7 +67,7 @@ export default function BlogDetail() {
       style={{ fontFamily: "'Roboto', sans-serif" }}
     >
       <AlertCircle className="text-red-500" size={48} />
-      <p className="text-gray-700 font-bold text-xl">Article nahi mila</p>
+      <p className="text-gray-700 font-bold text-xl">Article not found</p>
       <p className="text-gray-500 text-sm">{error}</p>
       <Link to="/blog" className="mt-3 inline-flex items-center gap-2 px-6 py-2.5 rounded-none bg-gradient-to-r from-orange-500 to-red-500 text-white text-sm font-medium hover:shadow-lg transition">
         <ArrowLeft size={16} /> Back to Blog
